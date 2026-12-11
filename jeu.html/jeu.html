@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyRun - Jeu</title>
+<style>
+body{font-family:Arial;text-align:center;background:#111;color:white;margin:0;padding:20px}
+h1{color:#00ff88}
+#game{width:100%;max-width:600px;height:200px;background:#222;margin:20px auto;position:relative;overflow:hidden;border-radius:10px}
+#player{width:40px;height:40px;background:#00ff88;position:absolute;bottom:0;left:30px;border-radius:8px;font-size:30px;line-height:40px}
+#obstacle{width:30px;height:30px;background:red;position:absolute;bottom:0;right:0;border-radius:5px}
+button{padding:12px 20px;background:#00ff88;border:none;border-radius:8px;font-weight:bold;font-size:16px}
+input{padding:12px;border-radius:8px;border:none;width:200px}
+</style>
+</head>
+<body>
+<h1>🏃 MyRun - LE JEU</h1>
+<p>Entre ton code pour jouer :</p>
+<input id="code" placeholder="Ton code...">
+<br><br>
+<button onclick="verifier()">JOUER</button>
+<p id="msg"></p>
+<h2>Score : <span id="score">0</span></h2>
+<div id="game" style="display:none">
+<div id="player">🏃</div>
+<div id="obstacle">🧱</div>
+</div>
+<button id="jumpBtn" onclick="sauter()" style="display:none">⬆️ SAUTER</button>
+<script>
+let score=0, jeuEnCours=false, posY=0, obsX=600;
+function verifier(){
+  let c=document.getElementById('code').value;
+  if(!c){ document.getElementById('msg').innerText='Mets ton code d’abord frère !'; return; }
+  document.getElementById('msg').innerText='Code accepté ! Bonne course ! 🏃';
+  document.getElementById('game').style.display='block';
+  document.getElementById('jumpBtn').style.display='inline-block';
+  demarrer();
+}
+function sauter(){
+  if(posY>0) return;
+  let h=0;
+  let up=setInterval(()=>{
+    h+=10; posY=h;
+    document.getElementById('player').style.bottom=posY+'px';
+    if(h>=80) { clearInterval(up);
+      let down=setInterval(()=>{
+        h-=10; posY=h;
+        document.getElementById('player').style.bottom=posY+'px';
+        if(h<=0){ clearInterval(down); posY=0; }
+      },20);
+    }
+  },20);
+}
+function demarrer(){
+  if(jeuEnCours) return; jeuEnCours=true; score=0;
+  setInterval(()=>{
+    if(!jeuEnCours) return;
+    obsX-=8;
+    if(obsX<0){ obsX=600; score+=10; document.getElementById('score').innerText=score; }
+    document.getElementById('obstacle').style.right=(600-obsX)+'px';
+    if(obsX<80 && obsX>30 && posY<30){
+      jeuEnCours=false;
+      document.getElementById('msg').innerText='💥 PERDU ! Score : '+score+' - Recharge la page pour rejouer';
+    }
+  },30);
+}
+</script>
+</body>
+</html>
