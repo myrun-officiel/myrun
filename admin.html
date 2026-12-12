@@ -1,2 +1,30 @@
-<!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADMIN MY RUN</title><style>body{background:#111;color:#fff;font-family:Arial;padding:20px;text-align:center}input{padding:12px;border-radius:8px;border:0;margin:5px}button{background:#ffd700;border:0;padding:12px 20px;border-radius:8px;font-weight:bold;cursor:pointer}.card{background:#222;padding:15px;border-radius:10px;margin:10px auto;max-width:500px;text-align:left}</style></head><body><h1>ADMIN MY RUN</h1><input id="mdp" type="password" placeholder="Mot de passe"><button onclick="charger()">VOIR LES JOUEURS</button><div id="liste"></div><script>const API="https://myrun-serveur.onrender.com";async function charger(){let mdp=document.getElementById('mdp').value;let r=await fetch(API+'/admin/joueurs?mdp='+mdp);let d=await r.json();if(!d.ok){document.getElementById('liste').innerHTML="Mauvais mot de passe";return}let h="";for(let num in d.joueurs){let j=d.joueurs[num];h+=`<div class="card"><b>${j.nom}</b> - ${num} - Mise: ${j.mise} FC - Payé: ${j.paye?'OUI ✅':'NON ❌'} - Code: ${j.paye?j.code:'????'}<br><button onclick="valider('${num}')">VALIDER PAIEMENT</button></div>`}h+="<h2>GAGNANTS</h2>";d.winners.forEach(w=>{h+=`<div class="card">${w.nom} - ${w.numero} - Gain: ${w.gain} FC</div>`});document.getElementById('liste').innerHTML=h||"Aucun joueur"}async function valider(numero){let mdp=document.getElementById('mdp').value;let r=await fetch(API+'/admin/valider',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mdp,numero})});let d=await r.json();if(d.ok){alert("Validé ! Code du joueur: "+d.code);charger()}else{alert("Erreur")}}</script></body></html>
+<h2>🔒 ADMIN MY RUN</h2>
+<input id="mdp" type="password" placeholder="Mot de passe ADMIN - 1980">
+<button onclick="voirJoueurs()">Voir les joueurs</button>
+<button onclick="voirJoueurs()">🔄 Actualiser</button>
+<div id="liste"></div>
+<script>
+const API="https://myrun-g9ex.onrender.com";
+async function voirJoueurs(){
+  let mdp=document.getElementById('mdp').value;
+  let r=await fetch(API+'/admin/joueurs?mdp='+mdp);
+  let d=await r.json();
+  if(!d.ok){alert(d.message);return;}
+  let html="<h3>Joueurs :</h3>";
+  for(let num in d.joueurs){
+    let j=d.joueurs[num];
+    html+="<div style='border:1px solid #ccc;padding:10px;margin:5px'>"+j.nom+" - "+num+" - Mise "+j.mise+" - Payé ? "+(j.paye?"✅ OUI":"❌ NON")+" - Code secret : <b>"+j.code+"</b> <button onclick=\"valider('"+num+"')\">✅ VALIDER</button></div>";
+  }
+  html+="<h3>🏆 WINNERS :</h3>";
+  if(d.winners.length==0) html+="Aucun winner";
+  d.winners.forEach(w=>{ html+="<div>🏆 "+w.nom+" ("+w.numero+") - Mise "+w.mise+" - Total à payer <b>"+w.total+" FCFA</b> - "+w.date+"</div>"; });
+  document.getElementById('liste').innerHTML=html;
+}
+async function valider(num){
+  let mdp=document.getElementById('mdp').value;
+  let r=await fetch(API+'/admin/valider',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mdp,numero:num})});
+  let d=await r.json();
+  alert("Code à envoyer sur WhatsApp à "+num+" : "+d.code);
+  voirJoueurs();
+}
+</script>
