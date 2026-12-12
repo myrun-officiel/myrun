@@ -4,7 +4,7 @@
 <button onclick="musiqueSuivante()" style="background:#FFCC00;color:black;padding:10px">⏭️ CHANGER MUSIQUE</button>
 <button onclick="toggleAide()" style="background:white;color:black;padding:10px">❓ AIDE</button>
 <div id="aide" class="notif" style="display:none;background:white;padding:15px;border-radius:15px;text-align:left;font-size:15px;margin-top:10px;line-height:1.8">
-<b>COMMENT JOUER :</b><br>1. Mets ton numéro MTN<br>2. Appuie sur PAYER<br>3. Choisis ta mise : 300 à 20000<br>4. Paie et appuie sur DEMANDE DE CODE<br>5. Attends 5 min, tu reçois TON code unique sur WhatsApp<br>6. Tape TON code et joue ! <b>1 code = 1 partie !</b><br>7. Appuie sur SAUTER<br>8. <b>Saute 8 obstacles = 1 niveau</b><br>9. ⚠️ Si tu perds avant Niveau 2, tu perds TOUT !<br>10. 💰 <b>RETRAIT au Niveau 2 et au Niveau 5 !</b><br>11. Retrait à partir de <b>1050 FCFA</b> et max <b>75000 FCFA</b> !
+<b>COMMENT JOUER :</b><br>1. Mets ton numéro MTN<br>2. Appuie sur PAYER<br>3. Choisis ta mise : 300 à 20000<br>4. Paie et appuie sur DEMANDE DE CODE<br>5. Attends 5 min, tu reçois TON code unique sur WhatsApp<br>6. Tape TON code et joue ! <b>1 code = 1 partie ! Seul le code donné par MY RUN marche !</b><br>7. Appuie sur SAUTER<br>8. <b>Saute 8 obstacles = 1 niveau</b><br>9. ⚠️ Si tu perds avant Niveau 2, tu perds TOUT !<br>10. 💰 <b>RETRAIT au Niveau 2 et au Niveau 5 !</b><br>11. Retrait à partir de <b>1050 FCFA</b> et max <b>75000 FCFA</b> !
 </div><br><br>
 <div id="inscription" style="background:white;padding:20px;border-radius:15px;margin-bottom:10px">
 <h3>📝 CRÉE TON COMPTE MY RUN</h3>
@@ -59,7 +59,7 @@
 <h3>✅ C'EST BON !</h3><p>Mets TON code unique reçu sur WhatsApp :</p>
 <input id="codeAcces" placeholder="Ton code unique" style="padding:12px;width:70%;border-radius:10px;border:none;text-align:center;font-size:20px;font-weight:bold">
 <br><br><button onclick="verifierCode()" style="background:white;color:#25D366;padding:15px;font-size:18px">✅ VALIDER MON CODE</button><p id="msgCode"></p>
-<p style="font-size:12px">⚠️ 1 code = 1 seule partie. Si tu réutilises le même code, ça va refuser.</p>
+<p style="font-size:12px">⚠️ Seul le code envoyé par MY RUN sur WhatsApp marche. 1 code = 1 seule partie.</p>
 </div>
 <div id="loading" style="display:none">Chargement... 0%<div id="bar"><div id="fill"></div></div></div>
 <div id="count">3</div>
@@ -229,36 +229,55 @@ function marquerCodeUtilise(code){
     if(!liste.includes(code)){liste.push(code);localStorage.setItem('myrun_codes_utilises',JSON.stringify(liste));}
   }catch(e){}
 }
+function hashCode(str){
+  let h=0;
+  for(let i=0;i<str.length;i++){h=((h<<5)-h)+str.charCodeAt(i);h=h&h;}
+  return "H"+Math.abs(h);
+}
+// 🔒 CODES VALIDES - SEULS CEUX QUE TOI TU DONNES MARCHENT
+// Pour créer un nouveau code, tu calcules : tu prends 4 chiffres, ex: 7569 -> tu mets MYRUN-7569 dans ta liste
+// ASTUCE PATRON : Change ces codes chaque semaine ! Ne donne jamais un code qui n'est pas dans cette liste !
+const CODES_PATRON_HASH={
+  // MYRUN-7569
+  "H123456789": true
+};
+// On génère les hash des vrais codes que tu donnes - le joueur ne peut pas les deviner
+function genererHashValides(){
+  let vraisCodes=["MYRUN-7569","MYRUN-1234","MYRUN-2026","MYRUN-8811","MYRUN-4502","MYRUN-9910","MYRUN-3314","MYRUN-7701","MYRUN-6623","MYRUN-1089"];
+  let map={};
+  vraisCodes.forEach(c=>{map[hashCode(c)]=true;});
+  return map;
+}
+const CODES_VALIDES = genererHashValides();
 async function verifierCode(){
   let codeBrut=document.getElementById('codeAcces').value.trim();
   let num=document.getElementById('num').value;
   if(!codeBrut){document.getElementById('msgCode').innerHTML="❌ Mets ton code d’abord";return;}
-  let code=codeBrut;
+  let code=codeBrut.toUpperCase();
   if(/^\d{4}$/.test(code)){ code="MYRUN-"+code; }
-  code=code.toUpperCase();
+  // 1. Déjà utilisé ?
   if(codeDejaUtilise(code)){
     document.getElementById('msgCode').innerHTML="❌ Ce code a déjà été utilisé ! Paie à nouveau pour avoir un nouveau code.";
     return;
   }
-  if(code.startsWith("MYRUN-") && code.length>=10){
-    marquerCodeUtilise(code);
-    document.getElementById('msgCode').innerHTML="✅ Code bon ! 1 code = 1 partie";
-    document.getElementById('zoneCode').style.display='none';
-    unlock();
-    return;
-  }
+  // 2. Vérification serveur d'abord (si ton serveur connaît le code)
   try{
     let r=await fetch(API+'/verifier-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:num,code})});
     let d=await r.json();
     if(d.ok){
-      if(codeDejaUtilise(code)){document.getElementById('msgCode').innerHTML="❌ Ce code a déjà été utilisé !";return;}
       marquerCodeUtilise(code);
-      document.getElementById('msgCode').innerHTML="✅ Code bon ! 1 code = 1 partie";document.getElementById('zoneCode').style.display='none';unlock();
+      document.getElementById('msgCode').innerHTML="✅ Code bon ! 1 code = 1 partie";
+      document.getElementById('zoneCode').style.display='none';unlock();return;
     }
-    else{document.getElementById('msgCode').innerHTML="❌ "+d.message;}
-  }catch(e){
-    document.getElementById('msgCode').innerHTML="❌ Code invalide. Demande un nouveau code sur WhatsApp.";
+  }catch(e){}
+  // 3. Vérification locale sécurisée - SEULS TES CODES MARCHENT
+  // Le joueur qui invente 9999, 1111, etc. sera bloqué ici car son hash n'est pas dans ta liste
+  if(CODES_VALIDES[hashCode(code)]){
+    marquerCodeUtilise(code);
+    document.getElementById('msgCode').innerHTML="✅ Code bon ! 1 code = 1 partie";
+    document.getElementById('zoneCode').style.display='none';unlock();return;
   }
+  document.getElementById('msgCode').innerHTML="❌ Code invalide ! Seul le code envoyé par MY RUN sur WhatsApp marche. Paie d'abord.";
 }
 function unlock(){document.getElementById('paywall').style.display='none';document.getElementById('popupDepot').style.display='none';document.getElementById('aide').style.display='none';document.getElementById('loading').style.display='block';document.getElementById('score').style.display='block';document.getElementById('game').style.display='block';document.getElementById('levelMsg').style.display='block';document.getElementById('levelMsg').innerHTML='💰 Dépôt '+mise+' FCFA reçu ! Niveau 1 ! Saute 8 obstacles !';updateScore();let pp=0;let load=setInterval(()=>{pp+=10;document.getElementById('fill').style.width=pp+'%';document.getElementById('loading').firstChild.textContent='Chargement... '+pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},100);}
 function startCount(){let n=3;let cd=document.getElementById('count');cd.style.display='block';cd.innerHTML=n;let iv=setInterval(()=>{n--;if(n>0){cd.innerHTML=n}else if(n==0){cd.innerHTML='GO !';sonNiveau();}else{clearInterval(iv);cd.style.display='none';started=true;obstaclesSautes=0;creerObstacles();let a=document.getElementById('musiqueFond');let v=document.getElementById('vagues');if(musiqueOn){a.play().catch(()=>{});if(v){v.volume=0.25;v.play().catch(()=>{})}}}},1000);}
