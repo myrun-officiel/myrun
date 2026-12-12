@@ -3,68 +3,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MyRun - Jeu</title>
+<title>MyRun - LE JEU</title>
 <style>
-body{font-family:Arial;text-align:center;background:#111;color:white;margin:0;padding:20px}
-h1{color:#00ff88}
-#game{width:100%;max-width:600px;height:200px;background:#222;margin:20px auto;position:relative;overflow:hidden;border-radius:10px}
-#player{width:40px;height:40px;background:#00ff88;position:absolute;bottom:0;left:30px;border-radius:8px;font-size:30px;line-height:40px}
-#obstacle{width:30px;height:30px;background:red;position:absolute;bottom:0;right:0;border-radius:5px}
-button{padding:12px 20px;background:#00ff88;border:none;border-radius:8px;font-weight:bold;font-size:16px}
-input{padding:12px;border-radius:8px;border:none;width:200px}
+body{text-align:center;font-family:Arial;background:#87CEEB;margin:0;padding:10px}
+h2{margin:5px}
+#loading{font-size:20px;font-weight:bold}
+#bar{width:80%;height:22px;background:white;margin:10px auto;border-radius:10px;overflow:hidden;border:1px solid #ccc}
+#fill{height:100%;width:0%;background:#25D366}
+#count{font-size:80px;font-weight:bold;color:#25D366;display:none;margin:10px}
+#score{font-size:18px;font-weight:bold;background:white;padding:8px;border-radius:10px;display:inline-block;margin:5px}
+#game{width:100%;max-width:600px;height:320px;margin:10px auto;background:linear-gradient(#87CEEB 0%,#87CEEB 55%,#555 55%,#333 100%);position:relative;overflow:hidden;border-radius:10px;border:3px solid #333}
+#player{position:absolute;bottom:70px;left:20px;font-size:55px;z-index:10;transition:bottom .2s}
+#coin{position:absolute;bottom:90px;left:350px;font-size:45px;filter:drop-shadow(0 0 10px gold)}
+#train{position:absolute;bottom:60px;left:600px;font-size:60px}
+button{padding:12px 18px;border-radius:10px;border:none;background:#25D366;color:white;font-size:16px;margin:5px;font-weight:bold}
+button.orange{background:#ff8800}
+input{padding:12px;font-size:18px;border-radius:10px;border:2px solid #333;text-align:center;width:120px}
+#msg{font-size:22px;font-weight:bold;color:red;display:none}
 </style>
 </head>
 <body>
-<h1>🏃 MyRun - LE JEU</h1>
+<h2>🏃 BRAZZAVILLE RUN - MyRun</h2>
+
+<div id="loading">Chargement... 0%<div id="bar"><div id="fill"></div></div></div>
+<div id="count">3</div>
+
+<div id="codeBox">
 <p>Entre ton code pour jouer :</p>
-<input id="code" placeholder="Ton code...">
+<input id="codeInput" type="text" placeholder="Code" value="4444">
 <br><br>
-<button onclick="verifier()">JOUER</button>
-<p id="msg"></p>
-<h2>Score : <span id="score">0</span></h2>
-<div id="game" style="display:none">
-<div id="player">🏃</div>
-<div id="obstacle">🧱</div>
+<button onclick="checkCode()">JOUER ▶️</button>
+<p id="codeMsg"></p>
 </div>
-<button id="jumpBtn" onclick="sauter()" style="display:none">⬆️ SAUTER</button>
+
+<div id="gameArea" style="display:none">
+<div id="score">💰 Pièces: 0 | ❤️ Vies: 3 | 🏆 Score: 0</div>
+<div id="game"><div id="player">🏃🏿</div><div id="coin">🪙</div><div id="train">🚂</div></div>
+<div id="msg">Tu as perdu ! 😢<br>Score : <span id="finalScore">0</span></div>
+<br>
+<button onclick="jump()">SAUTER ⬆️</button>
+<button class="orange" onclick="pay()">REJOUER 25 FCFA 💰</button>
+<br><button onclick="location.reload()">🔄 RECOMMENCER</button>
+</div>
+
 <script>
-let score=0, jeuEnCours=false, posY=0, obsX=600;
-function verifier(){
-  let c=document.getElementById('code').value;
-  if(!c){ document.getElementById('msg').innerText='Mets ton code d’abord frère !'; return; }
-  document.getElementById('msg').innerText='Code accepté ! Bonne course ! 🏃';
-  document.getElementById('game').style.display='block';
-  document.getElementById('jumpBtn').style.display='inline-block';
-  demarrer();
+let coins=0,lives=3,score=0,jumping=false,over=false,started=false;
+let coinX=350,trainX=600;
+let p=0;
+let load=setInterval(()=>{
+p+=5;
+document.getElementById('fill').style.width=p+'%';
+document.getElementById('loading').firstChild.textContent='Chargement... '+p+'%';
+if(p>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}
+},50);
+function startCount(){
+let n=3;let cd=document.getElementById('count');cd.style.display='block';cd.innerHTML=n;
+let iv=setInterval(()=>{
+n--;
+if(n>0){cd.innerHTML=n}
+else if(n==0){cd.innerHTML='GO !'}
+else{clearInterval(iv);cd.style.display='none';}
+},1000);
 }
-function sauter(){
-  if(posY>0) return;
-  let h=0;
-  let up=setInterval(()=>{
-    h+=10; posY=h;
-    document.getElementById('player').style.bottom=posY+'px';
-    if(h>=80) { clearInterval(up);
-      let down=setInterval(()=>{
-        h-=10; posY=h;
-        document.getElementById('player').style.bottom=posY+'px';
-        if(h<=0){ clearInterval(down); posY=0; }
-      },20);
-    }
-  },20);
+function checkCode(){
+let v=document.getElementById('codeInput').value;
+if(v==='4444'){
+document.getElementById('codeBox').style.display='none';
+document.getElementById('gameArea').style.display='block';
+started=true;
+}else{
+document.getElementById('codeMsg').innerHTML='❌ Mauvais code ! Mets 4444';
 }
-function demarrer(){
-  if(jeuEnCours) return; jeuEnCours=true; score=0;
-  setInterval(()=>{
-    if(!jeuEnCours) return;
-    obsX-=8;
-    if(obsX<0){ obsX=600; score+=10; document.getElementById('score').innerText=score; }
-    document.getElementById('obstacle').style.right=(600-obsX)+'px';
-    if(obsX<80 && obsX>30 && posY<30){
-      jeuEnCours=false;
-      document.getElementById('msg').innerText='💥 PERDU ! Score : '+score+' - Recharge la page pour rejouer';
-    }
-  },30);
 }
+function jump(){
+if(jumping||over||!started)return;
+jumping=true;
+let pl=document.getElementById('player');
+pl.style.bottom='190px';
+setTimeout(()=>{pl.style.bottom='70px';jumping=false},450);
+}
+function updateScore(){
+document.getElementById('score').innerHTML='💰 Pièces: '+coins+' | ❤️ Vies: '+lives+' | 🏆 Score: '+score;
+}
+setInterval(()=>{
+if(over||!started)return;
+coinX-=8;if(coinX<0)coinX=350;
+document.getElementById('coin').style.left=coinX+'px';
+trainX-=12;if(trainX<0)trainX=600;
+document.getElementById('train').style.left=trainX+'px';
+score++;updateScore();
+if(coinX<70&&coinX>10&&!jumping){coins++;score+=10;updateScore();coinX=350}
+if(trainX<70&&trainX>0&&!jumping){
+lives--;updateScore();trainX=600;
+if(lives<=0){
+over=true;
+document.getElementById('msg').style.display='block';
+document.getElementById('finalScore').innerHTML=score;
+alert('PERDU ! Tu as '+coins+' pièces, Score '+score);
+}
+}
+},50);
+function pay(){window.open('https://wa.me/24267743633?text=Je veux rejouer 25 FCFA - MyRun','_blank')}
+document.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){jump()}});
 </script>
 </body>
 </html>
