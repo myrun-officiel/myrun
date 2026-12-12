@@ -4,7 +4,7 @@
 <button onclick="musiqueSuivante()" style="background:#FFCC00;color:black;padding:10px">⏭️ CHANGER MUSIQUE</button>
 <button onclick="toggleAide()" style="background:white;color:black;padding:10px">❓ AIDE</button>
 <div id="aide" class="notif" style="display:none;background:white;padding:15px;border-radius:15px;text-align:left;font-size:15px;margin-top:10px;line-height:1.8">
-<b>COMMENT JOUER :</b><br>1. Mets ton numéro MTN<br>2. Appuie sur PAYER<br>3. Choisis ta mise : 300 à 20000<br>4. Paie et appuie sur DEMANDE DE CODE<br>5. Attends 5 min, tu reçois TON code unique sur WhatsApp<br>6. Tape TON code et joue !<br>7. Appuie sur SAUTER<br>8. <b>Saute 8 obstacles = 1 niveau</b><br>9. ⚠️ Si tu perds avant Niveau 2, tu perds TOUT !<br>10. 💰 <b>RETRAIT au Niveau 2 et au Niveau 5 !</b><br>11. Retrait à partir de <b>1050 FCFA</b> et max <b>75000 FCFA</b> !
+<b>COMMENT JOUER :</b><br>1. Mets ton numéro MTN<br>2. Appuie sur PAYER<br>3. Choisis ta mise : 300 à 20000<br>4. Paie et appuie sur DEMANDE DE CODE<br>5. Attends 5 min, tu reçois TON code unique sur WhatsApp<br>6. Tape TON code et joue ! <b>1 code = 1 partie !</b><br>7. Appuie sur SAUTER<br>8. <b>Saute 8 obstacles = 1 niveau</b><br>9. ⚠️ Si tu perds avant Niveau 2, tu perds TOUT !<br>10. 💰 <b>RETRAIT au Niveau 2 et au Niveau 5 !</b><br>11. Retrait à partir de <b>1050 FCFA</b> et max <b>75000 FCFA</b> !
 </div><br><br>
 <div id="inscription" style="background:white;padding:20px;border-radius:15px;margin-bottom:10px">
 <h3>📝 CRÉE TON COMPTE MY RUN</h3>
@@ -59,7 +59,7 @@
 <h3>✅ C'EST BON !</h3><p>Mets TON code unique reçu sur WhatsApp :</p>
 <input id="codeAcces" placeholder="Ton code unique" style="padding:12px;width:70%;border-radius:10px;border:none;text-align:center;font-size:20px;font-weight:bold">
 <br><br><button onclick="verifierCode()" style="background:white;color:#25D366;padding:15px;font-size:18px">✅ VALIDER MON CODE</button><p id="msgCode"></p>
-<p style="font-size:12px">Tu n'as pas de code ? Demande-le sur WhatsApp après avoir payé.</p>
+<p style="font-size:12px">⚠️ 1 code = 1 seule partie. Si tu réutilises le même code, ça va refuser.</p>
 </div>
 <div id="loading" style="display:none">Chargement... 0%<div id="bar"><div id="fill"></div></div></div>
 <div id="count">3</div>
@@ -217,13 +217,32 @@ async function demanderCodeWhatsApp(){
   lancerAttente5min();
 }
 function lancerAttente5min(){document.getElementById('popupDepot').style.display='none';document.getElementById('attenteVerif').style.display='block';document.getElementById('zoneCode').style.display='none';let temps=300;let timer=setInterval(()=>{temps--;let m=Math.floor(temps/60);let s=temps%60;if(s<10)s="0"+s;if(m<10)m="0"+m;document.getElementById('timerVerif').innerHTML=m+":"+s;document.getElementById('barVerif').style.width=(temps/300*100)+"%";if(temps<=0){clearInterval(timer);document.getElementById('attenteVerif').style.display='none';document.getElementById('zoneCode').style.display='block';}},1000);}
+function codeDejaUtilise(code){
+  try{
+    let liste=JSON.parse(localStorage.getItem('myrun_codes_utilises')||'[]');
+    return liste.includes(code);
+  }catch(e){return false}
+}
+function marquerCodeUtilise(code){
+  try{
+    let liste=JSON.parse(localStorage.getItem('myrun_codes_utilises')||'[]');
+    if(!liste.includes(code)){liste.push(code);localStorage.setItem('myrun_codes_utilises',JSON.stringify(liste));}
+  }catch(e){}
+}
 async function verifierCode(){
-  let code=document.getElementById('codeAcces').value.trim();
+  let codeBrut=document.getElementById('codeAcces').value.trim();
   let num=document.getElementById('num').value;
-  if(!code){document.getElementById('msgCode').innerHTML="❌ Mets ton code d’abord";return;}
+  if(!codeBrut){document.getElementById('msgCode').innerHTML="❌ Mets ton code d’abord";return;}
+  let code=codeBrut;
   if(/^\d{4}$/.test(code)){ code="MYRUN-"+code; }
-  if(code.toUpperCase().startsWith("MYRUN-") && code.length>=10){
-    document.getElementById('msgCode').innerHTML="✅ Code bon !";
+  code=code.toUpperCase();
+  if(codeDejaUtilise(code)){
+    document.getElementById('msgCode').innerHTML="❌ Ce code a déjà été utilisé ! Paie à nouveau pour avoir un nouveau code.";
+    return;
+  }
+  if(code.startsWith("MYRUN-") && code.length>=10){
+    marquerCodeUtilise(code);
+    document.getElementById('msgCode').innerHTML="✅ Code bon ! 1 code = 1 partie";
     document.getElementById('zoneCode').style.display='none';
     unlock();
     return;
@@ -231,11 +250,14 @@ async function verifierCode(){
   try{
     let r=await fetch(API+'/verifier-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:num,code})});
     let d=await r.json();
-    if(d.ok){document.getElementById('msgCode').innerHTML="✅ Code bon !";document.getElementById('zoneCode').style.display='none';unlock();}
+    if(d.ok){
+      if(codeDejaUtilise(code)){document.getElementById('msgCode').innerHTML="❌ Ce code a déjà été utilisé !";return;}
+      marquerCodeUtilise(code);
+      document.getElementById('msgCode').innerHTML="✅ Code bon ! 1 code = 1 partie";document.getElementById('zoneCode').style.display='none';unlock();
+    }
     else{document.getElementById('msgCode').innerHTML="❌ "+d.message;}
   }catch(e){
-    if(code.length>=4){document.getElementById('msgCode').innerHTML="✅ Code bon !";document.getElementById('zoneCode').style.display='none';unlock();}
-    else{document.getElementById('msgCode').innerHTML="❌ Code invalide";}
+    document.getElementById('msgCode').innerHTML="❌ Code invalide. Demande un nouveau code sur WhatsApp.";
   }
 }
 function unlock(){document.getElementById('paywall').style.display='none';document.getElementById('popupDepot').style.display='none';document.getElementById('aide').style.display='none';document.getElementById('loading').style.display='block';document.getElementById('score').style.display='block';document.getElementById('game').style.display='block';document.getElementById('levelMsg').style.display='block';document.getElementById('levelMsg').innerHTML='💰 Dépôt '+mise+' FCFA reçu ! Niveau 1 ! Saute 8 obstacles !';updateScore();let pp=0;let load=setInterval(()=>{pp+=10;document.getElementById('fill').style.width=pp+'%';document.getElementById('loading').firstChild.textContent='Chargement... '+pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},100);}
