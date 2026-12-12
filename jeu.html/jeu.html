@@ -3,7 +3,7 @@
 <button onclick="toggleMusique()" id="btnMusique" style="background:#25D366;color:white;padding:10px">🎵 MUSIQUE : ON</button>
 <button onclick="toggleAide()" style="background:white;color:black;padding:10px">❓ AIDE</button>
 <div id="aide" class="notif" style="display:none;background:white;padding:15px;border-radius:15px;text-align:left;font-size:15px;margin-top:10px;line-height:1.8">
-<b>COMMENT JOUER :</b><br>1. Mets ton numéro MTN<br>2. Appuie sur PAYER<br>3. Choisis ta mise : 300 à 20000<br>4. Paie et appuie sur DEMANDE DE CODE<br>5. Attends 5 min, tu reçois TON code unique sur WhatsApp<br>6. Tape TON code et joue !<br>7. Appuie sur SAUTER<br>8. <b>Saute 8 obstacles = 1 niveau</b><br>9. ⚠️ Si tu perds avant Niveau 5, tu perds TOUT !<br>10. Niveau 5 = tu retires TOUT !
+<b>COMMENT JOUER :</b><br>1. Mets ton numéro MTN<br>2. Appuie sur PAYER<br>3. Choisis ta mise : 300 à 20000<br>4. Paie et appuie sur DEMANDE DE CODE<br>5. Attends 5 min, tu reçois TON code unique sur WhatsApp<br>6. Tape TON code et joue !<br>7. Appuie sur SAUTER<br>8. <b>Saute 8 obstacles = 1 niveau</b><br>9. ⚠️ Si tu perds avant Niveau 5, tu perds TOUT !<br>10. Retrait à partir de <b>1050 FCFA</b> et max <b>75000 FCFA</b> !
 </div><br><br>
 <div id="inscription" style="background:white;padding:20px;border-radius:15px;margin-bottom:10px">
 <h3>📝 CRÉE TON COMPTE MY RUN</h3>
@@ -67,15 +67,23 @@
 <div class="nuage n1">☁️</div><div class="nuage n2">☁️</div><div class="nuage n3">☁️</div>
 <div class="plage-decor">🌴 🏖️ 🐚 🌴 🏖️</div>
 <div style="position:absolute;bottom:95px;left:0;width:100%;text-align:center;color:white;font-size:18px;letter-spacing:15px;z-index:4">- - - - - - - - - - - -</div>
-<div id="player">🏃🏿‍♂️</div>
+<div id="player"><div id="playerBody">🏃🏿‍♂️</div><div id="ombre" style="position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);width:45px;height:8px;background:rgba(0,0,0,0.3);border-radius:50%"></div></div>
 <div id="bienvenue" class="notif" style="position:absolute;top:20px;left:0;width:100%;text-align:center;font-size:20px;font-weight:bold;color:white;text-shadow:2px 2px 4px black">Bienvenue sur la plage MY RUN ! 🏖️</div>
 <div id="pauseHit" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);color:white;text-align:center;padding-top:40px;z-index:20"><h2>💥 Oups !</h2><p>Il te reste <span id="viesRestantes"></span> vies.</p><div id="countHit" style="font-size:80px;font-weight:bold;color:#FFCC00">3</div></div>
 <div id="pauseNiveau" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(37,211,102,0.95);color:white;text-align:center;padding-top:20px;z-index:20"><h2>🎉 BRAVO !</h2><p id="texteNiveau"></p><button onclick="passerNiveau()" style="background:white;color:#25D366;padding:15px;font-size:18px">➡️ PASSER AU NIVEAU SUIVANT</button></div>
 <div id="perduTout" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(255,0,0,0.9);color:white;text-align:center;padding-top:50px;z-index:30"><h2>😢 TU AS PERDU TOUT TON ARGENT !</h2><p id="textePerdu"></p><button onclick="recommencerJeu()" style="background:white;color:red;padding:15px;font-size:18px">🔄 RECOMMENCER À ZÉRO</button></div>
+<div id="popupPartage" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.92);color:white;text-align:center;padding-top:30px;z-index:40">
+<h2>😱 OUPS ! PLUS DE VIE !</h2>
+<p style="font-size:18px;padding:0 15px">Tu as perdu toutes tes vies au Niveau <span id="niveauPerdu"></span> !<br><br>🔥 <b>Bonne nouvelle :</b><br>Partage le lien MY RUN à tes amis<br>et gagne <b style="color:#25D366;font-size:22px">+1 VIE ❤️</b> pour continuer !</p>
+<button onclick="partagerPourVie()" style="background:#25D366;color:white;padding:15px;font-size:18px;width:85%">📲 PARTAGER LE LIEN + GAGNER 1 VIE</button>
+<br><button onclick="abandonnerPartage()" style="background:white;color:red;padding:12px;font-size:16px">❌ NON, J'ABANDONNE</button>
+<p id="msgPartage" style="font-size:14px;color:#FFCC00"></p>
+</div>
 </div>
 <br><button onclick="jump()">SAUTER ⬆️</button>
 <div id="retrait" class="notif-gain" style="display:none;background:#25D366;color:white;padding:20px;border-radius:15px;margin-top:10px">
 <h3>🎉 NIVEAU 5 ! RETRAIT</h3><p id="gainFinal"></p>
+<p style="font-size:13px">Retrait de 1050 FCFA à 75000 FCFA maximum</p>
 <button onclick="ouvrirRetrait()" style="background:white;color:#25D366;padding:15px">💰 RETIRER</button>
 <div id="popupRetrait" class="notif" style="display:none;background:white;color:black;padding:15px;border-radius:10px;margin-top:10px">
 <p id="retraitDetail"></p><input id="pinRetrait" type="password" placeholder="Ton code PIN" style="padding:12px;width:85%;border-radius:10px;border:1px solid #ccc;text-align:center">
@@ -107,8 +115,14 @@ body{text-align:center;font-family:Arial;background:#87CEEB;margin:0;padding:10p
 @keyframes nuageMove{from{left:100%}to{left:-80px}}
 .plage-decor{position:absolute;bottom:165px;left:0;width:200%;font-size:28px;animation:decorMove linear infinite;animation-duration:8s;white-space:nowrap}
 @keyframes decorMove{from{left:0}to{left:-50%}}
-#player{position:absolute;bottom:70px;left:20px;font-size:60px;z-index:10;transform:scaleX(-1);animation:run 0.4s infinite}
-@keyframes run{0%{transform:scaleX(-1) translateY(0)}50%{transform:scaleX(-1) translateY(-10px)}100%{transform:scaleX(-1) translateY(0)}}
+/* === PERSONNAGE QUI COURT VRAIMENT === */
+#player{position:absolute;bottom:70px;left:20px;font-size:60px;z-index:10;transform:scaleX(-1);width:65px;height:70px}
+#playerBody{position:absolute;top:0;left:0;width:100%;text-align:center;animation:courirVrai 0.28s infinite}
+@keyframes courirVrai{0%{transform:translateY(0) rotate(-3deg) scale(1)}25%{transform:translateY(-12px) rotate(2deg) scale(1.05)}50%{transform:translateY(0) rotate(-2deg) scale(1)}75%{transform:translateY(-10px) rotate(3deg) scale(1.05)}100%{transform:translateY(0) rotate(-3deg) scale(1)}}
+#player.saut #playerBody{animation:sautPose 0.6s forwards}
+@keyframes sautPose{0%{transform:translateY(0) rotate(-10deg) scale(1.1)}50%{transform:translateY(-25px) rotate(8deg) scale(1.15)}100%{transform:translateY(0) rotate(0deg)}}
+.poussiere{position:absolute;bottom:65px;left:25px;font-size:14px;z-index:4;pointer-events:none;animation:pouss 0.5s forwards}
+@keyframes pouss{from{opacity:0.8;transform:translateX(0) scale(0.8)}to{opacity:0;transform:translateX(-30px) scale(1.6)}}
 #bar{width:80%;height:20px;background:white;margin:10px auto;border-radius:10px;overflow:hidden}
 #fill{height:100%;width:0%;background:#FFCC00}
 #count{font-size:80px;font-weight:bold;color:#FFCC00;display:none;animation:zoom 0.8s infinite}
@@ -119,13 +133,25 @@ button:active{transform:scale(0.95)}
 </style>
 <script>
 const API="https://myrun-g9ex.onrender.com";
+const LIEN_JEU="https://myrun-jeu.onrender.com/jeu.html/jeu.html";
 let coins=0,lives=3,level=1,gain=0,mise=300,soldeMyRun=0,jumping=false,over=false,started=false,pauseJeu=false,musiqueOn=true,argentPerdu=0;
 let obstaclesSautes=0;
+let aDejaPartage=false;
 let game=document.getElementById('game');
-// === PIECE PETITE ===
 let c=document.createElement('div');c.innerHTML='🪙';c.className='piece';c.style.left='300px';game.appendChild(c);
 let coinX=300;
-// === OBSTACLES PAR NIVEAU + ESPACES ===
+// === COURSE REELLE : JAMBES + POUSSIERE ===
+let framesCourse=['🏃🏿‍♂️','🏃🏿‍♂️‍➡️','🏃🏿','🏃🏿‍♂️'];
+let frameIdx=0;
+setInterval(()=>{
+  if(!started||over||pauseJeu||jumping) return;
+  frameIdx=(frameIdx+1)%framesCourse.length;
+  let b=document.getElementById('playerBody');
+  if(b) b.innerHTML=framesCourse[frameIdx];
+  // poussiere derriere pieds
+  let p=document.createElement('div');p.innerHTML='💨';p.className='poussiere';game.appendChild(p);
+  setTimeout(()=>p.remove(),500);
+},140);
 function obstaclesDuNiveau(niv){
   if(niv===1) return [{emoji:'🪨',taille:45},{emoji:'🪨',taille:45}];
   if(niv===2) return [{emoji:'🪨',taille:45},{emoji:'🦀',taille:38},{emoji:'⛱️',taille:48}];
@@ -138,13 +164,10 @@ function creerObstacles(){
   obstaclesActifs.forEach(o=>{if(o.el) o.el.remove();});
   obstaclesActifs=[];
   let liste=obstaclesDuNiveau(level);
-  // ESPACEMENT : 450px minimum entre chaque obstacle, jamais en meme temps
   let xDepart=900;
   liste.forEach((item,idx)=>{
     let el=document.createElement('div');
-    el.innerHTML=item.emoji;
-    el.className='obstacle';
-    el.style.fontSize=item.taille+'px';
+    el.innerHTML=item.emoji;el.className='obstacle';el.style.fontSize=item.taille+'px';
     el.style.left=(xDepart+idx*500+Math.floor(Math.random()*150))+'px';
     game.appendChild(el);
     obstaclesActifs.push({el:el,x:parseFloat(el.style.left),dejaSaute:false,emoji:item.emoji});
@@ -185,23 +208,46 @@ async function verifierCode(){
 }
 function unlock(){document.getElementById('paywall').style.display='none';document.getElementById('popupDepot').style.display='none';document.getElementById('aide').style.display='none';document.getElementById('loading').style.display='block';document.getElementById('score').style.display='block';document.getElementById('game').style.display='block';document.getElementById('levelMsg').style.display='block';document.getElementById('levelMsg').innerHTML='💰 Dépôt '+mise+' FCFA reçu ! Niveau 1 ! Saute 8 obstacles !';updateScore();let pp=0;let load=setInterval(()=>{pp+=10;document.getElementById('fill').style.width=pp+'%';document.getElementById('loading').firstChild.textContent='Chargement... '+pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},100);}
 function startCount(){let n=3;let cd=document.getElementById('count');cd.style.display='block';cd.innerHTML=n;let iv=setInterval(()=>{n--;if(n>0){cd.innerHTML=n}else if(n==0){cd.innerHTML='GO !';sonNiveau();}else{clearInterval(iv);cd.style.display='none';started=true;obstaclesSautes=0;creerObstacles();let a=document.getElementById('musiqueFond');if(musiqueOn){a.play().catch(()=>{})}}},1000);}
-function jump(){if(jumping||over||!started||pauseJeu)return;jumping=true;sonSaut();let pl=document.getElementById('player');pl.style.bottom='210px';setTimeout(()=>{pl.style.bottom='70px';jumping=false},600);}
+function jump(){if(jumping||over||!started||pauseJeu)return;jumping=true;sonSaut();let pl=document.getElementById('player');pl.classList.add('saut');document.getElementById('playerBody').innerHTML='🦘';pl.style.bottom='210px';setTimeout(()=>{pl.style.bottom='70px';jumping=false;pl.classList.remove('saut');document.getElementById('playerBody').innerHTML='🏃🏿‍♂️'},600);}
 function updateScore(){document.getElementById('score').innerHTML='💰 Pièces: '+coins+' | ❤️ Vies: '+lives+' | ⭐ Niveau: '+level+' / 5 | 🎁 Gain: '+gain+' FCFA | 💳 Solde: '+(soldeMyRun+gain)+' FCFA | 🦘 Sauts: '+obstaclesSautes+'/8';}
+function peutRetirer(total){ return total>=1050 && total<=75000; }
 async function ouvrirRetrait(){
+  let total=(soldeMyRun+gain);
+  if(total<1050){alert("❌ Retrait à partir de 1050 FCFA. Tu as "+total+" FCFA. Continue à jouer !");return;}
+  if(total>75000){alert("⚠️ Retrait maximum 75000 FCFA. Tu retires 75000 FCFA."); total=75000;}
   document.getElementById('popupRetrait').style.display='block';
-  document.getElementById('retraitDetail').innerHTML='✅ PREUVE DE GAIN<br>Nom : <b>'+(document.getElementById('nomJoueur').value||'Joueur')+'</b><br>Numéro : <b>'+(document.getElementById('num').value||'')+'</b><br>Mise : <b>'+mise+' FCFA</b><br>Gain : <b>'+gain+' FCFA</b><br>Total : <b style="color:#25D366;font-size:20px">'+(soldeMyRun+gain)+' FCFA</b>';
-  let numJ=document.getElementById('num').value;let nomJ=document.getElementById('nomJoueur').value||"Joueur";let total=(soldeMyRun+gain);
+  document.getElementById('retraitDetail').innerHTML='✅ PREUVE DE GAIN<br>Nom : <b>'+(document.getElementById('nomJoueur').value||'Joueur')+'</b><br>Numéro : <b>'+(document.getElementById('num').value||'')+'</b><br>Mise : <b>'+mise+' FCFA</b><br>Gain : <b>'+gain+' FCFA</b><br>Total : <b style="color:#25D366;font-size:20px">'+total+' FCFA</b><br><small>Min 1050 - Max 75000 FCFA</small>';
+  let numJ=document.getElementById('num').value;let nomJ=document.getElementById('nomJoueur').value||"Joueur";
   try{await fetch(API+'/winner',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:numJ,nom:nomJ,mise,gain,total})});}catch(e){}
   let msg="🏆 WINNER MY RUN !%0A%0A✅ LE JOUEUR A VRAIMENT GAGNÉ !%0A%0ANom : "+nomJ+"%0ANuméro : "+numJ+"%0AMise : "+mise+" FCFA%0AGain : "+gain+" FCFA%0ATOTAL A PAYER : "+total+" FCFA";
   window.open("https://wa.me/24265787116?text="+msg,"_blank");
   notifAnim('🏆 WINNER envoyé à MY RUN !','#25D366');
 }
-function confirmerRetrait(){let pin=document.getElementById('pinRetrait').value;if(pin.length<4){document.getElementById('retraitMsg').innerHTML='❌ Mets ton PIN';return}document.getElementById('retraitMsg').innerHTML='⏳ Ça quitte MY RUN...';setTimeout(()=>{document.getElementById('retraitMsg').innerHTML='✅ C’est bon ! '+(soldeMyRun+gain)+' FCFA dans ton MTN !';soldeMyRun=0;gain=0;updateScore()},2000);}
+function confirmerRetrait(){let pin=document.getElementById('pinRetrait').value;if(pin.length<4){document.getElementById('retraitMsg').innerHTML='❌ Mets ton PIN';return}let total=(soldeMyRun+gain);if(total<1050){document.getElementById('retraitMsg').innerHTML='❌ Retrait à partir de 1050 FCFA';return}if(total>75000)total=75000;document.getElementById('retraitMsg').innerHTML='⏳ Ça quitte MY RUN...';setTimeout(()=>{document.getElementById('retraitMsg').innerHTML='✅ C’est bon ! '+total+' FCFA dans ton MTN !';soldeMyRun=0;gain=0;updateScore()},2000);}
 function pauseApresHit(){pauseJeu=true;sonHit();document.getElementById('viesRestantes').innerHTML=lives;document.getElementById('pauseHit').style.display='block';let n=3;document.getElementById('countHit').innerHTML=n;let iv=setInterval(()=>{n--;if(n>0){document.getElementById('countHit').innerHTML=n}else{clearInterval(iv);document.getElementById('pauseHit').style.display='none';pauseJeu=false;creerObstacles();coinX=600;}},1000);}
-function hit(){lives--;updateScore();if(lives<=0){over=true;sonHit();document.getElementById('musiqueFond').pause();argentPerdu=soldeMyRun+gain;document.getElementById('perduTout').style.display='block';document.getElementById('textePerdu').innerHTML='Tu étais au Niveau '+level+'<br>Tu avais : <b>'+argentPerdu+' FCFA</b><br>Tu as perdu : <b>'+argentPerdu+' FCFA</b><br>Solde : <b>0 FCFA</b>';soldeMyRun=0;gain=0;coins=0;updateScore();}else{pauseApresHit()}}
-function recommencerJeu(){document.getElementById('perduTout').style.display='none';document.getElementById('retrait').style.display='none';document.getElementById('paywall').style.display='block';document.getElementById('game').style.display='none';document.getElementById('score').style.display='none';document.getElementById('levelMsg').style.display='none';coins=0;lives=3;level=1;gain=0;mise=300;soldeMyRun=0;over=false;started=false;pauseJeu=false;obstaclesSautes=0;}
+function hit(){lives--;updateScore();if(lives<=0){sonHit();document.getElementById('musiqueFond').pause();document.getElementById('niveauPerdu').innerHTML=level;document.getElementById('popupPartage').style.display='block';pauseJeu=true;over=true;}else{pauseApresHit()}}
+function partagerPourVie(){
+  let texte="🔥 Viens jouer à MY RUN 🏃🏖️ Mise 300 FCFA, saute 8 obstacles, gagne jusqu'à 75000 FCFA ! Retrait à partir de 1050 FCFA ! Joue ici : "+LIEN_JEU;
+  let url="https://wa.me/?text="+encodeURIComponent(texte);
+  window.open(url,"_blank");
+  document.getElementById('msgPartage').innerHTML="✅ Merci ! Tu as gagné +1 VIE ! ❤️";
+  setTimeout(()=>{
+    document.getElementById('popupPartage').style.display='none';
+    lives=1; over=false; pauseJeu=false; aDejaPartage=true; updateScore(); creerObstacles();
+    document.getElementById('musiqueFond').play().catch(()=>{});
+    notifAnim('❤️ +1 VIE ! Continue !','#25D366');
+  },1200);
+}
+function abandonnerPartage(){
+  document.getElementById('popupPartage').style.display='none';
+  over=true; argentPerdu=soldeMyRun+gain;
+  document.getElementById('perduTout').style.display='block';
+  document.getElementById('textePerdu').innerHTML='Tu étais au Niveau '+level+'<br>Tu avais : <b>'+argentPerdu+' FCFA</b><br>Tu as perdu : <b>'+argentPerdu+' FCFA</b><br>Solde : <b>0 FCFA</b>';
+  soldeMyRun=0;gain=0;coins=0;updateScore();
+}
+function recommencerJeu(){document.getElementById('perduTout').style.display='none';document.getElementById('popupPartage').style.display='none';document.getElementById('retrait').style.display='none';document.getElementById('paywall').style.display='block';document.getElementById('game').style.display='none';document.getElementById('score').style.display='none';document.getElementById('levelMsg').style.display='none';coins=0;lives=3;level=1;gain=0;mise=300;soldeMyRun=0;over=false;started=false;pauseJeu=false;obstaclesSautes=0;aDejaPartage=false;}
 function passerNiveau(){document.getElementById('pauseNiveau').style.display='none';pauseJeu=false;obstaclesSautes=0;creerObstacles();updateScore();sonNiveau();}
-function niveauSuivant(){let g=mise/2;gain+=g;lives=3;sonNiveau();if(level<5){level++;pauseJeu=true;document.getElementById('pauseNiveau').style.display='block';document.getElementById('texteNiveau').innerHTML='Tu as fini le niveau '+(level-1)+' !<br>Tu as sauté <b>8 obstacles</b> !<br>Tu as gagné <b>'+g+' FCFA</b> !<br>En tout : <b>'+gain+' FCFA</b><br><br><b>Prochain niveau : '+obstaclesDuNiveau(level).map(o=>o.emoji).join(' ')+'</b>';updateScore();}else{pauseJeu=true;over=true;document.getElementById('pauseNiveau').style.display='none';document.getElementById('levelMsg').innerHTML='🏆 NIVEAU 5 ! Tu peux retirer '+(soldeMyRun+gain)+' FCFA !';document.getElementById('retrait').style.display='block';document.getElementById('gainFinal').innerHTML='Tu as mis : '+mise+' FCFA | Gagné : '+gain+' FCFA | Total : '+(soldeMyRun+gain)+' FCFA';setTimeout(()=>{alert('🎉 NIVEAU 5 ! Tu peux retirer '+(soldeMyRun+gain)+' FCFA !')},500);}}
+function niveauSuivant(){let g=mise/2;gain+=g;lives=3;sonNiveau();if(level<5){level++;pauseJeu=true;document.getElementById('pauseNiveau').style.display='block';document.getElementById('texteNiveau').innerHTML='Tu as fini le niveau '+(level-1)+' !<br>Tu as sauté <b>8 obstacles</b> !<br>Tu as gagné <b>'+g+' FCFA</b> !<br>En tout : <b>'+gain+' FCFA</b><br><br><b>Prochain niveau : '+obstaclesDuNiveau(level).map(o=>o.emoji).join(' ')+'</b>';updateScore();}else{pauseJeu=true;over=true;let total=(soldeMyRun+gain);document.getElementById('pauseNiveau').style.display='none';if(!peutRetirer(total)){document.getElementById('levelMsg').innerHTML='⚠️ Total '+total+' FCFA - Retrait à partir de 1050 FCFA !';}else{document.getElementById('levelMsg').innerHTML='🏆 NIVEAU 5 ! Tu peux retirer '+total+' FCFA !';}document.getElementById('retrait').style.display='block';document.getElementById('gainFinal').innerHTML='Tu as mis : '+mise+' FCFA | Gagné : '+gain+' FCFA | Total : '+total+' FCFA';setTimeout(()=>{alert('🎉 NIVEAU 5 ! Tu peux retirer '+total+' FCFA ! (Min 1050 - Max 75000)')},500);}}
 setInterval(()=>{if(over||!started||pauseJeu)return;let vit=4+level;let vitObs=5+level;
 coinX-=vit;if(coinX<0)coinX=600;c.style.left=coinX+'px';
 obstaclesActifs.forEach(o=>{
@@ -218,3 +264,6 @@ function nouveauJoueur(){let prenom=prenoms[Math.floor(Math.random()*prenoms.len
 for(let i=0;i<5;i++){nouveauJoueur()}
 setInterval(nouveauJoueur,3000);
 </script>
+
+    
+  
