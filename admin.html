@@ -1,30 +1,52 @@
-<h2>🔒 ADMIN MY RUN</h2>
-<input id="mdp" type="password" placeholder="Mot de passe ADMIN - 1980">
-<button onclick="voirJoueurs()">Voir les joueurs</button>
-<button onclick="voirJoueurs()">🔄 Actualiser</button>
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MY RUN ADMIN</title>
+<style>body{text-align:center;font-family:Arial;background:#111;color:white;padding:15px}input,button{padding:12px;border-radius:10px;border:none;margin:5px;font-size:16px}button{background:#FFCC00;color:black;font-weight:bold}.carte{background:white;color:black;padding:15px;border-radius:15px;margin:10px;text-align:left}.ok{background:#25D366;color:white}.rouge{background:red;color:white}</style></head>
+<body>
+<h1>🔒 MY RUN - ADMIN</h1>
+<div id="login"><p>Mot de passe admin :</p><input id="mdp" type="password" placeholder="Mot de passe"><br><button onclick="login()">ENTRER</button><p id="msg"></p></div>
+<div id="panel" style="display:none">
+<h2>👋 Bonjour Boss !</h2>
+<button onclick="voirJoueurs()">👥 Voir les joueurs</button>
+<button onclick="actualiser()" style="background:white">🔄 Actualiser</button>
+<div id="joueurs" style="text-align:left"></div>
+<h3>🎫 GÉNÉRER UN CODE</h3>
+<input id="num" placeholder="Numéro du joueur"><br>
+<input id="mise" placeholder="Mise ex: 500" type="number"><br>
+<button onclick="generer()" class="ok">✅ GÉNÉRER UN CODE</button>
+<div id="resultat"></div>
+<h3>📋 CODES GÉNÉRÉS</h3>
 <div id="liste"></div>
+<h3>🏆 WINNERS</h3>
+<div id="winners">Aucun winner pour le moment.</div>
+<button onclick="effacer()" class="rouge">🗑️ Effacer les codes</button>
+</div>
 <script>
 const API="https://myrun-g9ex.onrender.com";
+function login(){if(document.getElementById('mdp').value==="1980"){document.getElementById('login').style.display='none';document.getElementById('panel').style.display='block';afficher();voirJoueurs();}else{document.getElementById('msg').innerHTML="❌ Mauvais mot de passe";}}
+function getCodes(){try{return JSON.parse(localStorage.getItem('myrun_codes')||"[]")}catch(e){return[]}}
+function saveCodes(c){localStorage.setItem('myrun_codes',JSON.stringify(c))}
 async function voirJoueurs(){
-  let mdp=document.getElementById('mdp').value;
-  let r=await fetch(API+'/admin/joueurs?mdp='+mdp);
-  let d=await r.json();
-  if(!d.ok){alert(d.message);return;}
-  let html="<h3>Joueurs :</h3>";
-  for(let num in d.joueurs){
-    let j=d.joueurs[num];
-    html+="<div style='border:1px solid #ccc;padding:10px;margin:5px'>"+j.nom+" - "+num+" - Mise "+j.mise+" - Payé ? "+(j.paye?"✅ OUI":"❌ NON")+" - Code secret : <b>"+j.code+"</b> <button onclick=\"valider('"+num+"')\">✅ VALIDER</button></div>";
-  }
-  html+="<h3>🏆 WINNERS :</h3>";
-  if(d.winners.length==0) html+="Aucun winner";
-  d.winners.forEach(w=>{ html+="<div>🏆 "+w.nom+" ("+w.numero+") - Mise "+w.mise+" - Total à payer <b>"+w.total+" FCFA</b> - "+w.date+"</div>"; });
-  document.getElementById('liste').innerHTML=html;
+document.getElementById('joueurs').innerHTML="⏳ Chargement...";
+try{
+let r=await fetch(API+'/joueurs');let d=await r.json();
+if(!d||d.length==0){document.getElementById('joueurs').innerHTML="<p>Aucun joueur pour le moment. Les joueurs vont apparaître ici quand ils cliquent DEMANDE DE CODE.</p>";return;}
+let h="<p><b>Joueurs :</b></p>";d.forEach(j=>{h+='<div class="carte">📱 '+ (j.numero||j.num||'?') +' | Mise '+(j.mise||'?')+' FCFA<br><small>'+(j.nom||'')+'</small><br><button class="ok" onclick="remplir(\''+(j.numero||j.num)+'\',\''+(j.mise||300)+'\')">✅ Créer code pour lui</button></div>'});document.getElementById('joueurs').innerHTML=h;
+}catch(e){document.getElementById('joueurs').innerHTML="<p>⚠️ Serveur pas joignable. Tu peux quand même générer un code en bas manuellement.</p>";}
+try{let r2=await fetch(API+'/winners');let w=await r2.json();if(w&&w.length>0){let hw="";w.forEach(x=>{hw+='<div class="carte">🏆 '+(x.nom||'')+' - '+(x.numero||'')+' - Total '+(x.total||'')+' FCFA</div>'});document.getElementById('winners').innerHTML=hw;}}catch(e){}
 }
-async function valider(num){
-  let mdp=document.getElementById('mdp').value;
-  let r=await fetch(API+'/admin/valider',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mdp,numero:num})});
-  let d=await r.json();
-  alert("Code à envoyer sur WhatsApp à "+num+" : "+d.code);
-  voirJoueurs();
+function actualiser(){voirJoueurs();afficher();}
+function remplir(num,mise){document.getElementById('num').value=num;document.getElementById('mise').value=mise;window.scrollTo({top:document.getElementById('num').offsetTop,behavior:'smooth'});}
+async function generer(){
+let num=document.getElementById('num').value;let mise=document.getElementById('mise').value||300;
+if(num.length<9){alert("Mets le numéro");return;}
+let code="MYRUN-"+Math.floor(1000+Math.random()*9000);
+let codes=getCodes();codes.unshift({num:num,mise:mise,code:code,date:new Date().toLocaleString()});saveCodes(codes);
+try{await fetch(API+'/generer-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:num,mise:mise,code:code})});}catch(e){}
+document.getElementById('resultat').innerHTML='<div class="carte"><b>✅ CODE CRÉÉ !</b><br>Numéro : <b>'+num+'</b><br>Mise : <b>'+mise+' FCFA</b><br>Code : <b style="font-size:28px;color:#25D366">'+code+'</b><br><br><button onclick="copier(\''+code+'\')">📋 COPIER LE CODE</button><br><small>Envoie ce code au joueur sur WhatsApp</small></div>';
+afficher();
 }
+function copier(code){navigator.clipboard.writeText(code);alert("Code copié : "+code)}
+function afficher(){let codes=getCodes();let h="";if(codes.length==0)h="<p>Aucun code pour le moment.</p>";codes.forEach(c=>{h+='<div class="carte">📱 '+c.num+' | Mise '+c.mise+' FCFA<br>Code : <b>'+c.code+'</b><br><small>'+c.date+'</small><br><button onclick="copier(\''+c.code+'\')">📋 Copier</button> <a href="https://wa.me/'+c.num+'?text='+encodeURIComponent("Bonjour, voici ton code MY RUN : "+c.code+" Mets-le dans le jeu pour jouer !")+'" target="_blank"><button class="ok">📲 Envoyer sur WhatsApp</button></a></div>'});document.getElementById('liste').innerHTML=h;}
+function effacer(){if(confirm("Effacer tous les codes ?")){saveCodes([]);afficher();}}
 </script>
+</body></html>
