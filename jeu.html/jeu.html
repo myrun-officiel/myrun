@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>MY RUN - Plage</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#87CEEB;overflow:hidden}
 #app{max-width:480px;margin:0 auto;height:100vh;position:relative;background:linear-gradient(#87CEEB 0%, #FFE4B5 55%, #F4D03F 55%, #F4D03F 100%);overflow:hidden}
 h1{text-align:center;color:#fff;text-shadow:2px 2px #ff6b00;padding:10px;font-size:28px}
@@ -18,7 +18,6 @@ button{width:100%;padding:14px;border:none;border-radius:12px;font-size:17px;fon
 .btn-whatsapp{background:#25D366;color:#fff}
 .hidden{display:none!important}
 #jeuZone{position:relative;height:100vh;overflow:hidden;display:none}
-#plage{position:absolute;bottom:0;width:100%;height:45%;background:#F4D03F}
 #mer{position:absolute;top:0;width:100%;height:18%;background:#00bfff;overflow:hidden}
 .vague{position:absolute;white-space:nowrap;font-size:28px;animation:vague 3s linear infinite}
 @keyframes vague{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
@@ -27,30 +26,21 @@ button{width:100%;padding:14px;border:none;border-radius:12px;font-size:17px;fon
 .lane{flex:1;border-right:1px dashed rgba(0,0,0,.15)}
 #joueur{position:absolute;bottom:90px;width:52px;height:62px;left:50%;transform:translateX(-50%);font-size:48px;z-index:10;transition:left .15s, bottom .2s;text-align:center}
 .obstacle{position:absolute;width:44px;height:44px;font-size:36px;text-align:center;z-index:9;line-height:44px}
-.obstacle.parasol{font-size:38px}
-.obstacle.rocher{font-size:34px}
-.obstacle.crabe{font-size:30px}
-.obstacle.bouee{font-size:32px}
-.obstacle.requin{font-size:40px}
 .piece{position:absolute;width:22px!important;height:22px!important;font-size:14px!important;text-align:center;z-index:8;line-height:22px;background:#FFD700;border-radius:50%;border:2px solid #FFA500;box-shadow:0 0 8px #FFD700}
 #countdown{position:absolute;top:40%;left:0;right:0;text-align:center;font-size:80px;color:#fff;text-shadow:3px 3px #ff6b00;z-index:30;display:none}
 #gameOver{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:40;text-align:center;padding:20px}
-#gameOver h2{font-size:32px;margin-bottom:10px}
 .controls{position:absolute;bottom:10px;left:10px;right:10px;display:flex;gap:8px;z-index:20}
 .controls button{flex:1;background:rgba(255,255,255,.9);color:#333;padding:12px}
-.paiement-box{background:#fff3e0;border:2px solid #ff6b00;border-radius:12px;padding:12px;margin:8px 0;text-align:center}
 </style>
 </head>
 <body>
 <div id="app">
-
-<!-- ECRAN 1 : INSCRIPTION -->
 <div id="ecranInscription">
 <h1>🏖️ MY RUN 🏖️</h1>
 <div class="card">
 <h3>📝 Inscription</h3>
 <input id="nom" placeholder="Ton nom">
-<input id="numero" placeholder="Ton numéro WhatsApp ex: 064..." type="tel">
+<input id="numero" placeholder="Ton numéro WhatsApp" type="tel">
 <button class="btn-orange" onclick="sinscrire()">S'INSCRIRE</button>
 </div>
 <div id="ecranPaiement" class="card hidden">
@@ -62,65 +52,46 @@ button{width:100%;padding:14px;border:none;border-radius:12px;font-size:17px;fon
 <option value="1000">1000 FCFA</option>
 <option value="2000">2000 FCFA</option>
 </select>
-<select id="methode">
-<option value="Orange Money">Orange Money</option>
-<option value="Airtel Money">Airtel Money</option>
-</select>
-<div class="paiement-box">
-<b>Envoie <span id="miseAffiche">100</span> FCFA au :</b><br>
-<span style="font-size:20px;font-weight:bold;color:#ff6b00">06 123 45 67</span><br>
-<small>Orange Money / Airtel Money</small>
-</div>
-<input id="pin" placeholder="Ton PIN de dépôt (ex: 1234)" maxlength="10">
+<input id="pin" placeholder="Ton PIN de dépôt" maxlength="10">
 <button class="btn-green" onclick="faireDepot()">FAIRE MON DÉPÔT</button>
 <button class="btn-whatsapp" onclick="demandeCode()">📲 DEMANDE DE CODE SUR WHATSAPP</button>
 </div>
 <div id="ecranCode" class="card hidden">
 <h3>🔑 Entre ton code secret</h3>
-<p style="font-size:13px;color:#666">L'admin te l'envoie sur WhatsApp après validation.</p>
-<input id="codeInput" placeholder="Code secret ex: 123456">
+<input id="codeInput" placeholder="Code secret">
 <button class="btn-blue" onclick="validerCode()">VALIDER MON CODE</button>
 </div>
 </div>
-
-<!-- ECRAN JEU -->
 <div id="jeuZone">
 <div id="mer"><div class="vague">🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊</div></div>
 <div id="scoreBar"><span>🪙 <span id="scorePieces">0</span></span><span>🏆 Score: <span id="score">0</span></span><span>Niveau <span id="niveauAffiche">1</span></span></div>
 <div id="lanes"><div class="lane"></div><div class="lane"></div><div class="lane"></div></div>
-<div id="plage"></div>
 <div id="joueur">🏃</div>
 <div id="countdown">3</div>
 <div id="gameOver"><h2 id="gameOverTitre">💥 GAME OVER</h2><p id="gameOverText"></p><button class="btn-orange" onclick="location.reload()">🔄 REJOUER</button></div>
 <div class="controls"><button onclick="allerGauche()">⬅️</button><button onclick="sauter()">⬆️ SAUT</button><button onclick="glisser()">⬇️ GLISSE</button><button onclick="allerDroite()">➡️</button></div>
 </div>
-
 </div>
 <script>
 const API="https://myrun-g9ex.onrender.com";
 let nom="", numero="", mise=100;
 let score=0, pieces=0, niveau=1, couloir=1, enJeu=false, vitesse=6, gameInterval=null;
-
-document.getElementById('mise').addEventListener('change',e=>{mise=e.target.value;document.getElementById('miseAffiche').innerText=mise;});
-
 async function sinscrire(){
   nom=document.getElementById('nom').value.trim();
   numero=document.getElementById('numero').value.trim();
   if(!nom||!numero){alert("Mets ton nom et ton numéro");return;}
   try{await fetch(API+'/inscription',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nom,numero,mise})});}catch(e){}
   document.getElementById('ecranPaiement').classList.remove('hidden');
-  alert("Bienvenue "+nom+" ! Choisis ta mise et fais ton dépôt.");
 }
 async function faireDepot(){
   let pin=document.getElementById('pin').value.trim();
   mise=document.getElementById('mise').value;
-  if(!pin){alert("Mets ton PIN de dépôt");return;}
-  try{await fetch(API+'/depot',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nom,numero,mise,pin,methode:document.getElementById('methode').value})});}catch(e){}
+  if(!pin){alert("Mets ton PIN");return;}
+  try{await fetch(API+'/depot',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nom,numero,mise,pin})});}catch(e){}
   document.getElementById('ecranCode').classList.remove('hidden');
-  alert("Dépôt enregistré ! Clique sur DEMANDE DE CODE SUR WHATSAPP");
 }
 function demandeCode(){
-  let msg="Bonjour MY RUN ! Je suis "+nom+" ("+numero+"). J'ai fait mon dépôt de "+mise+" FCFA. PIN: "+document.getElementById('pin').value+". Envoyez-moi mon CODE SVP 🙏";
+  let msg="Bonjour MY RUN ! Je suis "+nom+" ("+numero+"). J'ai fait mon dépôt de "+mise+" FCFA. PIN: "+document.getElementById('pin').value+". Envoyez-moi mon CODE SVP";
   window.open("https://wa.me/242061234567?text="+encodeURIComponent(msg),"_blank");
   document.getElementById('ecranCode').classList.remove('hidden');
 }
@@ -130,12 +101,10 @@ async function validerCode(){
   try{
     let r=await fetch(API+'/valider-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero,code})});
     let d=await r.json();
-    if(d && d.ok===false){alert("Code incorrect ! Demande à l'admin.");return;}
+    if(d && d.ok===false){alert("Code incorrect");return;}
   }catch(e){}
   lancerJeu();
 }
-
-// ===== JEU =====
 function lancerJeu(){
   document.getElementById('ecranInscription').style.display='none';
   document.getElementById('jeuZone').style.display='block';
@@ -145,11 +114,8 @@ function lancerJeu(){
 function demarrerPartie(){
   enJeu=true; score=0; pieces=0; niveau=1; couloir=1; vitesse=6;
   placerJoueur();
-  // Boucle principale
   gameInterval=setInterval(boucleJeu,30);
-  // Spawn obstacles avec délai aléatoire - JAMAIS EN MEME TEMPS
   spawnObstacleLoop();
-  // Spawn pièces
   setInterval(()=>{if(enJeu) spawnPiece();},1200);
 }
 function placerJoueur(){
@@ -161,28 +127,23 @@ function allerGauche(){if(couloir>0){couloir--;placerJoueur();}}
 function allerDroite(){if(couloir<2){couloir++;placerJoueur();}}
 function sauter(){let j=document.getElementById('joueur'); j.style.bottom='180px'; setTimeout(()=>j.style.bottom='90px',450);}
 function glisser(){let j=document.getElementById('joueur'); j.style.bottom='40px'; j.innerText='🏄'; setTimeout(()=>{j.style.bottom='90px'; j.innerText='🏃';},450);}
-
 document.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft') allerGauche();
   if(e.key==='ArrowRight') allerDroite();
   if(e.key==='ArrowUp') sauter();
   if(e.key==='ArrowDown') glisser();
 });
-// Swipe mobile
 let startX=0;
 document.getElementById('jeuZone').addEventListener('touchstart',e=>{startX=e.touches[0].clientX;});
 document.getElementById('jeuZone').addEventListener('touchend',e=>{
   let dx=e.changedTouches[0].clientX-startX;
   if(dx<-40) allerGauche(); if(dx>40) allerDroite();
 });
-
-// === OBSTACLES - JAMAIS EN MEME TEMPS ===
 let dernierObstacleTemps=0;
 let dernierCouloir=-1;
 function spawnObstacleLoop(){
   if(!enJeu) return;
   spawnObstacle();
-  // Délai aléatoire 900ms à 1800ms entre chaque obstacle
   let delai=900+Math.random()*900;
   setTimeout(spawnObstacleLoop, delai);
 }
@@ -210,10 +171,8 @@ function spawnObstacle(){
   o.style.top='-50px';
   o.dataset.couloir=c;
   document.getElementById('jeuZone').appendChild(o);
-  o.dataset.vitesse=vitesse;
 }
 function spawnPiece(){
-  // Piece plus petite : 22px
   let p=document.createElement('div');
   p.className='piece';
   p.innerText='🪙';
@@ -250,7 +209,7 @@ function gameOver(){
   let total=pieces*10+Math.floor(score/100);
   document.getElementById('gameOver').style.display='flex';
   document.getElementById('gameOverTitre').innerText='💥 GAME OVER';
-  document.getElementById('gameOverText').innerHTML='Score: <b>'+score+'</b><br>Pièces: <b>'+pieces+'</b> 🪙<br>Niveau atteint: <b>'+niveau+'</b><br>Gain: <b>'+total+' FCFA</b>';
+  document.getElementById('gameOverText').innerHTML='Score: <b>'+score+'</b><br>Pièces: <b>'+pieces+'</b> 🪙<br>Niveau: <b>'+niveau+'</b><br>Gain: <b>'+total+' FCFA</b>';
   try{fetch(API+'/fin-partie',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero,nom,score,pieces,niveau,total})});}catch(e){}
 }
 </script>
