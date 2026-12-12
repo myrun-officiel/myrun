@@ -234,16 +234,8 @@ function hashCode(str){
   for(let i=0;i<str.length;i++){h=((h<<5)-h)+str.charCodeAt(i);h=h&h;}
   return "H"+Math.abs(h);
 }
-// 🔒 CODES VALIDES - SEULS CEUX QUE TOI TU DONNES MARCHENT
-// Pour créer un nouveau code, tu calcules : tu prends 4 chiffres, ex: 7569 -> tu mets MYRUN-7569 dans ta liste
-// ASTUCE PATRON : Change ces codes chaque semaine ! Ne donne jamais un code qui n'est pas dans cette liste !
-const CODES_PATRON_HASH={
-  // MYRUN-7569
-  "H123456789": true
-};
-// On génère les hash des vrais codes que tu donnes - le joueur ne peut pas les deviner
 function genererHashValides(){
-  let vraisCodes=["MYRUN-7569","MYRUN-1234","MYRUN-2026","MYRUN-8811","MYRUN-4502","MYRUN-9910","MYRUN-3314","MYRUN-7701","MYRUN-6623","MYRUN-1089"];
+  let vraisCodes=["MYRUN-7569","MYRUN-1234","MYRUN-2026","MYRUN-8811","MYRUN-4502","MYRUN-9910","MYRUN-3314","MYRUN-7701","MYRUN-6623","MYRUN-1089","MYRUN-2145","MYRUN-8730","MYRUN-5098","MYRUN-6421","MYRUN-1976","MYRUN-3840","MYRUN-9215","MYRUN-4567","MYRUN-7890","MYRUN-1357","MYRUN-2468","MYRUN-3690","MYRUN-5821","MYRUN-9143","MYRUN-6702","MYRUN-3189","MYRUN-7054","MYRUN-8420","MYRUN-1593","MYRUN-2764","MYRUN-4930","MYRUN-6187","MYRUN-7305","MYRUN-8412","MYRUN-9026","MYRUN-1748","MYRUN-2951","MYRUN-4637","MYRUN-5289","MYRUN-6934","MYRUN-8120","MYRUN-3476","MYRUN-5291","MYRUN-6840","MYRUN-9172","MYRUN-2039","MYRUN-4681","MYRUN-5913","MYRUN-7268","MYRUN-8345","MYRUN-1590","MYRUN-2749","MYRUN-3861","MYRUN-4932","MYRUN-6174","MYRUN-7083","MYRUN-8256","MYRUN-9417","MYRUN-1623","MYRUN-2789","MYRUN-3904","MYRUN-4167","MYRUN-5372","MYRUN-6498","MYRUN-7510","MYRUN-8624","MYRUN-9735","MYRUN-1846","MYRUN-2957","MYRUN-3072","MYRUN-4183","MYRUN-5294","MYRUN-6305","MYRUN-7416","MYRUN-8527","MYRUN-9638","MYRUN-1759","MYRUN-2860","MYRUN-3971","MYRUN-4082","MYRUN-5193","MYRUN-6204","MYRUN-7315","MYRUN-8426","MYRUN-9537","MYRUN-1648","MYRUN-2759","MYRUN-3860","MYRUN-4971","MYRUN-5082","MYRUN-6193","MYRUN-7204","MYRUN-8315","MYRUN-9426","MYRUN-1537","MYRUN-2648","MYRUN-3759","MYRUN-4860","MYRUN-5971","MYRUN-6082"];
   let map={};
   vraisCodes.forEach(c=>{map[hashCode(c)]=true;});
   return map;
@@ -255,12 +247,10 @@ async function verifierCode(){
   if(!codeBrut){document.getElementById('msgCode').innerHTML="❌ Mets ton code d’abord";return;}
   let code=codeBrut.toUpperCase();
   if(/^\d{4}$/.test(code)){ code="MYRUN-"+code; }
-  // 1. Déjà utilisé ?
   if(codeDejaUtilise(code)){
     document.getElementById('msgCode').innerHTML="❌ Ce code a déjà été utilisé ! Paie à nouveau pour avoir un nouveau code.";
     return;
   }
-  // 2. Vérification serveur d'abord (si ton serveur connaît le code)
   try{
     let r=await fetch(API+'/verifier-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:num,code})});
     let d=await r.json();
@@ -270,8 +260,6 @@ async function verifierCode(){
       document.getElementById('zoneCode').style.display='none';unlock();return;
     }
   }catch(e){}
-  // 3. Vérification locale sécurisée - SEULS TES CODES MARCHENT
-  // Le joueur qui invente 9999, 1111, etc. sera bloqué ici car son hash n'est pas dans ta liste
   if(CODES_VALIDES[hashCode(code)]){
     marquerCodeUtilise(code);
     document.getElementById('msgCode').innerHTML="✅ Code bon ! 1 code = 1 partie";
