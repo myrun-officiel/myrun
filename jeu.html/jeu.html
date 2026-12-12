@@ -1,6 +1,7 @@
 <h2 class="titre">🏃 MY RUN - PLAGE</h2>
 <p class="sous-titre">Joue sur la plage, gagne, retire ! 💰🏖️</p>
 <button onclick="toggleMusique()" id="btnMusique" style="background:#25D366;color:white;padding:10px">🎵 MUSIQUE : ON</button>
+<button onclick="musiqueSuivante()" style="background:#FFCC00;color:black;padding:10px">⏭️ CHANGER MUSIQUE</button>
 <button onclick="toggleAide()" style="background:white;color:black;padding:10px">❓ AIDE</button>
 <div id="aide" class="notif" style="display:none;background:white;padding:15px;border-radius:15px;text-align:left;font-size:15px;margin-top:10px;line-height:1.8">
 <b>COMMENT JOUER :</b><br>1. Mets ton numéro MTN<br>2. Appuie sur PAYER<br>3. Choisis ta mise : 300 à 20000<br>4. Paie et appuie sur DEMANDE DE CODE<br>5. Attends 5 min, tu reçois TON code unique sur WhatsApp<br>6. Tape TON code et joue !<br>7. Appuie sur SAUTER<br>8. <b>Saute 8 obstacles = 1 niveau</b><br>9. ⚠️ Si tu perds avant Niveau 5, tu perds TOUT !<br>10. Retrait à partir de <b>1050 FCFA</b> et max <b>75000 FCFA</b> !
@@ -97,7 +98,8 @@
 <div id="listeJoueurs"></div>
 <p style="text-align:center;font-size:12px;color:#aaa">👥 <span id="nbJoueurs">247</span> joueurs en ligne</p>
 </div>
-<audio id="musiqueFond" loop><source src="https://www.bensound.com/bensound-music/bensound-energy.mp3" type="audio/mpeg"></audio>
+<audio id="musiqueFond" loop><source src="https://cdn.pixabay.com/audio/2024/02/14/audio_3c2c3a5a7f.mp3" type="audio/mpeg"></audio>
+<audio id="vagues" loop><source src="https://cdn.pixabay.com/audio/2022/03/10/audio_1c2b8e8b3d.mp3" type="audio/mpeg"></audio>
 <style>
 body{text-align:center;font-family:Arial;background:#87CEEB;margin:0;padding:10px}
 .titre{font-size:45px;animation:bounce 1.2s infinite}
@@ -135,7 +137,7 @@ button:active{transform:scale(0.95)}
 </style>
 <script>
 const API="https://myrun-g9ex.onrender.com";
-const LIEN_JEU="https://ngaziemoanthony-source.github.io/myrun/jeu.html/jeu.html";
+const LIEN_JEU="https://myrun-officiel.github.io/myrun/jeu.html/jeu.html";
 let coins=0,lives=3,level=1,gain=0,mise=300,soldeMyRun=0,jumping=false,over=false,started=false,pauseJeu=false,musiqueOn=true,argentPerdu=0;
 let obstaclesSautes=0;
 let aDejaPartage=false;
@@ -176,7 +178,24 @@ function creerObstacles(){
 }
 function jouerSon(f,d){try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator();let g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=f;o.type='square';g.gain.value=0.1;o.start();o.stop(ctx.currentTime+d);}catch(e){}}
 function sonSaut(){jouerSon(600,0.15)}function sonPiece(){jouerSon(1000,0.1);setTimeout(()=>jouerSon(1400,0.15),100)}function sonHit(){jouerSon(200,0.4)}function sonNiveau(){jouerSon(800,0.15);setTimeout(()=>jouerSon(1000,0.15),150);setTimeout(()=>jouerSon(1400,0.3),300)}
-function toggleMusique(){musiqueOn=!musiqueOn;let a=document.getElementById('musiqueFond');if(musiqueOn){a.play();document.getElementById('btnMusique').innerHTML='🎵 MUSIQUE : ON'}else{a.pause();document.getElementById('btnMusique').innerHTML='🔇 MUSIQUE : OFF'}}
+let playlist=[
+"https://cdn.pixabay.com/audio/2024/02/14/audio_3c2c3a5a7f.mp3",
+"https://www.bensound.com/bensound-music/bensound-energy.mp3",
+"https://www.bensound.com/bensound-music/bensound-dubstep.mp3"
+];
+let idxMusique=0;
+function toggleMusique(){
+  let a=document.getElementById('musiqueFond');
+  let v=document.getElementById('vagues');
+  if(musiqueOn){musiqueOn=false;a.pause();if(v)v.pause();document.getElementById('btnMusique').innerHTML='🔇 MUSIQUE : OFF'}
+  else{musiqueOn=true;a.play().catch(()=>{});if(v){v.volume=0.25;v.play().catch(()=>{})}document.getElementById('btnMusique').innerHTML='🎵 MUSIQUE : ON'}
+}
+function musiqueSuivante(){
+  idxMusique=(idxMusique+1)%playlist.length;
+  let a=document.getElementById('musiqueFond');
+  a.src=playlist[idxMusique];a.play().catch(()=>{});
+  notifAnim('🎵 Nouvelle musique !','#25D366');
+}
 function anim(id){let e=document.getElementById(id);if(!e)return;e.style.animation='none';void e.offsetWidth;e.style.animation='pop 0.6s ease';}
 function notifAnim(texte,couleur){let n=document.createElement('div');n.innerHTML=texte;n.style.cssText='position:fixed;top:5px;left:50%;transform:translateX(-50%);background:'+couleur+';color:white;padding:8px 12px;border-radius:20px;font-size:14px;font-weight:bold;z-index:100;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.3);animation:pop 0.4s ease;pointer-events:none;max-width:90%;white-space:nowrap;overflow:hidden';document.body.appendChild(n);setTimeout(()=>{n.style.transition='0.5s';n.style.opacity='0';},1800);setTimeout(()=>{n.remove()},2300);}
 function inscrire(){let nom=document.getElementById('nomJoueur').value;let num=document.getElementById('numJoueur').value;let mdp=document.getElementById('mdpJoueur').value;if(nom.length<2){document.getElementById('msgInscription').innerHTML='❌ Mets ton nom';return}if(num.length<9){document.getElementById('msgInscription').innerHTML='❌ Mets ton numéro MTN';return}if(mdp.length<4){document.getElementById('msgInscription').innerHTML='❌ Mot de passe 4 chiffres minimum';return}document.getElementById('inscription').style.display='none';document.getElementById('connexion').style.display='block';document.getElementById('nomAffiche').innerHTML=nom;document.getElementById('num').value=num;sonNiveau();notifAnim('✅ Bienvenue '+nom+' !','#25D366')}
@@ -220,7 +239,7 @@ async function verifierCode(){
   }
 }
 function unlock(){document.getElementById('paywall').style.display='none';document.getElementById('popupDepot').style.display='none';document.getElementById('aide').style.display='none';document.getElementById('loading').style.display='block';document.getElementById('score').style.display='block';document.getElementById('game').style.display='block';document.getElementById('levelMsg').style.display='block';document.getElementById('levelMsg').innerHTML='💰 Dépôt '+mise+' FCFA reçu ! Niveau 1 ! Saute 8 obstacles !';updateScore();let pp=0;let load=setInterval(()=>{pp+=10;document.getElementById('fill').style.width=pp+'%';document.getElementById('loading').firstChild.textContent='Chargement... '+pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},100);}
-function startCount(){let n=3;let cd=document.getElementById('count');cd.style.display='block';cd.innerHTML=n;let iv=setInterval(()=>{n--;if(n>0){cd.innerHTML=n}else if(n==0){cd.innerHTML='GO !';sonNiveau();}else{clearInterval(iv);cd.style.display='none';started=true;obstaclesSautes=0;creerObstacles();let a=document.getElementById('musiqueFond');if(musiqueOn){a.play().catch(()=>{})}}},1000);}
+function startCount(){let n=3;let cd=document.getElementById('count');cd.style.display='block';cd.innerHTML=n;let iv=setInterval(()=>{n--;if(n>0){cd.innerHTML=n}else if(n==0){cd.innerHTML='GO !';sonNiveau();}else{clearInterval(iv);cd.style.display='none';started=true;obstaclesSautes=0;creerObstacles();let a=document.getElementById('musiqueFond');let v=document.getElementById('vagues');if(musiqueOn){a.play().catch(()=>{});if(v){v.volume=0.25;v.play().catch(()=>{})}}}},1000);}
 function jump(){if(jumping||over||!started||pauseJeu)return;jumping=true;sonSaut();let pl=document.getElementById('player');pl.classList.add('saut');document.getElementById('playerBody').innerHTML='🦘';pl.style.bottom='210px';setTimeout(()=>{pl.style.bottom='70px';jumping=false;pl.classList.remove('saut');document.getElementById('playerBody').innerHTML='🏃🏿‍♂️'},600);}
 function updateScore(){document.getElementById('score').innerHTML='💰 Pièces: '+coins+' | ❤️ Vies: '+lives+' | ⭐ Niveau: '+level+' / 5 | 🎁 Gain: '+gain+' FCFA | 💳 Solde: '+(soldeMyRun+gain)+' FCFA | 🦘 Sauts: '+obstaclesSautes+'/8';}
 function peutRetirer(total){ return total>=1050 && total<=75000; }
