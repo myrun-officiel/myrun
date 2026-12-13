@@ -7,7 +7,7 @@
 <button onclick="musiqueSuivante()" style="background:#FFCC00;color:black;padding:10px">⏭️ CHANGER MUSIQUE</button>
 <button onclick="toggleAide()" style="background:white;color:black;padding:10px">❓ AIDE</button>
 <div id="aide" class="notif" style="display:none;background:white;padding:15px;border-radius:15px;text-align:left;font-size:15px;margin-top:10px;line-height:1.8">
-<b>COMMENT JOUER :</b><br>1. Mets ton numéro MTN<br>2. Appuie sur PAYER<br>3. Choisis ta mise : 300 à 20000<br>4. Paie sur MTN MoMo au <b>+242 06 57 87 116</b><br>5. Fais capture de ton paiement et envoie-la<br>6. Attends 5 min, tu reçois TON code unique sur WhatsApp<br>7. Tape TON code et joue ! <b>1 code = 1 partie ! Seul le code donné par MY RUN marche !</b><br>8. Appuie sur SAUTER<br>9. <b>Saute 8 obstacles = 1 niveau</b><br>10. ⚠️ Si tu perds avant Niveau 2, tu perds TOUT !<br>11. 💰 <b>RETRAIT au Niveau 2 et au Niveau 5 !</b><br>12. Retrait à partir de <b>1050 FCFA</b> et max <b>75000 FCFA</b> !
+<b>COMMENT JOUER :</b><br>1. Mets ton numéro MTN<br>2. Appuie sur PAYER<br>3. Choisis ta mise : 300 à 20000<br>4. Paie sur MTN MoMo au <b>+242 06 57 87 116</b><br>5. Fais capture de ton paiement et envoie-la<br>6. Attends 5 min, tu reçois TON code unique sur WhatsApp<br>7. Tape TON code et joue ! <b>1 code = 1 partie ! Seul le code donné par MY RUN marche !</b><br>8. Appuie sur SAUTER<br>9. <b>Saute 8 obstacles = 1 niveau</b><br>10. ⚠️ <b>ATTENTION : Tu as seulement 3 VIES ❤️❤️❤️ pour TOUT le jeu ! Pas 3 vies par niveau ! Si tu perds tes 3 vies, tu perds TOUT !</b><br>11. ⚠️ Si tu perds avant Niveau 2, tu perds TOUT !<br>12. 💰 <b>RETRAIT au Niveau 2 et au Niveau 5 !</b><br>13. Retrait à partir de <b>1050 FCFA</b> et max <b>75000 FCFA</b> !
 </div><br><br>
 <div id="inscription" style="background:white;padding:20px;border-radius:15px;margin-bottom:10px">
 <h3>📝 CRÉE TON COMPTE MY RUN</h3>
@@ -42,8 +42,6 @@
 </div>
 <p id="msg" class="notif"></p>
 </div>
-
-<!-- ===== ICI C'EST CHANGÉ : CAPTURE AU LIEU DE PIN ===== -->
 <div id="popupDepot" class="notif" style="display:none;background:white;padding:20px;border-radius:15px;border:3px solid #FFCC00;margin-top:10px">
 <h3>💳 DÉPÔT MTN MoMo → MY RUN</h3><p id="depotDetail"></p>
 <p>MTN MoMo : <b id="mtnSolde">- - -</b> → MY RUN : <b id="myrunSolde">0 FCFA</b></p>
@@ -55,8 +53,6 @@
 <p id="depotMsg" class="notif"></p>
 <div id="depotBar" style="display:none;background:#eee;height:20px;border-radius:10px;overflow:hidden"><div id="depotFill" style="height:100%;width:0%;background:#25D366"></div></div>
 </div>
-<!-- ===== FIN CAPTURE ===== -->
-
 <div id="attenteVerif" style="display:none;background:white;padding:20px;border-radius:15px;margin-top:10px;text-align:center">
 <h3>⏳ VÉRIFICATION EN COURS...</h3><p>Ton paiement est vérifié par MY RUN. Tu vas recevoir TON code unique sur WhatsApp.</p>
 <div style="font-size:50px;font-weight:bold;color:#FFCC00" id="timerVerif">05:00</div>
@@ -265,7 +261,7 @@ async function verifierCode(){
   if(CODES_VALIDES[hashCode(code)]){marquerCodeUtilise(code);document.getElementById('msgCode').innerHTML="✅ Code bon ! 1 code = 1 partie";document.getElementById('zoneCode').style.display='none';unlock();return;}
   document.getElementById('msgCode').innerHTML="❌ Code invalide ! Seul le code envoyé par MY RUN sur WhatsApp marche. Paie d'abord.";
 }
-function unlock(){document.getElementById('paywall').style.display='none';document.getElementById('popupDepot').style.display='none';document.getElementById('aide').style.display='none';document.getElementById('loading').style.display='block';document.getElementById('score').style.display='block';document.getElementById('game').style.display='block';document.getElementById('levelMsg').style.display='block';document.getElementById('levelMsg').innerHTML='💰 Dépôt '+mise+' FCFA reçu ! Niveau 1 ! Saute 8 obstacles !';updateScore();let pp=0;let load=setInterval(()=>{pp+=10;document.getElementById('fill').style.width=pp+'%';document.getElementById('loading').firstChild.textContent='Chargement... '+pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},100);}
+function unlock(){document.getElementById('paywall').style.display='none';document.getElementById('popupDepot').style.display='none';document.getElementById('aide').style.display='none';document.getElementById('loading').style.display='block';document.getElementById('score').style.display='block';document.getElementById('game').style.display='block';document.getElementById('levelMsg').style.display='block';document.getElementById('levelMsg').innerHTML='💰 Dépôt '+mise+' FCFA reçu ! Niveau 1 ! Saute 8 obstacles ! Tu as 3 vies pour TOUT le jeu !';updateScore();let pp=0;let load=setInterval(()=>{pp+=10;document.getElementById('fill').style.width=pp+'%';document.getElementById('loading').firstChild.textContent='Chargement... '+pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},100);}
 function startCount(){let n=3;let cd=document.getElementById('count');cd.style.display='block';cd.innerHTML=n;let iv=setInterval(()=>{n--;if(n>0){cd.innerHTML=n}else if(n==0){cd.innerHTML='GO !';sonNiveau();}else{clearInterval(iv);cd.style.display='none';started=true;obstaclesSautes=0;creerObstacles();let a=document.getElementById('musiqueFond');let v=document.getElementById('vagues');if(musiqueOn){a.play().catch(()=>{});if(v){v.volume=0.25;v.play().catch(()=>{})}}}},1000);}
 function jump(){if(jumping||over||!started||pauseJeu)return;jumping=true;sonSaut();let pl=document.getElementById('player');pl.classList.add('saut');document.getElementById('playerBody').innerHTML='🦘';pl.style.bottom='210px';setTimeout(()=>{pl.style.bottom='70px';jumping=false;pl.classList.remove('saut');document.getElementById('playerBody').innerHTML='🏃🏿‍♂️'},600);}
 function updateScore(){document.getElementById('score').innerHTML='💰 Pièces: '+coins+' | ❤️ Vies: '+lives+' | ⭐ Niveau: '+level+' / 5 | 🎁 Gain: '+gain+' FCFA | 💳 Solde: '+(soldeMyRun+gain)+' FCFA | 🦘 Sauts: '+obstaclesSautes+'/8';}
@@ -314,14 +310,14 @@ function abandonnerPartage(){
 function recommencerJeu(){document.getElementById('perduTout').style.display='none';document.getElementById('popupPartage').style.display='none';document.getElementById('retrait').style.display='none';document.getElementById('paywall').style.display='block';document.getElementById('game').style.display='none';document.getElementById('score').style.display='none';document.getElementById('levelMsg').style.display='none';coins=0;lives=3;level=1;gain=0;mise=300;soldeMyRun=0;over=false;started=false;pauseJeu=false;obstaclesSautes=0;aDejaPartage=false;}
 function passerNiveau(){document.getElementById('pauseNiveau').style.display='none';pauseJeu=false;obstaclesSautes=0;creerObstacles();updateScore();sonNiveau();}
 function niveauSuivant(){
-  let g=mise/2;gain+=g;lives=3;sonNiveau();
+  let g=mise/2;gain+=g;sonNiveau();
   let niveauFini=level;
   if(niveauFini===2 || niveauFini===5){
     pauseJeu=true;
     if(niveauFini===5){over=true;}
     else{level++;}
     document.getElementById('pauseNiveau').style.display='block';
-    document.getElementById('texteNiveau').innerHTML='Tu as fini le niveau '+niveauFini+' !<br>Tu as sauté <b>8 obstacles</b> !<br>Tu as gagné <b>'+g+' FCFA</b> !<br>En tout : <b>'+gain+' FCFA</b><br><br>💰 <b>RETRAIT DISPONIBLE !</b><br>Tu peux retirer maintenant ou continuer !';
+    document.getElementById('texteNiveau').innerHTML='Tu as fini le niveau '+niveauFini+' !<br>Tu as sauté <b>8 obstacles</b> !<br>Tu as gagné <b>'+g+' FCFA</b> !<br>En tout : <b>'+gain+' FCFA</b><br>Il te reste <b>'+lives+' vies ❤️ pour tout le jeu</b><br><br>💰 <b>RETRAIT DISPONIBLE !</b><br>Tu peux retirer maintenant ou continuer !';
     document.getElementById('btnRetraitNiveau').style.display='inline-block';
     updateScore();
     if(niveauFini===5){
@@ -331,7 +327,7 @@ function niveauSuivant(){
     }
     return;
   }
-  if(level<5){level++;pauseJeu=true;document.getElementById('pauseNiveau').style.display='block';document.getElementById('btnRetraitNiveau').style.display='none';document.getElementById('texteNiveau').innerHTML='Tu as fini le niveau '+(level-1)+' !<br>Tu as sauté <b>8 obstacles</b> !<br>Tu as gagné <b>'+g+' FCFA</b> !<br>En tout : <b>'+gain+' FCFA</b><br><br><b>Prochain niveau : '+obstaclesDuNiveau(level).map(o=>o.emoji).join(' ')+'</b>';updateScore();}
+  if(level<5){level++;pauseJeu=true;document.getElementById('pauseNiveau').style.display='block';document.getElementById('btnRetraitNiveau').style.display='none';document.getElementById('texteNiveau').innerHTML='Tu as fini le niveau '+(level-1)+' !<br>Tu as sauté <b>8 obstacles</b> !<br>Tu as gagné <b>'+g+' FCFA</b> !<br>En tout : <b>'+gain+' FCFA</b><br>Il te reste <b>'+lives+' vies ❤️ pour tout le jeu</b><br><br><b>Prochain niveau : '+obstaclesDuNiveau(level).map(o=>o.emoji).join(' ')+'</b>';updateScore();}
 }
 setInterval(()=>{if(over||!started||pauseJeu)return;let vit=4+level;let vitObs=5+level;
 coinX-=vit;if(coinX<0)coinX=600;c.style.left=coinX+'px';
