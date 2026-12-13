@@ -22,6 +22,9 @@
 </div>
 <script>
 const API="https://myrun-g9ex.onrender.com";
+let listeCodesAdmin = ["MYRUN-7569","MYRUN-1234","MYRUN-2026","MYRUN-8811","MYRUN-4502","MYRUN-9910","MYRUN-3314","MYRUN-7701","MYRUN-6623","MYRUN-1089","MYRUN-2145","MYRUN-8730","MYRUN-5098","MYRUN-6421","MYRUN-1976","MYRUN-3840","MYRUN-9215","MYRUN-4567","MYRUN-7890","MYRUN-1357","MYRUN-2468","MYRUN-3690","MYRUN-5821","MYRUN-9143","MYRUN-6702","MYRUN-3189","MYRUN-7054","MYRUN-8420","MYRUN-1593","MYRUN-2764","MYRUN-4930","MYRUN-6187","MYRUN-7305","MYRUN-8412","MYRUN-9026","MYRUN-1748","MYRUN-2951","MYRUN-4637","MYRUN-5289","MYRUN-6934","MYRUN-8120","MYRUN-3476","MYRUN-5291","MYRUN-6840","MYRUN-9172","MYRUN-2039","MYRUN-4681","MYRUN-5913","MYRUN-7268","MYRUN-8345","MYRUN-1590","MYRUN-2749","MYRUN-3861","MYRUN-4932","MYRUN-6174","MYRUN-7083","MYRUN-8256","MYRUN-9417","MYRUN-1623","MYRUN-2789","MYRUN-3904","MYRUN-4167","MYRUN-5372","MYRUN-6498","MYRUN-7510","MYRUN-8624","MYRUN-9735","MYRUN-1846","MYRUN-2957","MYRUN-3072","MYRUN-4183","MYRUN-5294","MYRUN-6305","MYRUN-7416","MYRUN-8527","MYRUN-9638","MYRUN-1759","MYRUN-2860","MYRUN-3971","MYRUN-4082","MYRUN-5193","MYRUN-6204","MYRUN-7315","MYRUN-8426","MYRUN-9537","MYRUN-1648","MYRUN-2759","MYRUN-3860","MYRUN-4971","MYRUN-5082","MYRUN-6193","MYRUN-7204","MYRUN-8315","MYRUN-9426","MYRUN-1537","MYRUN-2648","MYRUN-3759","MYRUN-4860","MYRUN-5971","MYRUN-6082"];
+function getIndex(){return parseInt(localStorage.getItem('myrun_index')||"0")}
+function setIndex(v){localStorage.setItem('myrun_index',v)}
 function login(){if(document.getElementById('mdp').value==="1980"){document.getElementById('login').style.display='none';document.getElementById('panel').style.display='block';afficher();voirJoueurs();}else{document.getElementById('msg').innerHTML="❌ Mauvais mot de passe";}}
 function getCodes(){try{return JSON.parse(localStorage.getItem('myrun_codes')||"[]")}catch(e){return[]}}
 function saveCodes(c){localStorage.setItem('myrun_codes',JSON.stringify(c))}
@@ -39,7 +42,10 @@ function remplir(num,mise){document.getElementById('num').value=num;document.get
 async function generer(){
 let num=document.getElementById('num').value;let mise=document.getElementById('mise').value||300;
 if(num.length<9){alert("Mets le numéro");return;}
-let code="MYRUN-"+Math.floor(1000+Math.random()*9000);
+let idx=getIndex();
+if(idx>=listeCodesAdmin.length){alert("Plus de codes ! Tu as utilisé tous tes codes.");return;}
+let code=listeCodesAdmin[idx];
+setIndex(idx+1);
 let codes=getCodes();codes.unshift({num:num,mise:mise,code:code,date:new Date().toLocaleString()});saveCodes(codes);
 try{await fetch(API+'/generer-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:num,mise:mise,code:code})});}catch(e){}
 document.getElementById('resultat').innerHTML='<div class="carte"><b>✅ CODE CRÉÉ !</b><br>Numéro : <b>'+num+'</b><br>Mise : <b>'+mise+' FCFA</b><br>Code : <b style="font-size:28px;color:#25D366">'+code+'</b><br><br><button onclick="copier(\''+code+'\')">📋 COPIER LE CODE</button><br><small>Envoie ce code au joueur sur WhatsApp</small></div>';
@@ -47,6 +53,6 @@ afficher();
 }
 function copier(code){navigator.clipboard.writeText(code);alert("Code copié : "+code)}
 function afficher(){let codes=getCodes();let h="";if(codes.length==0)h="<p>Aucun code pour le moment.</p>";codes.forEach(c=>{h+='<div class="carte">📱 '+c.num+' | Mise '+c.mise+' FCFA<br>Code : <b>'+c.code+'</b><br><small>'+c.date+'</small><br><button onclick="copier(\''+c.code+'\')">📋 Copier</button> <a href="https://wa.me/'+c.num+'?text='+encodeURIComponent("Bonjour, voici ton code MY RUN : "+c.code+" Mets-le dans le jeu pour jouer !")+'" target="_blank"><button class="ok">📲 Envoyer sur WhatsApp</button></a></div>'});document.getElementById('liste').innerHTML=h;}
-function effacer(){if(confirm("Effacer tous les codes ?")){saveCodes([]);afficher();}}
+function effacer(){if(confirm("Effacer tous les codes ?")){saveCodes([]);setIndex(0);afficher();}}
 </script>
 </body></html>
