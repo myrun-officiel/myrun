@@ -7,7 +7,7 @@
 <button onclick="musiqueSuivante()" style="background:#FFCC00;color:black;padding:10px">⏭️ CHANGER MUSIQUE</button>
 <button onclick="toggleAide()" style="background:white;color:black;padding:10px">❓ AIDE</button>
 <div id="aide" class="notif" style="display:none;background:white;padding:15px;border-radius:15px;text-align:left;font-size:15px;margin-top:10px;line-height:1.8">
-<b>COMMENT JOUER :</b><br>1. Mets ton numéro MTN<br>2. Appuie sur PAYER<br>3. Choisis ta mise : 300 à 20000<br>4. Paie sur MTN MoMo au <b>+242 06 57 87 116</b><br>5. Fais capture de ton paiement et envoie-la<br>6. Attends 5 min, tu reçois TON code unique sur WhatsApp<br>7. Tape TON code et joue ! <b>1 code = 1 partie ! Seul le code donné par MY RUN marche !</b><br>8. Appuie sur SAUTER<br>9. <b>Saute 8 obstacles = 1 niveau</b><br>10. ⚠️ <b>ATTENTION : Tu as seulement 3 VIES ❤️❤️❤️ pour TOUT le jeu ! Pas 3 vies par niveau ! Si tu perds tes 3 vies, tu perds TOUT !</b><br>11. ⚠️ Si tu perds avant Niveau 2, tu perds TOUT !<br>12. 💰 <b>RETRAIT au Niveau 2 et au Niveau 5 !</b><br>13. Retrait à partir de <b>1050 FCFA</b> et max <b>75000 FCFA</b> !
+<b>COMMENT JOUER :</b><br>1. Mets ton numéro MTN<br>2. Appuie sur PAYER<br>3. Choisis ta mise : 300 à 20000<br>4. Paie sur MTN MoMo au <b id="numAide">+242 TON NOUVEAU NUMERO</b><br>5. Fais capture de ton paiement et envoie-la<br>6. Attends 5 min, tu reçois TON code unique sur WhatsApp<br>7. Tape TON code et joue ! <b>1 code = 1 partie ! Seul le code donné par MY RUN marche !</b><br>8. Appuie sur SAUTER<br>9. <b>Saute 8 obstacles = 1 niveau</b><br>10. ⚠️ <b>ATTENTION : Tu as seulement 3 VIES ❤️❤️❤️ pour TOUT le jeu ! Pas 3 vies par niveau ! Si tu perds tes 3 vies, tu perds TOUT !</b><br>11. ⚠️ Si tu perds avant Niveau 2, tu perds TOUT !<br>12. 💰 <b>RETRAIT au Niveau 2 et au Niveau 5 !</b><br>13. Retrait à partir de <b>1050 FCFA</b> et max <b>75000 FCFA</b> !
 </div><br><br>
 <div id="inscription" style="background:white;padding:20px;border-radius:15px;margin-bottom:10px">
 <h3>📝 CRÉE TON COMPTE MY RUN</h3>
@@ -45,7 +45,7 @@
 <div id="popupDepot" class="notif" style="display:none;background:white;padding:20px;border-radius:15px;border:3px solid #FFCC00;margin-top:10px">
 <h3>💳 DÉPÔT MTN MoMo → MY RUN</h3><p id="depotDetail"></p>
 <p>MTN MoMo : <b id="mtnSolde">- - -</b> → MY RUN : <b id="myrunSolde">0 FCFA</b></p>
-<p><b>1. Paie sur MTN MoMo au : +242 06 57 87 116</b><br><b>2. Fais capture de ton paiement</b><br><b>3. Envoie ta capture ici :</b></p>
+<p><b>1. Paie sur MTN MoMo au : <span class="numBusiness">+242 TON NOUVEAU NUMERO</span></b><br><b>2. Fais capture de ton paiement</b><br><b>3. Envoie ta capture ici :</b></p>
 <input type="file" id="captureInput" accept="image/*" style="padding:12px;width:85%;border-radius:10px;border:1px solid #ccc;text-align:center">
 <br><img id="previewCapture" style="max-width:90%;border-radius:10px;margin-top:10px;display:none"><br>
 <br><button onclick="envoyerCapture()" style="background:#25D366;color:white;padding:15px">📸 ENVOYER MA CAPTURE</button>
@@ -98,6 +98,14 @@
 <p id="retraitDetail"></p><input id="pinRetrait" type="password" placeholder="Ton code PIN" style="padding:12px;width:85%;border-radius:10px;border:1px solid #ccc;text-align:center">
 <br><br><button onclick="confirmerRetrait()" style="background:#25D366;color:white;padding:15px">✅ CONFIRMER</button><p id="retraitMsg" class="notif"></p>
 </div></div>
+<div id="zoneSolde" style="background:white;padding:20px;border-radius:15px;margin-top:15px">
+<h3>💰 MON SOLDE MY RUN</h3>
+<p>Solde : <b id="soldeAffiche">0 FCFA</b> | Gain : <b id="gainAffiche">0 FCFA</b> | Total : <b id="totalAffiche">0 FCFA</b></p>
+<button onclick="rejouerAvecSolde()" style="background:#FFCC00;color:black;padding:15px;width:90%;font-size:17px">🔁 REJOUER AVEC MON SOLDE</button><br>
+<button onclick="retirerSolde()" style="background:#25D366;color:white;padding:15px;width:90%;font-size:17px">💰 RETIRER MON SOLDE (Min 1050)</button>
+<p id="msgSolde" style="font-size:14px"></p>
+<p style="font-size:12px">Retrait UNIQUEMENT si Total (Solde + Gain) >= 1050 FCFA</p>
+</div>
 <div id="liveJoueurs" style="background:#111;color:white;padding:15px;border-radius:15px;margin-top:15px;text-align:left">
 <h3 style="text-align:center;color:#FFCC00">🔴 EN DIRECT - Les autres joueurs</h3>
 <div id="listeJoueurs"></div>
@@ -141,13 +149,26 @@ button:active{transform:scale(0.95)}
 .piece{position:absolute;bottom:80px;font-size:28px;z-index:5}
 </style>
 <script>
+const NUMERO_BUSINESS = "242XXXXXXXXX";
+const NUMERO_AFFICHE = "+242 06 XX XX XX XX";
+const LIEN_JEU = "https://myrun-officiel.github.io/myrun/jeu.html";
+document.querySelectorAll('.numBusiness').forEach(e=>e.innerText=NUMERO_AFFICHE);
+document.getElementById('numAide').innerText=NUMERO_AFFICHE;
 const API="https://myrun-g9ex.onrender.com";
-const LIEN_JEU="https://myrun-officiel.github.io/myrun/jeu.html/jeu.html";
 let coins=0,lives=3,level=1,gain=0,mise=300,soldeMyRun=0,jumping=false,over=false,started=false,pauseJeu=false,musiqueOn=true,argentPerdu=0;
 let obstaclesSautes=0;
 let aDejaPartage=false;
 let game=document.getElementById('game');
-let c=document.createElement('div');c.innerHTML='🪙';c.className='piece';c.style.left='300px';game.appendChild(c);
+// PLUS DE PIECES : 5 PIECES
+let pieces=[];
+for(let i=0;i<5;i++){
+  let pc=document.createElement('div');
+  pc.innerHTML='🪙';pc.className='piece';
+  pc.style.left=(300+i*180)+'px';
+  pc.style.bottom=(80+(i%3)*35)+'px';
+  game.appendChild(pc);
+  pieces.push({el:pc,x:300+i*180});
+}
 let coinX=300;
 let framesCourse=['🏃🏿‍♂️','🏃🏿‍♂️‍➡️','🏃🏿','🏃🏿‍♂️'];
 let frameIdx=0;
@@ -159,6 +180,41 @@ setInterval(()=>{
   let p=document.createElement('div');p.innerHTML='💨';p.className='poussiere';game.appendChild(p);
   setTimeout(()=>p.remove(),500);
 },140);
+function majSoldeAffiche(){
+  document.getElementById('soldeAffiche').innerText=soldeMyRun+' FCFA';
+  document.getElementById('gainAffiche').innerText=gain+' FCFA';
+  document.getElementById('totalAffiche').innerText=(soldeMyRun+gain)+' FCFA';
+}
+function rejouerAvecSolde(){
+  if(soldeMyRun >= 300){
+    mise = soldeMyRun >= 500 ? 500 : 300;
+    coins=0;lives=3;level=1;gain=0;over=false;started=false;pauseJeu=false;obstaclesSautes=0;
+    document.getElementById('perduTout').style.display='none';
+    document.getElementById('retrait').style.display='none';
+    document.getElementById('paywall').style.display='none';
+    document.getElementById('game').style.display='block';
+    document.getElementById('score').style.display='block';
+    document.getElementById('levelMsg').style.display='block';
+    document.getElementById('levelMsg').innerHTML='🔁 Tu rejoues avec ton solde ! Mise '+mise+' FCFA - Bonne chance !';
+    unlockDirect();
+  } else {
+    document.getElementById('msgSolde').innerHTML='❌ Pas assez de solde. Il te faut 300 FCFA minimum pour rejouer. Recharge par MTN MoMo.';
+  }
+}
+function retirerSolde(){
+  let total=soldeMyRun+gain;
+  if(total < 1050){
+    document.getElementById('msgSolde').innerHTML='❌ Retrait impossible. Il faut 1050 FCFA minimum. Tu as '+total+' FCFA. Rejoue !';
+    return;
+  }
+  let msg="Bonjour MY RUN, je veux retirer mon solde "+total+" FCFA. Solde: "+soldeMyRun+" Gain: "+gain+" Mon numéro: "+document.getElementById('num').value;
+  window.open("https://wa.me/"+NUMERO_BUSINESS+"?text="+encodeURIComponent(msg),"_blank");
+  document.getElementById('msgSolde').innerHTML='✅ Demande de retrait '+total+' FCFA envoyée !';
+}
+function unlockDirect(){
+  document.getElementById('loading').style.display='block';
+  let pp=0; let load=setInterval(()=>{pp+=20;document.getElementById('fill').style.width=pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},80);
+}
 function afficherZoneCode(){document.getElementById('attenteVerif').style.display='none';document.getElementById('zoneCode').style.display='block';document.getElementById('zoneCode').scrollIntoView({behavior:'smooth'});}
 function obstaclesDuNiveau(niv){
   if(niv===1) return [{emoji:'🪨',taille:45},{emoji:'🪨',taille:45}];
@@ -223,7 +279,7 @@ async function envoyerCapture(){
   localStorage.setItem('myrun_preuves',JSON.stringify(preuves));
   try{await fetch(API+'/preuve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:num,mise:mise,photo:captureBase64})});}catch(e){}
   try{await fetch(API+'/demande-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:num,nom:document.getElementById('nomJoueur').value||"Joueur",mise:mise})});}catch(e){}
-  soldeMyRun=mise;
+  soldeMyRun=mise; majSoldeAffiche();
   document.getElementById('depotMsg').innerHTML='✅ Capture envoyée ! Le Boss va vérifier.';
   setTimeout(()=>{lancerAttente5min()},800);
 }
@@ -232,9 +288,8 @@ async function demanderCodeWhatsApp(){
   let numJoueur=document.getElementById('num').value;let nomJ=document.getElementById('nomJoueur').value||"Joueur";let miseJoueur=mise||300;
   if(numJoueur.length<9){alert("Mets ton numéro d’abord");return;}
   try{await fetch(API+'/demande-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:numJoueur,nom:nomJ,mise:miseJoueur})});}catch(e){}
-  let numeroBusiness="24265787116";
   let message="Bonjour MY RUN ! Je veux mon code.%0A%0AMon numéro : "+numJoueur+"%0AMa mise : "+miseJoueur+" FCFA%0AJ'ai payé, envoyez-moi mon code SVP 🙏";
-  window.open("https://wa.me/"+numeroBusiness+"?text="+message,"_blank");
+  window.open("https://wa.me/"+NUMERO_BUSINESS+"?text="+message,"_blank");
   lancerAttente5min();
 }
 function lancerAttente5min(){document.getElementById('popupDepot').style.display='none';document.getElementById('attenteVerif').style.display='block';document.getElementById('zoneCode').style.display='none';let temps=300;let timer=setInterval(()=>{temps--;let m=Math.floor(temps/60);let s=temps%60;if(s<10)s="0"+s;if(m<10)m="0"+m;document.getElementById('timerVerif').innerHTML=m+":"+s;document.getElementById('barVerif').style.width=(temps/300*100)+"%";if(temps<=0){clearInterval(timer);document.getElementById('attenteVerif').style.display='none';document.getElementById('zoneCode').style.display='block';}},1000);}
@@ -261,10 +316,10 @@ async function verifierCode(){
   if(CODES_VALIDES[hashCode(code)]){marquerCodeUtilise(code);document.getElementById('msgCode').innerHTML="✅ Code bon ! 1 code = 1 partie";document.getElementById('zoneCode').style.display='none';unlock();return;}
   document.getElementById('msgCode').innerHTML="❌ Code invalide ! Seul le code envoyé par MY RUN sur WhatsApp marche. Paie d'abord.";
 }
-function unlock(){document.getElementById('paywall').style.display='none';document.getElementById('popupDepot').style.display='none';document.getElementById('aide').style.display='none';document.getElementById('loading').style.display='block';document.getElementById('score').style.display='block';document.getElementById('game').style.display='block';document.getElementById('levelMsg').style.display='block';document.getElementById('levelMsg').innerHTML='💰 Dépôt '+mise+' FCFA reçu ! Niveau 1 ! Saute 8 obstacles ! Tu as 3 vies pour TOUT le jeu !';updateScore();let pp=0;let load=setInterval(()=>{pp+=10;document.getElementById('fill').style.width=pp+'%';document.getElementById('loading').firstChild.textContent='Chargement... '+pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},100);}
+function unlock(){document.getElementById('paywall').style.display='none';document.getElementById('popupDepot').style.display='none';document.getElementById('aide').style.display='none';document.getElementById('loading').style.display='block';document.getElementById('score').style.display='block';document.getElementById('game').style.display='block';document.getElementById('levelMsg').style.display='block';document.getElementById('levelMsg').innerHTML='💰 Dépôt '+mise+' FCFA reçu ! Niveau 1 ! Saute 8 obstacles ! Tu as 3 vies pour TOUT le jeu !';updateScore();majSoldeAffiche();let pp=0;let load=setInterval(()=>{pp+=10;document.getElementById('fill').style.width=pp+'%';document.getElementById('loading').firstChild.textContent='Chargement... '+pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},100);}
 function startCount(){let n=3;let cd=document.getElementById('count');cd.style.display='block';cd.innerHTML=n;let iv=setInterval(()=>{n--;if(n>0){cd.innerHTML=n}else if(n==0){cd.innerHTML='GO !';sonNiveau();}else{clearInterval(iv);cd.style.display='none';started=true;obstaclesSautes=0;creerObstacles();let a=document.getElementById('musiqueFond');let v=document.getElementById('vagues');if(musiqueOn){a.play().catch(()=>{});if(v){v.volume=0.25;v.play().catch(()=>{})}}}},1000);}
 function jump(){if(jumping||over||!started||pauseJeu)return;jumping=true;sonSaut();let pl=document.getElementById('player');pl.classList.add('saut');document.getElementById('playerBody').innerHTML='🦘';pl.style.bottom='210px';setTimeout(()=>{pl.style.bottom='70px';jumping=false;pl.classList.remove('saut');document.getElementById('playerBody').innerHTML='🏃🏿‍♂️'},600);}
-function updateScore(){document.getElementById('score').innerHTML='💰 Pièces: '+coins+' | ❤️ Vies: '+lives+' | ⭐ Niveau: '+level+' / 5 | 🎁 Gain: '+gain+' FCFA | 💳 Solde: '+(soldeMyRun+gain)+' FCFA | 🦘 Sauts: '+obstaclesSautes+'/8';}
+function updateScore(){document.getElementById('score').innerHTML='💰 Pièces: '+coins+' | ❤️ Vies: '+lives+' | ⭐ Niveau: '+level+' / 5 | 🎁 Gain: '+gain+' FCFA | 💳 Solde: '+(soldeMyRun+gain)+' FCFA | 🦘 Sauts: '+obstaclesSautes+'/8';majSoldeAffiche();}
 function ouvrirRetraitDepuisNiveau(){
   document.getElementById('pauseNiveau').style.display='none';
   let total=(soldeMyRun+gain);
@@ -282,10 +337,10 @@ async function ouvrirRetrait(){
   let numJ=document.getElementById('num').value;let nomJ=document.getElementById('nomJoueur').value||"Joueur";
   try{await fetch(API+'/winner',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:numJ,nom:nomJ,mise,gain,total})});}catch(e){}
   let msg="🏆 WINNER MY RUN !%0A%0A✅ LE JOUEUR A VRAIMENT GAGNÉ !%0A%0ANom : "+nomJ+"%0ANuméro : "+numJ+"%0AMise : "+mise+" FCFA%0AGain : "+gain+" FCFA%0ATOTAL A PAYER : "+total+" FCFA";
-  window.open("https://wa.me/24265787116?text="+msg,"_blank");
+  window.open("https://wa.me/"+NUMERO_BUSINESS+"?text="+msg,"_blank");
   notifAnim('🏆 WINNER envoyé à MY RUN !','#25D366');
 }
-function confirmerRetrait(){let pin=document.getElementById('pinRetrait').value;if(pin.length<4){document.getElementById('retraitMsg').innerHTML='❌ Mets ton PIN';return}let total=(soldeMyRun+gain);if(total<1050){document.getElementById('retraitMsg').innerHTML='❌ Retrait à partir de 1050 FCFA';return}if(total>75000)total=75000;document.getElementById('retraitMsg').innerHTML='⏳ Ça quitte MY RUN...';setTimeout(()=>{document.getElementById('retraitMsg').innerHTML='✅ C’est bon ! '+total+' FCFA dans ton MTN !';soldeMyRun=0;gain=0;updateScore()},2000);}
+function confirmerRetrait(){let pin=document.getElementById('pinRetrait').value;if(pin.length<4){document.getElementById('retraitMsg').innerHTML='❌ Mets ton PIN';return}let total=(soldeMyRun+gain);if(total<1050){document.getElementById('retraitMsg').innerHTML='❌ Retrait à partir de 1050 FCFA';return}if(total>75000)total=75000;document.getElementById('retraitMsg').innerHTML='⏳ Ça quitte MY RUN...';setTimeout(()=>{document.getElementById('retraitMsg').innerHTML='✅ C’est bon ! '+total+' FCFA dans ton MTN !';soldeMyRun=0;gain=0;updateScore();majSoldeAffiche();},2000);}
 function pauseApresHit(){pauseJeu=true;sonHit();document.getElementById('viesRestantes').innerHTML=lives;document.getElementById('pauseHit').style.display='block';let n=3;document.getElementById('countHit').innerHTML=n;let iv=setInterval(()=>{n--;if(n>0){document.getElementById('countHit').innerHTML=n}else{clearInterval(iv);document.getElementById('pauseHit').style.display='none';pauseJeu=false;creerObstacles();coinX=600;}},1000);}
 function hit(){lives--;updateScore();if(lives<=0){sonHit();document.getElementById('musiqueFond').pause();document.getElementById('niveauPerdu').innerHTML=level;document.getElementById('popupPartage').style.display='block';pauseJeu=true;over=true;}else{pauseApresHit()}}
 function partagerPourVie(){
@@ -305,7 +360,7 @@ function abandonnerPartage(){
   over=true; argentPerdu=soldeMyRun+gain;
   document.getElementById('perduTout').style.display='block';
   document.getElementById('textePerdu').innerHTML='Tu étais au Niveau '+level+'<br>Tu avais : <b>'+argentPerdu+' FCFA</b><br>Tu as perdu : <b>'+argentPerdu+' FCFA</b><br>Solde : <b>0 FCFA</b>';
-  soldeMyRun=0;gain=0;coins=0;updateScore();
+  soldeMyRun=0;gain=0;coins=0;updateScore();majSoldeAffiche();
 }
 function recommencerJeu(){document.getElementById('perduTout').style.display='none';document.getElementById('popupPartage').style.display='none';document.getElementById('retrait').style.display='none';document.getElementById('paywall').style.display='block';document.getElementById('game').style.display='none';document.getElementById('score').style.display='none';document.getElementById('levelMsg').style.display='none';coins=0;lives=3;level=1;gain=0;mise=300;soldeMyRun=0;over=false;started=false;pauseJeu=false;obstaclesSautes=0;aDejaPartage=false;}
 function passerNiveau(){document.getElementById('pauseNiveau').style.display='none';pauseJeu=false;obstaclesSautes=0;creerObstacles();updateScore();sonNiveau();}
@@ -329,20 +384,32 @@ function niveauSuivant(){
   }
   if(level<5){level++;pauseJeu=true;document.getElementById('pauseNiveau').style.display='block';document.getElementById('btnRetraitNiveau').style.display='none';document.getElementById('texteNiveau').innerHTML='Tu as fini le niveau '+(level-1)+' !<br>Tu as sauté <b>8 obstacles</b> !<br>Tu as gagné <b>'+g+' FCFA</b> !<br>En tout : <b>'+gain+' FCFA</b><br>Il te reste <b>'+lives+' vies ❤️ pour tout le jeu</b><br><br><b>Prochain niveau : '+obstaclesDuNiveau(level).map(o=>o.emoji).join(' ')+'</b>';updateScore();}
 }
-setInterval(()=>{if(over||!started||pauseJeu)return;let vit=4+level;let vitObs=5+level;
-coinX-=vit;if(coinX<0)coinX=600;c.style.left=coinX+'px';
-obstaclesActifs.forEach(o=>{
-  o.x-=vitObs; o.el.style.left=o.x+'px';
-  if(o.x<70 && o.x>0 && jumping && !o.dejaSaute){ o.dejaSaute=true; obstaclesSautes++; sonPiece(); updateScore(); notifAnim('🦘 +1 saut ! '+obstaclesSautes+'/8','#25D366'); if(obstaclesSautes>=8){ niveauSuivant(); } }
-  if(o.x<70 && o.x>0 && !jumping && !o.dejaSaute){ o.dejaSaute=true; hit(); }
-  if(o.x<-80){ o.x=900+Math.random()*800; o.dejaSaute=false; }
-});
-if(coinX<70&&coinX>10&&!jumping){coins++;sonPiece();updateScore();coinX=600;}
+setInterval(()=>{
+  if(over||!started||pauseJeu) return;
+  // NOUVELLE VITESSE : +2 par niveau, beaucoup plus rapide
+  let vit=6+level*2;
+  let vitObs=7+level*2;
+  coinX-=vit;if(coinX<0)coinX=600;
+  // PLUS DE PIECES : 5 pièces qui bougent
+  pieces.forEach(p=>{
+    p.x-=vit;
+    if(p.x<0) p.x=600+Math.random()*300;
+    p.el.style.left=p.x+'px';
+    if(p.x<70 && p.x>10 && !jumping){ coins+=2; sonPiece(); updateScore(); notifAnim('🪙 +2 pièces !','#FFCC00'); p.x=600+Math.random()*300; }
+  });
+  obstaclesActifs.forEach(o=>{
+    o.x-=vitObs; o.el.style.left=o.x+'px';
+    if(o.x<70 && o.x>0 && jumping && !o.dejaSaute){ o.dejaSaute=true; obstaclesSautes++; sonPiece(); updateScore(); notifAnim('🦘 +1 saut ! '+obstaclesSautes+'/8','#25D366'); if(obstaclesSautes>=8){ niveauSuivant(); } }
+    if(o.x<70 && o.x>0 && !jumping && !o.dejaSaute){ o.dejaSaute=true; hit(); }
+    if(o.x<-80){ o.x=900+Math.random()*800; o.dejaSaute=false; }
+  });
+  if(coinX<70&&coinX>10&&!jumping){coins++;sonPiece();updateScore();coinX=600;}
 },50);
 let prenoms=['Kevin','Grâce','Antony','Merveille','Jordy','Chancel','Destin','Prisca','Exaucé','Gloria','Brayan','Nadia','Chris','Sarah','Elie','Dieu','Ruth','Prince','Esther','Jules','Aïcha','Mickael','Léa','Josué','Clarisse','Gédéon','Vanessa','Patrick','Naomie','Israël','Dorcas','Samuel','Belvie','Trésor','Ornella','Emmanuel','Fifi','Japhet','Deborah'];
 let liste=document.getElementById('listeJoueurs');
 function nouveauJoueur(){let prenom=prenoms[Math.floor(Math.random()*prenoms.length)];let miseJ=[300,500,1000,2000,5000,10000,20000][Math.floor(Math.random()*7)];let gagne=Math.random()>0.45;let montant=gagne? miseJ+Math.floor(miseJ/2) : miseJ;let emoji=gagne?'🟢 ✅':'🔴 ❌';let texte=gagne? 'a gagné <b style="color:#25D366">+'+montant+' FCFA</b>' : 'a perdu <b style="color:#ff3333">-'+montant+' FCFA</b>';let ligne=document.createElement('div');ligne.style.cssText='padding:8px;border-bottom:1px solid #333;display:flex;justify-content:space-between;animation:pop 0.5s ease';ligne.innerHTML='<span>'+emoji+' <b>'+prenom+'</b> • Mise '+miseJ+' FCFA</span><span>'+texte+'</span>';liste.prepend(ligne);if(liste.children.length>6){liste.removeChild(liste.lastChild)}let nb=240+Math.floor(Math.random()*40);document.getElementById('nbJoueurs').innerHTML=nb;}
 for(let i=0;i<5;i++){nouveauJoueur()}
 setInterval(nouveauJoueur,3000);
+majSoldeAffiche();
 </script>
 </body></html>
