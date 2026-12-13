@@ -1,10 +1,13 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MY RUN - PLAGE</title></head>
+<body>
 <h2 class="titre">🏃 MY RUN - PLAGE</h2>
 <p class="sous-titre">Joue sur la plage, gagne, retire ! 💰🏖️</p>
 <button onclick="toggleMusique()" id="btnMusique" style="background:#25D366;color:white;padding:10px">🎵 MUSIQUE : ON</button>
 <button onclick="musiqueSuivante()" style="background:#FFCC00;color:black;padding:10px">⏭️ CHANGER MUSIQUE</button>
 <button onclick="toggleAide()" style="background:white;color:black;padding:10px">❓ AIDE</button>
 <div id="aide" class="notif" style="display:none;background:white;padding:15px;border-radius:15px;text-align:left;font-size:15px;margin-top:10px;line-height:1.8">
-<b>COMMENT JOUER :</b><br>1. Mets ton numéro MTN<br>2. Appuie sur PAYER<br>3. Choisis ta mise : 300 à 20000<br>4. Paie et appuie sur DEMANDE DE CODE<br>5. Attends 5 min, tu reçois TON code unique sur WhatsApp<br>6. Tape TON code et joue ! <b>1 code = 1 partie ! Seul le code donné par MY RUN marche !</b><br>7. Appuie sur SAUTER<br>8. <b>Saute 8 obstacles = 1 niveau</b><br>9. ⚠️ Si tu perds avant Niveau 2, tu perds TOUT !<br>10. 💰 <b>RETRAIT au Niveau 2 et au Niveau 5 !</b><br>11. Retrait à partir de <b>1050 FCFA</b> et max <b>75000 FCFA</b> !
+<b>COMMENT JOUER :</b><br>1. Mets ton numéro MTN<br>2. Appuie sur PAYER<br>3. Choisis ta mise : 300 à 20000<br>4. Paie sur MTN MoMo au <b>+242 06 57 87 116</b><br>5. Fais capture de ton paiement et envoie-la<br>6. Attends 5 min, tu reçois TON code unique sur WhatsApp<br>7. Tape TON code et joue ! <b>1 code = 1 partie ! Seul le code donné par MY RUN marche !</b><br>8. Appuie sur SAUTER<br>9. <b>Saute 8 obstacles = 1 niveau</b><br>10. ⚠️ Si tu perds avant Niveau 2, tu perds TOUT !<br>11. 💰 <b>RETRAIT au Niveau 2 et au Niveau 5 !</b><br>12. Retrait à partir de <b>1050 FCFA</b> et max <b>75000 FCFA</b> !
 </div><br><br>
 <div id="inscription" style="background:white;padding:20px;border-radius:15px;margin-bottom:10px">
 <h3>📝 CRÉE TON COMPTE MY RUN</h3>
@@ -39,15 +42,21 @@
 </div>
 <p id="msg" class="notif"></p>
 </div>
+
+<!-- ===== ICI C'EST CHANGÉ : CAPTURE AU LIEU DE PIN ===== -->
 <div id="popupDepot" class="notif" style="display:none;background:white;padding:20px;border-radius:15px;border:3px solid #FFCC00;margin-top:10px">
 <h3>💳 DÉPÔT MTN MoMo → MY RUN</h3><p id="depotDetail"></p>
 <p>MTN MoMo : <b id="mtnSolde">- - -</b> → MY RUN : <b id="myrunSolde">0 FCFA</b></p>
-<input id="pin" type="password" placeholder="Ton code PIN" style="padding:12px;width:85%;border-radius:10px;border:1px solid #ccc;text-align:center">
-<br><br><button onclick="confirmerDepot()" style="background:#25D366;color:white;padding:15px">✅ CONFIRMER</button>
+<p><b>1. Paie sur MTN MoMo au : +242 06 57 87 116</b><br><b>2. Fais capture de ton paiement</b><br><b>3. Envoie ta capture ici :</b></p>
+<input type="file" id="captureInput" accept="image/*" style="padding:12px;width:85%;border-radius:10px;border:1px solid #ccc;text-align:center">
+<br><img id="previewCapture" style="max-width:90%;border-radius:10px;margin-top:10px;display:none"><br>
+<br><button onclick="envoyerCapture()" style="background:#25D366;color:white;padding:15px">📸 ENVOYER MA CAPTURE</button>
 <br><button onclick="fermerDepot()">❌ Annuler</button>
 <p id="depotMsg" class="notif"></p>
 <div id="depotBar" style="display:none;background:#eee;height:20px;border-radius:10px;overflow:hidden"><div id="depotFill" style="height:100%;width:0%;background:#25D366"></div></div>
 </div>
+<!-- ===== FIN CAPTURE ===== -->
+
 <div id="attenteVerif" style="display:none;background:white;padding:20px;border-radius:15px;margin-top:10px;text-align:center">
 <h3>⏳ VÉRIFICATION EN COURS...</h3><p>Ton paiement est vérifié par MY RUN. Tu vas recevoir TON code unique sur WhatsApp.</p>
 <div style="font-size:50px;font-weight:bold;color:#FFCC00" id="timerVerif">05:00</div>
@@ -206,7 +215,23 @@ function sliderMise(){let v=parseInt(document.getElementById('sliderMise').value
 function changerMise(d){let v=(mise||300)+d;if(v<300)v=300;if(v>20000)v=20000;mise=v;document.getElementById('inputMise').value=v;document.getElementById('sliderMise').value=v;document.getElementById('miseChoisie').innerHTML='<b>Tu as choisi : '+v+' FCFA<br>Tu vas gagner '+(v/2)+' FCFA par niveau !</b>';document.getElementById('btnMiseTexte').innerHTML=v;sonPiece();}
 function ouvrirDepot(){document.getElementById('popupDepot').style.display='block';document.getElementById('depotDetail').innerHTML='Tu mets <b>'+mise+' FCFA</b> de MTN vers MY RUN<br>⚠️ Si tu perds avant Niveau 2, tu perds TOUT !';document.getElementById('mtnSolde').innerHTML=mise+' FCFA';document.getElementById('myrunSolde').innerHTML='0 FCFA';}
 function fermerDepot(){document.getElementById('popupDepot').style.display='none';}
-function confirmerDepot(){let pin=document.getElementById('pin').value;if(pin.length<4){document.getElementById('depotMsg').innerHTML='❌ Mets ton PIN';return}document.getElementById('depotBar').style.display='block';let v2=0;let iv=setInterval(()=>{v2+=20;document.getElementById('depotFill').style.width=v2+'%';if(v2>=100){clearInterval(iv);soldeMyRun=mise;document.getElementById('depotMsg').innerHTML='✅ C’est bon !';setTimeout(()=>{lancerAttente5min()},800)}},400);}
+let captureBase64="";
+let capInput=document.getElementById('captureInput');
+if(capInput){capInput.addEventListener('change',function(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){captureBase64=ev.target.result;let img=document.getElementById('previewCapture');img.src=captureBase64;img.style.display='block';};r.readAsDataURL(f);});}
+async function envoyerCapture(){
+  let num=document.getElementById('num').value;
+  if(!captureBase64){document.getElementById('depotMsg').innerHTML='❌ Choisis d’abord ta capture';return;}
+  document.getElementById('depotMsg').innerHTML='⏳ Envoi de ta capture...';
+  let preuves=JSON.parse(localStorage.getItem('myrun_preuves')||"[]");
+  preuves.unshift({num:num,mise:mise,photo:captureBase64,date:new Date().toLocaleString()});
+  localStorage.setItem('myrun_preuves',JSON.stringify(preuves));
+  try{await fetch(API+'/preuve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:num,mise:mise,photo:captureBase64})});}catch(e){}
+  try{await fetch(API+'/demande-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:num,nom:document.getElementById('nomJoueur').value||"Joueur",mise:mise})});}catch(e){}
+  soldeMyRun=mise;
+  document.getElementById('depotMsg').innerHTML='✅ Capture envoyée ! Le Boss va vérifier.';
+  setTimeout(()=>{lancerAttente5min()},800);
+}
+function confirmerDepot(){envoyerCapture();}
 async function demanderCodeWhatsApp(){
   let numJoueur=document.getElementById('num').value;let nomJ=document.getElementById('nomJoueur').value||"Joueur";let miseJoueur=mise||300;
   if(numJoueur.length<9){alert("Mets ton numéro d’abord");return;}
@@ -217,43 +242,12 @@ async function demanderCodeWhatsApp(){
   lancerAttente5min();
 }
 function lancerAttente5min(){document.getElementById('popupDepot').style.display='none';document.getElementById('attenteVerif').style.display='block';document.getElementById('zoneCode').style.display='none';let temps=300;let timer=setInterval(()=>{temps--;let m=Math.floor(temps/60);let s=temps%60;if(s<10)s="0"+s;if(m<10)m="0"+m;document.getElementById('timerVerif').innerHTML=m+":"+s;document.getElementById('barVerif').style.width=(temps/300*100)+"%";if(temps<=0){clearInterval(timer);document.getElementById('attenteVerif').style.display='none';document.getElementById('zoneCode').style.display='block';}},1000);}
-function codeDejaUtilise(code){
-  try{
-    let liste=JSON.parse(localStorage.getItem('myrun_codes_utilises')||'[]');
-    return liste.includes(code);
-  }catch(e){return false}
-}
-function marquerCodeUtilise(code){
-  try{
-    let liste=JSON.parse(localStorage.getItem('myrun_codes_utilises')||'[]');
-    if(!liste.includes(code)){liste.push(code);localStorage.setItem('myrun_codes_utilises',JSON.stringify(liste));}
-  }catch(e){}
-}
-function hashCode(str){
-  let h=0;
-  for(let i=0;i<str.length;i++){h=((h<<5)-h)+str.charCodeAt(i);h=h&h;}
-  return "H"+Math.abs(h);
-}
+function codeDejaUtilise(code){try{let liste=JSON.parse(localStorage.getItem('myrun_codes_utilises')||'[]');return liste.includes(code);}catch(e){return false}}
+function marquerCodeUtilise(code){try{let liste=JSON.parse(localStorage.getItem('myrun_codes_utilises')||'[]');if(!liste.includes(code)){liste.push(code);localStorage.setItem('myrun_codes_utilises',JSON.stringify(liste));}}catch(e){}}
+function hashCode(str){let h=0;for(let i=0;i<str.length;i++){h=((h<<5)-h)+str.charCodeAt(i);h=h&h;}return "H"+Math.abs(h);}
 function genererHashValides(){
   let vraisCodes=["MYRUN-7569","MYRUN-1234","MYRUN-2026","MYRUN-8811","MYRUN-4502","MYRUN-9910","MYRUN-3314","MYRUN-7701","MYRUN-6623","MYRUN-1089","MYRUN-2145","MYRUN-8730","MYRUN-5098","MYRUN-6421","MYRUN-1976","MYRUN-3840","MYRUN-9215","MYRUN-4567","MYRUN-7890","MYRUN-1357","MYRUN-2468","MYRUN-3690","MYRUN-5821","MYRUN-9143","MYRUN-6702","MYRUN-3189","MYRUN-7054","MYRUN-8420","MYRUN-1593","MYRUN-2764","MYRUN-4930","MYRUN-6187","MYRUN-7305","MYRUN-8412","MYRUN-9026","MYRUN-1748","MYRUN-2951","MYRUN-4637","MYRUN-5289","MYRUN-6934","MYRUN-8120","MYRUN-3476","MYRUN-5291","MYRUN-6840","MYRUN-9172","MYRUN-2039","MYRUN-4681","MYRUN-5913","MYRUN-7268","MYRUN-8345","MYRUN-1590","MYRUN-2749","MYRUN-3861","MYRUN-4932","MYRUN-6174","MYRUN-7083","MYRUN-8256","MYRUN-9417","MYRUN-1623","MYRUN-2789","MYRUN-3904","MYRUN-4167","MYRUN-5372","MYRUN-6498","MYRUN-7510","MYRUN-8624","MYRUN-9735","MYRUN-1846","MYRUN-2957","MYRUN-3072","MYRUN-4183","MYRUN-5294","MYRUN-6305","MYRUN-7416","MYRUN-8527","MYRUN-9638","MYRUN-1759","MYRUN-2860","MYRUN-3971","MYRUN-4082","MYRUN-5193","MYRUN-6204","MYRUN-7315","MYRUN-8426","MYRUN-9537","MYRUN-1648","MYRUN-2759","MYRUN-3860","MYRUN-4971","MYRUN-5082","MYRUN-6193","MYRUN-7204","MYRUN-8315","MYRUN-9426","MYRUN-1537","MYRUN-2648","MYRUN-3759","MYRUN-4860","MYRUN-5971","MYRUN-6082"];
-  let map={};
-  vraisCodes.forEach(c=>{map[hashCode(c)]=true;});
-  return map;
-}
-
-let listeCodesAdmin = ["MYRUN-7569","MYRUN-1234","MYRUN-2026","MYRUN-8811","MYRUN-4502","MYRUN-9910","MYRUN-3314","MYRUN-7701","MYRUN-6623","MYRUN-1089","MYRUN-2145","MYRUN-8730","MYRUN-5098","MYRUN-6421","MYRUN-1976","MYRUN-3840","MYRUN-9215","MYRUN-4567","MYRUN-7890","MYRUN-1357","MYRUN-2468","MYRUN-3690","MYRUN-5821","MYRUN-9143","MYRUN-6702","MYRUN-3189","MYRUN-7054","MYRUN-8420","MYRUN-1593","MYRUN-2764","MYRUN-4930","MYRUN-6187","MYRUN-7305","MYRUN-8412","MYRUN-9026","MYRUN-1748","MYRUN-2951","MYRUN-4637","MYRUN-5289","MYRUN-6934","MYRUN-8120","MYRUN-3476","MYRUN-5291","MYRUN-6840","MYRUN-9172","MYRUN-2039","MYRUN-4681","MYRUN-5913","MYRUN-7268","MYRUN-8345","MYRUN-1590","MYRUN-2749","MYRUN-3861","MYRUN-4932","MYRUN-6174","MYRUN-7083","MYRUN-8256","MYRUN-9417","MYRUN-1623","MYRUN-2789","MYRUN-3904","MYRUN-4167","MYRUN-5372","MYRUN-6498","MYRUN-7510","MYRUN-8624","MYRUN-9735","MYRUN-1846","MYRUN-2957","MYRUN-3072","MYRUN-4183","MYRUN-5294","MYRUN-6305","MYRUN-7416","MYRUN-8527","MYRUN-9638","MYRUN-1759","MYRUN-2860","MYRUN-3971","MYRUN-4082","MYRUN-5193","MYRUN-6204","MYRUN-7315","MYRUN-8426","MYRUN-9537","MYRUN-1648","MYRUN-2759","MYRUN-3860","MYRUN-4971","MYRUN-5082","MYRUN-6193","MYRUN-7204","MYRUN-8315","MYRUN-9426","MYRUN-1537","MYRUN-2648","MYRUN-3759","MYRUN-4860","MYRUN-5971","MYRUN-6082"];
-let indexCodeAdmin = 0;
-
-function generer(){
-  if(indexCodeAdmin >= listeCodesAdmin.length){
-    document.getElementById("resultat").innerHTML = "Plus de codes !";
-    return;
-  }
-  let code = listeCodesAdmin[indexCodeAdmin];
-  indexCodeAdmin++;
-  document.getElementById("resultat").innerHTML = "✅ TON CODE : " + code;
-  document.getElementById("liste").innerHTML += code + "<br>";
-
+  let map={};vraisCodes.forEach(c=>{map[hashCode(c)]=true;});return map;
 }
 const CODES_VALIDES = genererHashValides();
 async function verifierCode(){
@@ -262,31 +256,19 @@ async function verifierCode(){
   if(!codeBrut){document.getElementById('msgCode').innerHTML="❌ Mets ton code d’abord";return;}
   let code=codeBrut.toUpperCase();
   if(/^\d{4}$/.test(code)){ code="MYRUN-"+code; }
-  if(codeDejaUtilise(code)){
-    document.getElementById('msgCode').innerHTML="❌ Ce code a déjà été utilisé ! Paie à nouveau pour avoir un nouveau code.";
-    return;
-  }
+  if(codeDejaUtilise(code)){document.getElementById('msgCode').innerHTML="❌ Ce code a déjà été utilisé ! Paie à nouveau pour avoir un nouveau code.";return;}
   try{
     let r=await fetch(API+'/verifier-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:num,code})});
     let d=await r.json();
-    if(d.ok){
-      marquerCodeUtilise(code);
-      document.getElementById('msgCode').innerHTML="✅ Code bon ! 1 code = 1 partie";
-      document.getElementById('zoneCode').style.display='none';unlock();return;
-    }
+    if(d.ok){marquerCodeUtilise(code);document.getElementById('msgCode').innerHTML="✅ Code bon ! 1 code = 1 partie";document.getElementById('zoneCode').style.display='none';unlock();return;}
   }catch(e){}
-  if(CODES_VALIDES[hashCode(code)]){
-    marquerCodeUtilise(code);
-    document.getElementById('msgCode').innerHTML="✅ Code bon ! 1 code = 1 partie";
-    document.getElementById('zoneCode').style.display='none';unlock();return;
-  }
+  if(CODES_VALIDES[hashCode(code)]){marquerCodeUtilise(code);document.getElementById('msgCode').innerHTML="✅ Code bon ! 1 code = 1 partie";document.getElementById('zoneCode').style.display='none';unlock();return;}
   document.getElementById('msgCode').innerHTML="❌ Code invalide ! Seul le code envoyé par MY RUN sur WhatsApp marche. Paie d'abord.";
 }
 function unlock(){document.getElementById('paywall').style.display='none';document.getElementById('popupDepot').style.display='none';document.getElementById('aide').style.display='none';document.getElementById('loading').style.display='block';document.getElementById('score').style.display='block';document.getElementById('game').style.display='block';document.getElementById('levelMsg').style.display='block';document.getElementById('levelMsg').innerHTML='💰 Dépôt '+mise+' FCFA reçu ! Niveau 1 ! Saute 8 obstacles !';updateScore();let pp=0;let load=setInterval(()=>{pp+=10;document.getElementById('fill').style.width=pp+'%';document.getElementById('loading').firstChild.textContent='Chargement... '+pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},100);}
 function startCount(){let n=3;let cd=document.getElementById('count');cd.style.display='block';cd.innerHTML=n;let iv=setInterval(()=>{n--;if(n>0){cd.innerHTML=n}else if(n==0){cd.innerHTML='GO !';sonNiveau();}else{clearInterval(iv);cd.style.display='none';started=true;obstaclesSautes=0;creerObstacles();let a=document.getElementById('musiqueFond');let v=document.getElementById('vagues');if(musiqueOn){a.play().catch(()=>{});if(v){v.volume=0.25;v.play().catch(()=>{})}}}},1000);}
 function jump(){if(jumping||over||!started||pauseJeu)return;jumping=true;sonSaut();let pl=document.getElementById('player');pl.classList.add('saut');document.getElementById('playerBody').innerHTML='🦘';pl.style.bottom='210px';setTimeout(()=>{pl.style.bottom='70px';jumping=false;pl.classList.remove('saut');document.getElementById('playerBody').innerHTML='🏃🏿‍♂️'},600);}
 function updateScore(){document.getElementById('score').innerHTML='💰 Pièces: '+coins+' | ❤️ Vies: '+lives+' | ⭐ Niveau: '+level+' / 5 | 🎁 Gain: '+gain+' FCFA | 💳 Solde: '+(soldeMyRun+gain)+' FCFA | 🦘 Sauts: '+obstaclesSautes+'/8';}
-function peutRetirer(total){ return total>=1050 && total<=75000; }
 function ouvrirRetraitDepuisNiveau(){
   document.getElementById('pauseNiveau').style.display='none';
   let total=(soldeMyRun+gain);
@@ -366,91 +348,5 @@ let liste=document.getElementById('listeJoueurs');
 function nouveauJoueur(){let prenom=prenoms[Math.floor(Math.random()*prenoms.length)];let miseJ=[300,500,1000,2000,5000,10000,20000][Math.floor(Math.random()*7)];let gagne=Math.random()>0.45;let montant=gagne? miseJ+Math.floor(miseJ/2) : miseJ;let emoji=gagne?'🟢 ✅':'🔴 ❌';let texte=gagne? 'a gagné <b style="color:#25D366">+'+montant+' FCFA</b>' : 'a perdu <b style="color:#ff3333">-'+montant+' FCFA</b>';let ligne=document.createElement('div');ligne.style.cssText='padding:8px;border-bottom:1px solid #333;display:flex;justify-content:space-between;animation:pop 0.5s ease';ligne.innerHTML='<span>'+emoji+' <b>'+prenom+'</b> • Mise '+miseJ+' FCFA</span><span>'+texte+'</span>';liste.prepend(ligne);if(liste.children.length>6){liste.removeChild(liste.lastChild)}let nb=240+Math.floor(Math.random()*40);document.getElementById('nbJoueurs').innerHTML=nb;}
 for(let i=0;i<5;i++){nouveauJoueur()}
 setInterval(nouveauJoueur,3000);
-</script><!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MY RUN - JEU</title>
-<style>body{text-align:center;font-family:Arial;background:#111;color:white;padding:15px}input,button{padding:13px;border-radius:10px;border:none;margin:5px;font-size:16px;width:90%;max-width:400px}button{background:#FFCC00;color:black;font-weight:bold}.carte{background:white;color:black;padding:15px;border-radius:15px;margin:10px;text-align:center}.ok{background:#25D366;color:white}.box{background:#222;padding:15px;border-radius:15px;margin:10px}</style></head>
-<body>
-<h1>🏃 MY RUN</h1>
-
-<div id="etape1" class="box">
-<h2>1. CRÉE TON COMPTE</h2>
-<input id="nom" placeholder="Ton nom"><br>
-<input id="numero" placeholder="Ton numéro MTN ex: 061234567"><br>
-<input id="mdp" type="password" placeholder="Mot de passe"><br>
-<button onclick="inscrire()" class="ok">✅ S'INSCRIRE À MY RUN</button>
-<p id="msg1"></p>
-</div>
-
-<div id="etape2" class="box" style="display:none">
-<h2>2. 💰 PAIE TA MISE</h2>
-<p>Envoie ta mise sur MTN MoMo :</p>
-<h2 style="color:#FFCC00">+242 06 123 45 67</h2>
-<p>Mise 300 / 500 / 1000 FCFA</p>
-<input id="mise" type="number" placeholder="Ta mise ex: 500"><br>
-<h3>📸 ENVOIE TA CAPTURE COMME PREUVE</h3>
-<input type="file" id="captureInput" accept="image/*"><br>
-<img id="previewCapture" style="max-width:90%;border-radius:10px;margin-top:10px;display:none"><br>
-<button onclick="envoyerCapture()" class="ok">📸 ENVOYER MA CAPTURE</button>
-<p id="msgCapture" style="color:#25D366;font-weight:bold"></p>
-<p><small>Après envoi, attends ton code sur WhatsApp. Le Boss va vérifier ta capture.</small></p>
-</div>
-
-<div id="etape3" class="box" style="display:none">
-<h2>3. 🎫 ENTRE TON CODE</h2>
-<p>Le Boss t'a envoyé un code MYRUN-XXXX ? Mets-le ici :</p>
-<input id="code" placeholder="Ex: MYRUN-7569"><br>
-<button onclick="jouer()">🎮 JOUER</button>
-<p id="msgCode" style="color:red;font-weight:bold"></p>
-</div>
-
-<div id="etapeJeu" class="box" style="display:none">
-<h2>🎮 BONNE CHANCE !</h2>
-<p id="infoJoueur"></p>
-<p>🏃 Ton jeu commence ici !</p>
-<button onclick="location.reload()" style="background:white">🔄 Rejouer</button>
-</div>
-
-<script>
-let listeCodesValides = ["MYRUN-7569","MYRUN-1234","MYRUN-2026","MYRUN-8811","MYRUN-4502","MYRUN-9910","MYRUN-3314","MYRUN-7701","MYRUN-6623","MYRUN-1089","MYRUN-2145","MYRUN-8730","MYRUN-5098","MYRUN-6421","MYRUN-1976","MYRUN-3840","MYRUN-9215","MYRUN-4567","MYRUN-7890","MYRUN-1357","MYRUN-2468","MYRUN-3690","MYRUN-5821","MYRUN-9143","MYRUN-6702","MYRUN-3189","MYRUN-7054","MYRUN-8420","MYRUN-1593","MYRUN-2764","MYRUN-4930","MYRUN-6187","MYRUN-7305","MYRUN-8412","MYRUN-9026","MYRUN-1748","MYRUN-2951","MYRUN-4637","MYRUN-5289","MYRUN-6934","MYRUN-8120","MYRUN-3476","MYRUN-5291","MYRUN-6840","MYRUN-9172","MYRUN-2039","MYRUN-4681","MYRUN-5913","MYRUN-7268","MYRUN-8345","MYRUN-1590","MYRUN-2749","MYRUN-3861","MYRUN-4932","MYRUN-6174","MYRUN-7083","MYRUN-8256","MYRUN-9417","MYRUN-1623","MYRUN-2789","MYRUN-3904","MYRUN-4167","MYRUN-5372","MYRUN-6498","MYRUN-7510","MYRUN-8624","MYRUN-9735","MYRUN-1846","MYRUN-2957","MYRUN-3072","MYRUN-4183","MYRUN-5294","MYRUN-6305","MYRUN-7416","MYRUN-8527","MYRUN-9638","MYRUN-1759","MYRUN-2860","MYRUN-3971","MYRUN-4082","MYRUN-5193","MYRUN-6204","MYRUN-7315","MYRUN-8426","MYRUN-9537","MYRUN-1648","MYRUN-2759","MYRUN-3860","MYRUN-4971","MYRUN-5082","MYRUN-6193","MYRUN-7204","MYRUN-8315","MYRUN-9426","MYRUN-1537","MYRUN-2648","MYRUN-3759","MYRUN-4860","MYRUN-5971","MYRUN-6082"];
-let captureBase64 = "";
-document.getElementById('captureInput').addEventListener('change', function(e){
-  let f = e.target.files[0]; if(!f) return;
-  let r = new FileReader();
-  r.onload = function(ev){ captureBase64 = ev.target.result; let img=document.getElementById('previewCapture'); img.src=captureBase64; img.style.display='block'; };
-  r.readAsDataURL(f);
-});
-function inscrire(){
-  let nom=document.getElementById('nom').value;
-  let num=document.getElementById('numero').value;
-  if(nom.length<2 || num.length<9){ document.getElementById('msg1').innerHTML="Mets ton nom et ton numéro"; return; }
-  localStorage.setItem('myrun_nom',nom); localStorage.setItem('myrun_num',num);
-  document.getElementById('etape1').style.display='none';
-  document.getElementById('etape2').style.display='block';
-  document.getElementById('etape3').style.display='block';
-}
-async function envoyerCapture(){
-  let num = localStorage.getItem('myrun_num') || document.getElementById('numero').value;
-  let mise = document.getElementById('mise').value || 300;
-  if(!captureBase64){ alert("Choisis d'abord ta capture"); return; }
-  let preuves = JSON.parse(localStorage.getItem('myrun_preuves')||"[]");
-  preuves.unshift({num:num, mise:mise, photo:captureBase64, date:new Date().toLocaleString()});
-  localStorage.setItem('myrun_preuves', JSON.stringify(preuves));
-  try{ await fetch("https://myrun-g9ex.onrender.com/preuve",{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:num,mise:mise,photo:captureBase64})}); }catch(e){}
-  try{ await fetch("https://myrun-g9ex.onrender.com/joueurs",{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:num,mise:mise,nom:localStorage.getItem('myrun_nom')})}); }catch(e){}
-  document.getElementById('msgCapture').innerHTML="✅ Capture envoyée ! Attends ton code sur WhatsApp.";
-  let msg="Bonjour Boss, j'ai payé "+mise+" FCFA. Mon numéro : "+num+". Voici ma capture, envoie-moi mon code MY RUN.";
-  window.open("https://wa.me/242061234567?text="+encodeURIComponent(msg),"_blank");
-}
-function jouer(){
-  let code=document.getElementById('code').value.trim().toUpperCase();
-  if(listeCodesValides.includes(code)){
-    document.getElementById('etape2').style.display='none';
-    document.getElementById('etape3').style.display='none';
-    document.getElementById('etapeJeu').style.display='block';
-    document.getElementById('infoJoueur').innerHTML="Joueur : "+localStorage.getItem('myrun_nom')+" | Code : "+code;
-  } else {
-    document.getElementById('msgCode').innerHTML="❌ Code faux. Demande ton code au Boss après paiement.";
-  }
-}
 </script>
 </body></html>
