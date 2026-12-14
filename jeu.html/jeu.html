@@ -301,7 +301,7 @@ function unlockDirect(){
 }
 function afficherZoneCode(){document.getElementById('attenteVerif').style.display='none';document.getElementById('zoneCode').style.display='block';document.getElementById('zoneCode').scrollIntoView({behavior:'smooth'});}
 function obstaclesDuNiveau(niv){
-  if(niv===1) return [{emoji:'🪨',taille:45},{emoji:'🪨',taille:45}];
+   if(niv===1) return [{emoji:'🪨',taille:45, type:'obstacle'},{emoji:'🕳️',taille:50, type:'trou'},{emoji:'🪨',taille:45, type:'obstacle'},{emoji:'🕳️',taille:55, type:'trou'}]; 
   if(niv===2) return [{emoji:'🪨',taille:45},{emoji:'🦀',taille:38},{emoji:'⛱️',taille:48}];
   if(niv===3) return [{emoji:'🪨',taille:45},{emoji:'🦀',taille:38},{emoji:'⛱️',taille:48},{emoji:'🛟',taille:42},{emoji:'🏍️',taille:50}];
   if(niv===4) return [{emoji:'🦀',taille:38},{emoji:'⛱️',taille:48},{emoji:'🛟',taille:42},{emoji:'🏍️',taille:50},{emoji:'🚗',taille:55},{emoji:'🦈',taille:48}];
