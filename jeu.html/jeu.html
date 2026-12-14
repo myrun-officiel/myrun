@@ -172,16 +172,17 @@ document.getElementById('numAide').innerText=NUMERO_AFFICHE;
 const API="https://myrun-g9ex.onrender.com";
 let coins=0,lives=3,level=1,gain=0,mise=300,soldeMyRun=0,jumping=false,over=false,started=false,pauseJeu=false,musiqueOn=true,argentPerdu=0;
 let obstaclesSautes=0;
+let obstaclesActifs=[];
 let aDejaPartage=false;
 let game=document.getElementById('game');
 let pieces=[];
-for(let i=0;i<5;i++){
+for(let i=0;i<8;i++){
   let pc=document.createElement('div');
   pc.innerHTML='🪙';pc.className='piece';
-  pc.style.left=(300+i*180)+'px';
+  pc.style.left=(280+i*150)+'px';
   pc.style.bottom=(80+(i%3)*35)+'px';
   game.appendChild(pc);
-  pieces.push({el:pc,x:300+i*180});
+  pieces.push({el:pc,x:280+i*150});
 }
 let coinX=300;
 let framesCourse=['🏃🏿‍♂️','🏃🏿‍♂️‍➡️','🏃🏿','🏃🏿‍♂️'];
@@ -221,7 +222,6 @@ function inscrire(){
   if(nom.length<2){document.getElementById('msgInscription').innerHTML='❌ Mets ton nom';return}
   if(num.length<9){document.getElementById('msgInscription').innerHTML='❌ Mets ton numéro MTN';return}
   if(mdp.length<4){document.getElementById('msgInscription').innerHTML='❌ Mot de passe 4 chiffres minimum';return}
-  // Enregistre le compte
   localStorage.setItem('myrun_compte',JSON.stringify({nom:nom,num:num,mdp:mdp,solde:soldeMyRun,gain:gain}));
   localStorage.setItem('myrun_mdp',mdp);
   document.getElementById('inscription').style.display='none';
@@ -301,11 +301,11 @@ function unlockDirect(){
 }
 function afficherZoneCode(){document.getElementById('attenteVerif').style.display='none';document.getElementById('zoneCode').style.display='block';document.getElementById('zoneCode').scrollIntoView({behavior:'smooth'});}
 function obstaclesDuNiveau(niv){
-  if(niv===1) return [{emoji:'🪨',taille:45, type:'obstacle'},{emoji:'🕳️',taille:50, type:'trou'},{emoji:'🪨',taille:45, type:'obstacle'},{emoji:'🕳️',taille:55, type:'trou'}];
-  if(niv===2) return [{emoji:'🪨',taille:45},{emoji:'🦀',taille:38},{emoji:'⛱️',taille:48},{emoji:'🕳️',taille:50, type:'trou'}];
-  if(niv===3) return [{emoji:'🪨',taille:45},{emoji:'🦀',taille:38},{emoji:'⛱️',taille:48},{emoji:'🛟',taille:42},{emoji:'🏍️',taille:50},{emoji:'🕳️',taille:55, type:'trou'}];
-  if(niv===4) return [{emoji:'🦀',taille:38},{emoji:'⛱️',taille:48},{emoji:'🛟',taille:42},{emoji:'🏍️',taille:50},{emoji:'🚗',taille:55},{emoji:'🦈',taille:48},{emoji:'🕳️',taille:55, type:'trou'}];
-  return [{emoji:'🦀',taille:38},{emoji:'🛟',taille:42},{emoji:'🏍️',taille:50},{emoji:'🚗',taille:55},{emoji:'🦈',taille:48},{emoji:'🚂',taille:48},{emoji:'🌊',taille:50},{emoji:'🕳️',taille:60, type:'trou'}];
+  if(niv===1) return [{emoji:'🪨',taille:45, type:'obstacle'},{emoji:'🕳️',taille:50, type:'trou'},{emoji:'🪨',taille:45, type:'obstacle'},{emoji:'🕳️',taille:55, type:'trou'},{emoji:'🕳️',taille:52, type:'trou'}];
+  if(niv===2) return [{emoji:'🪨',taille:45},{emoji:'🦀',taille:38},{emoji:'⛱️',taille:48},{emoji:'🕳️',taille:50, type:'trou'},{emoji:'🕳️',taille:55, type:'trou'}];
+  if(niv===3) return [{emoji:'🪨',taille:45},{emoji:'🦀',taille:38},{emoji:'⛱️',taille:48},{emoji:'🛟',taille:42},{emoji:'🏍️',taille:50},{emoji:'🕳️',taille:55, type:'trou'},{emoji:'🕳️',taille:52, type:'trou'}];
+  if(niv===4) return [{emoji:'🦀',taille:38},{emoji:'⛱️',taille:48},{emoji:'🛟',taille:42},{emoji:'🏍️',taille:50},{emoji:'🚗',taille:55},{emoji:'🦈',taille:48},{emoji:'🕳️',taille:55, type:'trou'},{emoji:'🕳️',taille:52, type:'trou'}];
+  return [{emoji:'🦀',taille:38},{emoji:'🛟',taille:42},{emoji:'🏍️',taille:50},{emoji:'🚗',taille:55},{emoji:'🦈',taille:48},{emoji:'🚂',taille:48},{emoji:'🌊',taille:50},{emoji:'🕳️',taille:60, type:'trou'},{emoji:'🕳️',taille:55, type:'trou'}];
 }
 function creerObstacles(){
   obstaclesActifs.forEach(o=>{if(o.el) o.el.remove();});
@@ -477,8 +477,8 @@ function niveauSuivant(){
 setInterval(()=>{
   if(over||!started||pauseJeu) return;
   let bonusHasard = Math.floor(Math.random()*5);
-  let vit=6+level*2+bonusHasard;
-  let vitObs=7+level*2+bonusHasard;
+  let vit=9+level*2+bonusHasard;
+  let vitObs=10+level*3+bonusHasard;
   coinX-=vit;if(coinX<0)coinX=600;
   pieces.forEach(p=>{
     p.x-=vit;
@@ -502,4 +502,4 @@ setInterval(nouveauJoueur,3000);
 chargerCompteAuDemarrage();
 majSoldeAffiche();
 </script>
-</body></html> rajoute juste les piece or les trous et la vitesse rien d''autre
+</body></html>
