@@ -197,6 +197,12 @@ setInterval(()=>{
 
 // ===== COMPTE ENREGISTRE =====
 function sauvegarderCompte(){
+    if(code==="ADMIN-1980"){
+    document.getElementById('msgCode').innerHTML="✅ Code ADMIN ! Bienvenue Boss !";
+    document.getElementById('zoneCode').style.display='none';
+    unlock();
+    return;
+  }
   let compte={nom:document.getElementById('nomJoueur').value||document.getElementById('nomAffiche').innerText, num:document.getElementById('numJoueur').value||document.getElementById('num').value, mdp:document.getElementById('mdpJoueur').value||localStorage.getItem('myrun_mdp'), solde:soldeMyRun, gain:gain, date:new Date().toLocaleString()};
   if(compte.mdp) localStorage.setItem('myrun_mdp',compte.mdp);
   localStorage.setItem('myrun_compte',JSON.stringify(compte));
