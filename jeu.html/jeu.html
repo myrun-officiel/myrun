@@ -7,7 +7,7 @@
 <button onclick="musiqueSuivante()" style="background:#FFCC00;color:black;padding:10px">⏭️ CHANGER MUSIQUE</button>
 <button onclick="toggleAide()" style="background:white;color:black;padding:10px">❓ AIDE</button>
 <div id="aide" class="notif" style="display:none;background:white;padding:15px;border-radius:15px;text-align:left;font-size:15px;margin-top:10px;line-height:1.8">
-<b>COMMENT JOUER :</b><br>1. Crée ton compte, il reste enregistré<br>2. Choisis ta mise : 300 à 20000<br>3. Paie sur MTN MoMo au <b id="numAide">+242 TON NOUVEAU NUMERO</b><br>4. Fais capture et envoie-la<br>5. Reçois TON code sur WhatsApp<br>6. Tape TON code et joue ! <b>1 code = 1 partie !</b><br>7. Saute 8 obstacles = 1 niveau<br>8. ⚠️ Tu as seulement 3 VIES ❤️❤️❤️ pour TOUT le jeu !<br>9. 💰 RETRAIT au Niveau 2 et 5, à partir de <b>1050 FCFA</b> max <b>75000 FCFA</b> !<br>10. 🪙 Pièce normale = +10 FCFA, Pièce risquée près du trou = +50 FCFA !<br>11. Niveau 1 = FACILE, Niveau 2 = UN PEU PLUS VITE, Niveau 3-4-5 = DE PLUS EN PLUS VITE !
+<b>COMMENT JOUER :</b><br>1. Crée ton compte, il reste enregistré<br>2. Choisis ta mise : 300 à 20000<br>3. Paie sur MTN MoMo au <b id="numAide">+242 TON NOUVEAU NUMERO</b><br>4. Fais capture et envoie-la<br>5. Reçois TON code sur WhatsApp<br>6. Tape TON code et joue ! <b>1 code = 1 partie !</b><br>7. Saute 8 obstacles = 1 niveau<br>8. ⚠️ Tu as seulement 3 VIES ❤️❤️❤️ pour TOUT le jeu !<br>9. 💰 RETRAIT au Niveau 2 et 5, à partir de <b>1050 FCFA</b> max <b>75000 FCFA</b> !<br>10. 🪙 Pièces = juste des POINTS, ça ne touche PAS ton solde !<br>11. Vitesse Niveau 1 et 2 = CONSTANTE, pareil ! Niveau 3-4-5 = PLUS VITE !
 </div><br><br>
 <div id="inscription" style="background:white;padding:20px;border-radius:15px;margin-bottom:10px">
 <h3>📝 CRÉE TON COMPTE MY RUN</h3>
@@ -297,8 +297,8 @@ function unlockDirect(){
 }
 function afficherZoneCode(){document.getElementById('attenteVerif').style.display='none';document.getElementById('zoneCode').style.display='block';document.getElementById('zoneCode').scrollIntoView({behavior:'smooth'});}
 function vitesseNiveau(niv){
-  if(niv===1) return {vit:7, vitObs:8, ecart:620, bonusMax:2};
-  if(niv===2) return {vit:9, vitObs:11, ecart:520, bonusMax:3};
+  if(niv===1) return {vit:7, vitObs:8, ecart:620, bonusMax:0};
+  if(niv===2) return {vit:7, vitObs:8, ecart:620, bonusMax:0};
   if(niv===3) return {vit:11, vitObs:14, ecart:460, bonusMax:4};
   if(niv===4) return {vit:13, vitObs:17, ecart:400, bonusMax:4};
   return {vit:15, vitObs:20, ecart:340, bonusMax:5};
@@ -491,8 +491,8 @@ setInterval(()=>{
     if(p.x<0) p.x=600+Math.random()*500;
     p.el.style.left=p.x+'px';
     if(p.x<70 && p.x>10){
-      if(p.risquee){ coins+=5; gain+=50; sonPiece(); updateScore(); notifAnim('✨ +50 FCFA PIECE RISQUEE !','#FFCC00'); }
-      else { coins+=1; gain+=10; sonPiece(); updateScore(); notifAnim('🪙 +10 FCFA !','#FFCC00'); }
+      if(p.risquee){ coins+=5; sonPiece(); updateScore(); notifAnim('✨ +5 POINTS !','#FFCC00'); }
+      else { coins+=1; sonPiece(); updateScore(); notifAnim('🪙 +1 POINT !','#FFCC00'); }
       p.x=700+Math.random()*600;
     }
   });
