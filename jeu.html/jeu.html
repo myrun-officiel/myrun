@@ -7,7 +7,7 @@
 <button onclick="musiqueSuivante()" style="background:#FFCC00;color:black;padding:10px">⏭️ CHANGER MUSIQUE</button>
 <button onclick="toggleAide()" style="background:white;color:black;padding:10px">❓ AIDE</button>
 <div id="aide" class="notif" style="display:none;background:white;padding:15px;border-radius:15px;text-align:left;font-size:15px;margin-top:10px;line-height:1.8">
-<b>COMMENT JOUER :</b><br>1. Crée ton compte, il reste enregistré<br>2. Choisis ta mise : 300 à 20000<br>3. Paie sur MTN MoMo au <b id="numAide">+242 TON NOUVEAU NUMERO</b><br>4. Fais capture et envoie-la<br>5. Reçois TON code sur WhatsApp<br>6. Tape TON code et joue ! <b>1 code = 1 partie !</b><br>7. Saute 8 obstacles = 1 niveau<br>8. ⚠️ Tu as seulement 3 VIES ❤️❤️❤️ pour TOUT le jeu !<br>9. 💰 RETRAIT au Niveau 2 et 5, à partir de <b>1050 FCFA</b> max <b>75000 FCFA</b> !
+<b>COMMENT JOUER :</b><br>1. Crée ton compte, il reste enregistré<br>2. Choisis ta mise : 300 à 20000<br>3. Paie sur MTN MoMo au <b id="numAide">+242 TON NOUVEAU NUMERO</b><br>4. Fais capture et envoie-la<br>5. Reçois TON code sur WhatsApp<br>6. Tape TON code et joue ! <b>1 code = 1 partie !</b><br>7. Saute 8 obstacles = 1 niveau<br>8. ⚠️ Tu as seulement 2VIES ❤️❤️ pour TOUT le jeu !<br>9. 💰 RETRAIT au Niveau 2 et 5, à partir de <b>1050 FCFA</b> max <b>75000 FCFA</b> !
 </div><br><br>
 
 <!-- COMPTE ENREGISTRE -->
@@ -83,7 +83,7 @@
 </div>
 <div id="loading" style="display:none">Chargement... 0%<div id="bar"><div id="fill"></div></div></div>
 <div id="count">3</div>
-<div id="score" class="notif" style="display:none">💰 Pièces: 0 | ❤️ Vies: 3 | ⭐ Niveau: 1 | 🎁 Gain: 0</div>
+<div id="score" class="notif" style="display:none">💰 Pièces: 0 | ❤️ Vies: 2 | ⭐ Niveau: 1 | 🎁 Gain: 0</div>
 <div id="levelMsg" class="notif-gain" style="display:none;background:#25D366;color:white;padding:15px;border-radius:10px;margin:10px;font-size:18px;font-weight:bold"></div>
 <div id="game" style="display:none">
 <div class="mer">🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊</div>
@@ -170,7 +170,7 @@ const LIEN_JEU = "https://myrun-officiel.github.io/myrun/jeu.html";
 document.querySelectorAll('.numBusiness').forEach(e=>e.innerText=NUMERO_AFFICHE);
 document.getElementById('numAide').innerText=NUMERO_AFFICHE;
 const API="https://myrun-g9ex.onrender.com";
-let coins=0,lives=3,level=1,gain=0,mise=300,soldeMyRun=0,jumping=false,over=false,started=false,pauseJeu=false,musiqueOn=true,argentPerdu=0;
+let coins=0,lives=2,,level=1,gain=0,mise=300,soldeMyRun=0,jumping=false,over=false,started=false,pauseJeu=false,musiqueOn=true,argentPerdu=0;
 let obstaclesSautes=0;
 let aDejaPartage=false;
 let game=document.getElementById('game');
