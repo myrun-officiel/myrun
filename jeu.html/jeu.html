@@ -44,7 +44,7 @@
 <br><br>
 <input id="sliderMise" type="range" min="300" max="20000" step="100" value="300" oninput="sliderMise()" style="width:90%">
 <p style="font-size:13px">← Fais glisser pour changer ta mise →</p>
-<p id="miseChoisie" class="notif" style="background:#FFCC00;padding:10px;border-radius:10px"><b>Tu as choisi : 300 FCFA<br>Tu vas gagner 200 FCFA par niveau !</b></p>
+<p id="miseChoisie" class="notif" style="background:#FFCC00;padding:10px;border-radius:10px"><b>Tu as choisi : 300 FCFA<br>Tu vas gagner 150 FCFA par niveau !</b></p>
 <button onclick="ouvrirDepot()" style="background:black;color:#FFCC00;padding:15px;font-size:18px">💸 FAIRE MON DÉPÔT DE <span id="btnMiseTexte">300</span> FCFA</button>
 <br><br>
 <button onclick="demanderCodeWhatsApp()" style="background:#25D366;color:white;padding:15px;font-size:18px;width:90%">📲 DEMANDE DE CODE SUR WHATSAPP</button>
@@ -297,11 +297,11 @@ function unlockDirect(){
 }
 function afficherZoneCode(){document.getElementById('attenteVerif').style.display='none';document.getElementById('zoneCode').style.display='block';document.getElementById('zoneCode').scrollIntoView({behavior:'smooth'});}
 function vitesseNiveau(niv){
-  if(niv===1) return {vit:6, vitObs:7, ecart:620, bonusMax:2};
-  if(niv===2) return {vit:8, vitObs:10, ecart:520, bonusMax:3};
-  if(niv===3) return {vit:10, vitObs:13, ecart:460, bonusMax:4};
-  if(niv===4) return {vit:12, vitObs:16, ecart:400, bonusMax:4};
-  return {vit:14, vitObs:19, ecart:340, bonusMax:5};
+  if(niv===1) return {vit:7, vitObs:8, ecart:620, bonusMax:2};
+  if(niv===2) return {vit:9, vitObs:11, ecart:520, bonusMax:3};
+  if(niv===3) return {vit:11, vitObs:14, ecart:460, bonusMax:4};
+  if(niv===4) return {vit:13, vitObs:17, ecart:400, bonusMax:4};
+  return {vit:15, vitObs:20, ecart:340, bonusMax:5};
 }
 function obstaclesDuNiveau(niv){
   if(niv===1) return [{emoji:'🪨',taille:45, type:'obstacle'},{emoji:'🕳️',taille:50, type:'trou'},{emoji:'🪨',taille:45, type:'obstacle'},{emoji:'🕳️',taille:55, type:'trou'},{emoji:'🕳️',taille:52, type:'trou'}];
@@ -350,10 +350,10 @@ function musiqueSuivante(){idxMusique=(idxMusique+1)%playlist.length;let a=docum
 function anim(id){let e=document.getElementById(id);if(!e)return;e.style.animation='none';void e.offsetWidth;e.style.animation='pop 0.6s ease';}
 function notifAnim(texte,couleur){let n=document.createElement('div');n.innerHTML=texte;n.style.cssText='position:fixed;top:5px;left:50%;transform:translateX(-50%);background:'+couleur+';color:white;padding:8px 12px;border-radius:20px;font-size:14px;font-weight:bold;z-index:100;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.3);animation:pop 0.4s ease;pointer-events:none;max-width:90%;white-space:nowrap;overflow:hidden';document.body.appendChild(n);setTimeout(()=>{n.style.transition='0.5s';n.style.opacity='0';},1800);setTimeout(()=>{n.remove()},2300);}
 function toggleAide(){let a=document.getElementById('aide');a.style.display=a.style.display=='none'?'block':'none';anim('aide')}
-function ouvrirMises(){let n=document.getElementById('num').value;if(n.length<9){document.getElementById('msg').innerHTML='❌ Mets ton numéro d’abord';return}document.getElementById('zoneMises').style.display='block';mise=300;document.getElementById('inputMise').value=300;document.getElementById('sliderMise').value=300;document.getElementById('miseChoisie').innerHTML='<b>Tu as choisi : 300 FCFA<br>Tu vas gagner 200 FCFA par niveau !</b>';document.getElementById('btnMiseTexte').innerHTML='300';}
-function taperMise(){let v=parseInt(document.getElementById('inputMise').value)||300;if(v<300)v=300;if(v>20000)v=20000;document.getElementById('inputMise').value=v;document.getElementById('sliderMise').value=v;mise=v;document.getElementById('miseChoisie').innerHTML='<b>Tu as choisi : '+v+' FCFA<br>Tu vas gagner '+(Math.round(v*2/3))+' FCFA par niveau !</b>';document.getElementById('btnMiseTexte').innerHTML=v;}
-function sliderMise(){let v=parseInt(document.getElementById('sliderMise').value);document.getElementById('inputMise').value=v;mise=v;document.getElementById('miseChoisie').innerHTML='<b>Tu as choisi : '+v+' FCFA<br>Tu vas gagner '+(Math.round(v*2/3))+' FCFA par niveau !</b>';document.getElementById('btnMiseTexte').innerHTML=v;sonPiece();}
-function changerMise(d){let v=(mise||300)+d;if(v<300)v=300;if(v>20000)v=20000;mise=v;document.getElementById('inputMise').value=v;document.getElementById('sliderMise').value=v;document.getElementById('miseChoisie').innerHTML='<b>Tu as choisi : '+v+' FCFA<br>Tu vas gagner '+(Math.round(v*2/3))+' FCFA par niveau !</b>';document.getElementById('btnMiseTexte').innerHTML=v;sonPiece();}
+function ouvrirMises(){let n=document.getElementById('num').value;if(n.length<9){document.getElementById('msg').innerHTML='❌ Mets ton numéro d’abord';return}document.getElementById('zoneMises').style.display='block';mise=300;document.getElementById('inputMise').value=300;document.getElementById('sliderMise').value=300;document.getElementById('miseChoisie').innerHTML='<b>Tu as choisi : 300 FCFA<br>Tu vas gagner 150 FCFA par niveau !</b>';document.getElementById('btnMiseTexte').innerHTML='300';}
+function taperMise(){let v=parseInt(document.getElementById('inputMise').value)||300;if(v<300)v=300;if(v>20000)v=20000;document.getElementById('inputMise').value=v;document.getElementById('sliderMise').value=v;mise=v;document.getElementById('miseChoisie').innerHTML='<b>Tu as choisi : '+v+' FCFA<br>Tu vas gagner '+(v/2)+' FCFA par niveau !</b>';document.getElementById('btnMiseTexte').innerHTML=v;}
+function sliderMise(){let v=parseInt(document.getElementById('sliderMise').value);document.getElementById('inputMise').value=v;mise=v;document.getElementById('miseChoisie').innerHTML='<b>Tu as choisi : '+v+' FCFA<br>Tu vas gagner '+(v/2)+' FCFA par niveau !</b>';document.getElementById('btnMiseTexte').innerHTML=v;sonPiece();}
+function changerMise(d){let v=(mise||300)+d;if(v<300)v=300;if(v>20000)v=20000;mise=v;document.getElementById('inputMise').value=v;document.getElementById('sliderMise').value=v;document.getElementById('miseChoisie').innerHTML='<b>Tu as choisi : '+v+' FCFA<br>Tu vas gagner '+(v/2)+' FCFA par niveau !</b>';document.getElementById('btnMiseTexte').innerHTML=v;sonPiece();}
 function ouvrirDepot(){document.getElementById('popupDepot').style.display='block';document.getElementById('depotDetail').innerHTML='Tu mets <b>'+mise+' FCFA</b> de MTN vers MY RUN<br>⚠️ Si tu perds avant Niveau 2, tu perds TOUT !';document.getElementById('mtnSolde').innerHTML=mise+' FCFA';document.getElementById('myrunSolde').innerHTML='0 FCFA';}
 function fermerDepot(){document.getElementById('popupDepot').style.display='none';}
 let captureBase64="";
@@ -460,7 +460,7 @@ function abandonnerPartage(){
 function recommencerJeu(){document.getElementById('perduTout').style.display='none';document.getElementById('popupPartage').style.display='none';document.getElementById('retrait').style.display='none';document.getElementById('paywall').style.display='block';document.getElementById('game').style.display='none';document.getElementById('score').style.display='none';document.getElementById('levelMsg').style.display='none';coins=0;lives=3;level=1;gain=0;mise=300;soldeMyRun=0;over=false;started=false;pauseJeu=false;obstaclesSautes=0;aDejaPartage=false; sauvegarderCompte();}
 function passerNiveau(){document.getElementById('pauseNiveau').style.display='none';pauseJeu=false;obstaclesSautes=0;creerObstacles();updateScore();sonNiveau();}
 function niveauSuivant(){
-  let g=Math.round(mise*2/3);gain+=g;sonNiveau();
+  let g=mise/2;gain+=g;sonNiveau();
   let niveauFini=level;
   if(niveauFini===2 || niveauFini===5){
     pauseJeu=true;
