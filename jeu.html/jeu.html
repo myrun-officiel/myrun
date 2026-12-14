@@ -468,8 +468,9 @@ function niveauSuivant(){
   if(level<5){level++;pauseJeu=true;document.getElementById('pauseNiveau').style.display='block';document.getElementById('btnRetraitNiveau').style.display='none';document.getElementById('texteNiveau').innerHTML='Tu as fini le niveau '+(level-1)+' !<br>Tu as sauté <b>8 obstacles</b> !<br>Tu as gagné <b>'+g+' FCFA</b> !<br>En tout : <b>'+gain+' FCFA</b><br>Il te reste <b>'+lives+' vies ❤️ pour tout le jeu</b><br><br><b>Prochain niveau : '+obstaclesDuNiveau(level).map(o=>o.emoji).join(' ')+'</b>';updateScore();}
 }
 setInterval(()=>{
-  if(over||!started||pauseJeu) return;
-  let vit=6+level*2;
+    let bonusHasard = Math.floor(Math.random()*5);
+  let vit=6+level*2+bonusHasard;
+  let vitObs=7+level*2+bonusHasard;
   let vitObs=7+level*2;
   coinX-=vit;if(coinX<0)coinX=600;
   pieces.forEach(p=>{
@@ -481,7 +482,7 @@ setInterval(()=>{
   obstaclesActifs.forEach(o=>{
     o.x-=vitObs; o.el.style.left=o.x+'px';
     if(o.x<70 && o.x>0 && jumping && !o.dejaSaute){ o.dejaSaute=true; obstaclesSautes++; sonPiece(); updateScore(); notifAnim('🦘 +1 saut ! '+obstaclesSautes+'/8','#25D366'); if(obstaclesSautes>=8){ niveauSuivant(); } }
-    if(o.x<70 && o.x>0 && !jumping && !o.dejaSaute){ o.dejaSaute=true; hit(); }
+        if(o.x<70 && o.x>0 && !jumping && !o.dejaSaute){ o.dejaSaute=true; if(o.type==='trou'){ notifAnim('🕳️ TOMBÉ DANS LE TROU !','#ff3333'); } hit(); }
     if(o.x<-80){ o.x=900+Math.random()*800; o.dejaSaute=false; }
   });
   if(coinX<70&&coinX>10&&!jumping){coins++;sonPiece();updateScore();coinX=600;}
