@@ -311,7 +311,7 @@ function creerObstacles(){
   obstaclesActifs.forEach(o=>{if(o.el) o.el.remove();});
   obstaclesActifs=[];
   let liste=obstaclesDuNiveau(level);
-  let xDepart=900;
+  let xDepart=400;
   liste.forEach((item,idx)=>{
     let el=document.createElement('div');
     el.innerHTML=item.emoji;el.className='obstacle';el.style.fontSize=item.taille+'px';
