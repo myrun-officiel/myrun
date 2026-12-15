@@ -18,7 +18,7 @@
 <button onclick="musiqueSuivante()" style="background:#FFCC00;color:black;padding:10px">⏭️ CHANGER MUSIQUE</button>
 <button onclick="toggleAide()" style="background:white;color:black;padding:10px">❓ AIDE</button>
 <div id="aide" style="display:none;background:white;padding:15px;border-radius:15px;text-align:left;font-size:15px;margin-top:10px;line-height:1.8">
-<b>COMMENT JOUER - MODE MARIO :</b><br>1. Crée ton compte<br>2. Va sur <b>💳 DÉPÔT</b> en bas<br>3. Choisis ta mise : 300 à 20000<br>4. Paie MTN MoMo au <b id="numAide">+242 TON NOUVEAU NUMERO</b><br>5. Fais capture<br>6. Reçois TON code<br>7. Tape TON code = Solde Général + Mise auto !<br>8. Saute 8 obstacles MARIO = 1 niveau<br>🍄 Goomba - 🐢 Koopa - 🟩 Tuyau - 🪴 Piranha - 🧱 Brique - ❓ Bloc ? - 🕳️ Trou - 🔥 Feu - 🐲 Bowser<br>9. ❤️❤️ <b>2 VIES !</b> - 1er toucher = il te reste 1 vie, 2ème = TU PERDS !<br>10. <b>QUAND TU MEURS :</b> Le bloc REJOUER apparaît ! Tu choisis ton montant et tu rejoues avec ton solde ! Sinon il est caché.<br>11. RETRAIT Niveau 2-5, 1050 à 75000 FCFA - depuis Solde<br>12. Vitesse 9 / 9,5 - Obstacles espacés<br>13. SOLDE SAUVEGARDÉ MÊME SI TU PERDS<br>14. FUSION AUTO<br>15. 📱 EN BAS : ⬅️ Retour + 🏠 Accueil | 🎮 Jeu | 💰 Solde | 💳 Dépôt<br>16. 🟢 <b>GAGNÉ = VERT</b> | 🔴 <b>PERDU = ROUGE</b> - Petites notifs dans le jeu !
+<b>COMMENT JOUER - MODE MARIO :</b><br>1. Crée ton compte<br>2. Va sur <b>💳 DÉPÔT</b> en bas<br>3. Choisis ta mise : 300 à 20000<br>4. Paie MTN MoMo au <b id="numAide">+242 TON NOUVEAU NUMERO</b><br>5. Fais capture<br>6. Reçois TON code<br>7. Tape TON code = Solde Général + Mise auto !<br>8. Saute 8 obstacles MARIO = 1 niveau<br>🍄 Goomba - 🐢 Koopa - 🟩 Tuyau - 🪴 Piranha - 🧱 Brique - ❓ Bloc ? - 🕳️ Trou - 🔥 Feu - 🐲 Bowser<br>9. ❤️❤️ <b>2 VIES !</b><br>10. Sur la page JEU, tu as <b>🔁 JOUER AVEC MON SOLDE</b> - choisis ton montant et rejoue direct !<br>11. Quand tu meurs, le bloc REJOUER apparaît aussi dans Solde / Perdu / Partage<br>12. RETRAIT Niveau 2-5, 1050 à 75000 FCFA - depuis Solde<br>13. Notifications comme avant : gagnant fond noir, perdant fond blanc
 </div>
 
 <!-- PAGE ACCUEIL -->
@@ -110,6 +110,23 @@
 
 <!-- PAGE JEU -->
 <div id="pageJeu" class="page" style="display:none">
+<!-- JOUER AVEC MON SOLDE SUR LA PAGE JEU -->
+<div id="jouerSoldeJeu" style="background:white;padding:15px;border-radius:15px;margin-bottom:10px;border:2px solid #FFCC00">
+<h3 style="margin:0 0 8px 0">🔁 JOUER AVEC MON SOLDE</h3>
+<p style="font-size:13px;margin:0 0 8px 0">Solde Général : <b id="soldeJeu">0 FCFA</b> | Choisis combien tu mets et joue direct !</p>
+<button onclick="changerRejouerJeu(-500)" style="background:#ff3333;color:white;padding:8px">-500</button>
+<button onclick="changerRejouerJeu(-100)" style="background:#ff9999;color:black;padding:8px">-100</button>
+<input id="inputRejouerJeu" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouerJeu()" style="padding:10px;width:95px;border-radius:10px;border:2px solid #FFCC00;text-align:center;font-size:18px;font-weight:bold">
+<button onclick="changerRejouerJeu(100)" style="background:#25D366;color:white;padding:8px">+100</button>
+<button onclick="changerRejouerJeu(500)" style="background:#25D366;color:white;padding:8px">+500</button>
+<br>
+<input id="sliderRejouerJeu" type="range" min="300" max="20000" step="100" value="300" oninput="sliderRejouerJeu()" style="width:90%;margin-top:8px">
+<br>
+<button onclick="choisirToutRejouer()" style="background:#FFCC00;color:black;padding:8px">💰 TOUT METTRE</button>
+<button onclick="choisirMoitiéRejouer()" style="background:white;color:black;padding:8px">½ MOITIÉ</button>
+<p id="rejouerJeuChoisi" style="background:#FFCC00;padding:8px;border-radius:10px;font-weight:bold;font-size:14px;margin:8px 0">Tu vas jouer avec : 300 FCFA<br>Tu vas gagner 150 FCFA par niveau !</p>
+<button onclick="rejouerAvecSolde()" style="background:#FFCC00;color:black;padding:15px;width:95%;font-size:18px">🔁 JOUER AVEC MON SOLDE - 2 VIES ❤️❤️</button>
+</div>
 <div id="loading" style="display:none">Chargement... 0%<div id="bar"><div id="fill"></div></div></div>
 <div id="count">3</div>
 <div id="score" style="display:none;background:white;padding:10px;border-radius:10px">💰 Pièces: 0 | ❤️❤️ Vies: 2 | ⭐ Niveau: 1 | 🎁 Gain: 0</div>
@@ -118,9 +135,9 @@
 <div class="nuage n1">☁️</div><div class="nuage n2">☁️</div><div class="nuage n3">☁️</div>
 <div class="mario-decor">🧱 ❓ 🧱 ❓ 🧱 🏰 🧱 ❓ 🧱</div>
 <div class="mario-sol">🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫</div>
-<!-- NOTIFS GAGNANT = VERT, PERDU = ROUGE -->
-<div id="notifJeu" style="position:absolute;top:45px;left:50%;transform:translateX(-50%);background:#25D366;color:white;padding:7px 14px;border-radius:20px;font-size:13px;font-weight:bold;z-index:25;white-space:nowrap;display:none;border:2px solid white">🟢 Kevin a gagné +1500 FCFA</div>
-<div id="notifJeu2" style="position:absolute;top:75px;left:50%;transform:translateX(-50%);background:#ff3333;color:white;padding:7px 14px;border-radius:20px;font-size:13px;font-weight:bold;z-index:25;white-space:nowrap;display:none;border:2px solid white">🔴 Sarah a perdu -500 FCFA</div>
+<!-- NOTIFS COMME AVANT : GAGNANT FOND NOIR, PERDANT FOND BLANC -->
+<div id="notifJeu" style="position:absolute;top:45px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.75);color:white;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;z-index:25;white-space:nowrap;display:none">🟢 Kevin a gagné +1500 FCFA</div>
+<div id="notifJeu2" style="position:absolute;top:75px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,0.9);color:black;padding:5px 10px;border-radius:15px;font-size:12px;z-index:25;white-space:nowrap;display:none">🔴 Sarah a perdu -500 FCFA</div>
 <div id="player"><div id="playerBody">👨‍🔧</div><div id="ombre"></div></div>
 <div id="bienvenue" style="position:absolute;top:20px;left:0;width:100%;text-align:center;font-size:20px;font-weight:bold;color:white;text-shadow:2px 2px 4px black">Bienvenue dans le monde MARIO ! 🍄🏰 ❤️❤️ 2 VIES !</div>
 <div id="pauseHit" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);color:white;text-align:center;padding-top:40px;z-index:20"><h2>💥 Oups ! Tu as perdu 1 vie !</h2><p>Il te reste <span id="viesRestantes"></span> vie(s). Fais attention ! ❤️</p><div id="countHit" style="font-size:80px;font-weight:bold;color:#FFCC00">3</div></div>
@@ -373,10 +390,21 @@ function majRejouerMortAffichage(){
   let a1=document.getElementById('rejouerMortChoisi'); if(a1) a1.innerHTML='Tu vas rejouer avec : <b>'+montantRejouerChoisi+' FCFA</b><br>Tu vas gagner '+(montantRejouerChoisi/2)+' FCFA par niveau !<br>Il te restera : <b>'+reste+' FCFA</b>';
   let a2=document.getElementById('rejouerMortChoisi2'); if(a2) a2.innerHTML='Tu vas rejouer avec : <b>'+montantRejouerChoisi+' FCFA</b><br>Solde Général : <b>'+total+' FCFA</b> | Il te restera : <b>'+reste+' FCFA</b>';
 }
-function taperRejouerMort(){ montantRejouerChoisi=parseInt(document.getElementById('inputRejouerMort').value)||300; majRejouerMortAffichage(); majRejouerAffichage(); }
-function taperRejouerMort2(){ montantRejouerChoisi=parseInt(document.getElementById('inputRejouerMort2').value)||300; majRejouerMortAffichage(); majRejouerAffichage(); }
-function sliderRejouerMort(){ montantRejouerChoisi=parseInt(document.getElementById('sliderRejouerMort').value); majRejouerMortAffichage(); majRejouerAffichage(); }
-function changerRejouerMort(d){ montantRejouerChoisi+=d; majRejouerMortAffichage(); majRejouerAffichage(); }
+// --- JOUER AVEC MON SOLDE SUR LA PAGE JEU ---
+function majRejouerJeuAffichage(){
+  let total=soldeMyRun+gain;
+  let maxR=Math.min(total,20000); if(maxR<300) maxR=300;
+  if(montantRejouerChoisi>maxR) montantRejouerChoisi=maxR;
+  if(montantRejouerChoisi<300) montantRejouerChoisi=300;
+  let inp=document.getElementById('inputRejouerJeu'); if(inp) inp.value=montantRejouerChoisi;
+  let sld=document.getElementById('sliderRejouerJeu'); if(sld){ sld.max=maxR; sld.value=montantRejouerChoisi; }
+  let reste=total-montantRejouerChoisi; if(reste<0) reste=0;
+  let sj=document.getElementById('soldeJeu'); if(sj) sj.textContent=(soldeMyRun+gain)+' FCFA';
+  let aff=document.getElementById('rejouerJeuChoisi'); if(aff) aff.innerHTML='Tu vas jouer avec : <b>'+montantRejouerChoisi+' FCFA</b><br>Tu vas gagner '+(montantRejouerChoisi/2)+' FCFA par niveau !<br>Il te restera : <b>'+reste+' FCFA</b>';
+}
+function taperRejouerJeu(){ montantRejouerChoisi=parseInt(document.getElementById('inputRejouerJeu').value)||300; majRejouerJeuAffichage(); majRejouerAffichage(); majRejouerMortAffichage(); }
+function sliderRejouerJeu(){ montantRejouerChoisi=parseInt(document.getElementById('sliderRejouerJeu').value); majRejouerJeuAffichage(); majRejouerAffichage(); majRejouerMortAffichage(); }
+function changerRejouerJeu(d){ montantRejouerChoisi+=d; majRejouerJeuAffichage(); majRejouerAffichage(); majRejouerMortAffichage(); }
 function fusionAuto(){ if(gain>0){ soldeMyRun+=gain; gain=0; } }
 function chargerCompteAuDemarrage(){
   try{
@@ -405,7 +433,7 @@ function seConnecter(){
 }
 function changerCompte(){ sauvegarderMaintenant(); localStorage.removeItem('myrun_compte'); document.getElementById('boxLogin').style.display='none'; document.getElementById('inscription').style.display='block'; }
 function seDeconnecter(){ fusionAuto(); sauvegarderMaintenant(); document.getElementById('connexion').style.display='none'; document.getElementById('boxLogin').style.display='block'; let c=JSON.parse(localStorage.getItem('myrun_compte')||"{}"); document.getElementById('nomLogin').innerText=c.nom||""; document.getElementById('soldeLogin').innerText=soldeMyRun+' FCFA'; notifAnim('💾 Ton solde '+soldeMyRun+' FCFA est sauvegardé !','#25D366'); }
-function majSoldeAffiche(doSave){ document.getElementById('soldeAffiche').textContent=soldeMyRun+' FCFA'; document.getElementById('gainAffiche').textContent=gain+' FCFA'; document.getElementById('totalAffiche').textContent=(soldeMyRun+gain)+' FCFA'; let sc=document.getElementById('soldeConnecte'); if(sc) sc.textContent=(soldeMyRun+gain)+' FCFA'; let sl=document.getElementById('soldeLogin'); if(sl) sl.textContent=(soldeMyRun+gain)+' FCFA'; let sd=document.getElementById('soldeDepot'); if(sd) sd.textContent=soldeMyRun+' FCFA'; if(doSave!==false) sauvegarderCompte(); majRejouerAffichage(); majRejouerMortAffichage(); }
+function majSoldeAffiche(doSave){ document.getElementById('soldeAffiche').textContent=soldeMyRun+' FCFA'; document.getElementById('gainAffiche').textContent=gain+' FCFA'; document.getElementById('totalAffiche').textContent=(soldeMyRun+gain)+' FCFA'; let sc=document.getElementById('soldeConnecte'); if(sc) sc.textContent=(soldeMyRun+gain)+' FCFA'; let sl=document.getElementById('soldeLogin'); if(sl) sl.textContent=(soldeMyRun+gain)+' FCFA'; let sd=document.getElementById('soldeDepot'); if(sd) sd.textContent=soldeMyRun+' FCFA'; if(doSave!==false) sauvegarderCompte(); majRejouerAffichage(); majRejouerMortAffichage(); majRejouerJeuAffichage(); }
 function majRejouerAffichage(){
   let total=soldeMyRun+gain;
   let maxRejouer=Math.min(total,20000);
@@ -418,11 +446,11 @@ function majRejouerAffichage(){
   let aff=document.getElementById('rejouerChoisi');
   if(aff) aff.innerHTML='Tu vas rejouer avec : <b>'+montantRejouerChoisi+' FCFA</b><br>Tu vas gagner '+(montantRejouerChoisi/2)+' FCFA par niveau !<br>Solde Général total : <b>'+total+' FCFA</b><br>Il te restera : <b>'+reste+' FCFA</b> en Solde Général après mise';
 }
-function taperRejouer(){ montantRejouerChoisi=parseInt(document.getElementById('inputRejouer').value)||300; majRejouerAffichage(); majRejouerMortAffichage(); }
-function sliderRejouer(){ montantRejouerChoisi=parseInt(document.getElementById('sliderRejouer').value); majRejouerAffichage(); majRejouerMortAffichage(); }
-function changerRejouer(d){ montantRejouerChoisi+=d; majRejouerAffichage(); majRejouerMortAffichage(); }
-function choisirToutRejouer(){ montantRejouerChoisi=Math.min(soldeMyRun+gain,20000); majRejouerAffichage(); majRejouerMortAffichage(); }
-function choisirMoitiéRejouer(){ montantRejouerChoisi=Math.floor(Math.min(soldeMyRun+gain,20000)/2); if(montantRejouerChoisi<300) montantRejouerChoisi=300; majRejouerAffichage(); majRejouerMortAffichage(); }
+function taperRejouer(){ montantRejouerChoisi=parseInt(document.getElementById('inputRejouer').value)||300; majRejouerAffichage(); majRejouerMortAffichage(); majRejouerJeuAffichage(); }
+function sliderRejouer(){ montantRejouerChoisi=parseInt(document.getElementById('sliderRejouer').value); majRejouerAffichage(); majRejouerMortAffichage(); majRejouerJeuAffichage(); }
+function changerRejouer(d){ montantRejouerChoisi+=d; majRejouerAffichage(); majRejouerMortAffichage(); majRejouerJeuAffichage(); }
+function choisirToutRejouer(){ montantRejouerChoisi=Math.min(soldeMyRun+gain,20000); majRejouerAffichage(); majRejouerMortAffichage(); majRejouerJeuAffichage(); }
+function choisirMoitiéRejouer(){ montantRejouerChoisi=Math.floor(Math.min(soldeMyRun+gain,20000)/2); if(montantRejouerChoisi<300) montantRejouerChoisi=300; majRejouerAffichage(); majRejouerMortAffichage(); majRejouerJeuAffichage(); }
 function majAffichageRetrait(){ let total=soldeMyRun+gain; let maxRetrait=Math.min(total,75000); if(montantRetraitChoisi>maxRetrait) montantRetraitChoisi=maxRetrait; if(montantRetraitChoisi<1050) montantRetraitChoisi=1050; document.getElementById('inputRetrait').value=montantRetraitChoisi; document.getElementById('sliderRetrait').max=maxRetrait; document.getElementById('sliderRetrait').value=montantRetraitChoisi; let reste=total-montantRetraitChoisi; if(reste<0) reste=0; document.getElementById('retraitChoisi').innerHTML='Tu vas retirer : <b>'+montantRetraitChoisi+' FCFA</b><br>Il te restera : <b>'+reste+' FCFA</b> (sauvegardé 💾)'; }
 function taperRetrait(){ montantRetraitChoisi=parseInt(document.getElementById('inputRetrait').value)||1050; majAffichageRetrait(); }
 function sliderRetrait(){ montantRetraitChoisi=parseInt(document.getElementById('sliderRetrait').value); majAffichageRetrait(); }
@@ -674,7 +702,7 @@ function boucleJeu(t){
 requestAnimationFrame(boucleJeu);
 let prenoms=['Mario','Luigi','Peach','Kevin','Grâce','Antony','Merveille','Jordy','Chancel','Destin','Prisca','Exaucé','Gloria','Brayan','Nadia','Chris','Sarah','Elie','Dieu','Ruth','Prince','Esther','Jules','Aïcha','Mickael','Léa','Josué','Clarisse','Gédéon','Vanessa','Patrick','Naomie','Israël','Dorcas','Samuel','Belvie','Trésor','Ornella','Emmanuel','Fifi','Japhet','Deborah'];
 let liste=document.getElementById('listeJoueurs');
-// --- NOTIFS GAGNANT = VERT, PERDU = ROUGE DANS LE JEU ---
+// --- NOTIFS COMME AVANT : GAGNANT NOIR, PERDANT BLANC ---
 function notifGagnantPerdantJeu(){
   let prenom=prenoms[Math.floor(Math.random()*prenoms.length)];
   let miseJ=[300,500,1000,2000,5000,10000][Math.floor(Math.random()*6)];
@@ -683,31 +711,23 @@ function notifGagnantPerdantJeu(){
   let n1=document.getElementById('notifJeu');
   let n2=document.getElementById('notifJeu2');
   if(gagne){
-    if(n1){ n1.style.display='block'; n1.style.background='#25D366'; n1.style.color='white'; n1.textContent='🟢 '+prenom+' a gagné +'+montant+' FCFA 🎉'; setTimeout(()=>{ if(n1) n1.style.display='none'; },2800); }
+    if(n1){ n1.style.display='block'; n1.style.background='rgba(0,0,0,0.75)'; n1.style.color='white'; n1.textContent='🟢 '+prenom+' a gagné +'+montant+' FCFA'; setTimeout(()=>{ if(n1) n1.style.display='none'; },2800); }
     if(n2){ n2.style.display='none'; }
   } else {
-    if(n2){ n2.style.display='block'; n2.style.background='#ff3333'; n2.style.color='white'; n2.textContent='🔴 '+prenom+' a perdu -'+montant+' FCFA 😢'; setTimeout(()=>{ if(n2) n2.style.display='none'; },2800); }
+    if(n2){ n2.style.display='block'; n2.style.background='rgba(255,255,255,0.9)'; n2.style.color='black'; n2.textContent='🔴 '+prenom+' a perdu -'+montant+' FCFA'; setTimeout(()=>{ if(n2) n2.style.display='none'; },2800); }
     if(n1){ n1.style.display='none'; }
   }
 }
 setInterval(notifGagnantPerdantJeu, 4000);
 setTimeout(notifGagnantPerdantJeu, 1500);
-function nouveauJoueur(){
-  let prenom=prenoms[Math.floor(Math.random()*prenoms.length)];let miseJ=[300,500,1000,2000,5000,10000,20000][Math.floor(Math.random()*7)];let gagne=Math.random()>0.45;let montant=gagne? miseJ+Math.floor(miseJ/2) : miseJ;
-  // GAGNÉ = VERT, PERDU = ROUGE aussi dans la liste
-  let emoji=gagne?'🟢 ✅':'🔴 ❌';
-  let texte=gagne? 'a gagné <b style="color:#25D366">+'+montant+' FCFA</b>' : 'a perdu <b style="color:#ff3333">-'+montant+' FCFA</b>';
-  let ligne=document.createElement('div');
-  ligne.style.cssText='padding:8px;border-bottom:1px solid #333;display:flex;justify-content:space-between;background:'+(gagne?'rgba(37,211,102,0.15)':'rgba(255,51,51,0.15)');
-  ligne.innerHTML='<span>'+emoji+' <b>'+prenom+'</b> • Mise '+miseJ+' FCFA</span><span>'+texte+'</span>';
-  liste.prepend(ligne);if(liste.children.length>6){liste.removeChild(liste.lastChild)}let nb=240+Math.floor(Math.random()*40);document.getElementById('nbJoueurs').innerHTML=nb;
-}
+function nouveauJoueur(){let prenom=prenoms[Math.floor(Math.random()*prenoms.length)];let miseJ=[300,500,1000,2000,5000,10000,20000][Math.floor(Math.random()*7)];let gagne=Math.random()>0.45;let montant=gagne? miseJ+Math.floor(miseJ/2) : miseJ;let emoji=gagne?'🟢 ✅':'🔴 ❌';let texte=gagne? 'a gagné <b style="color:#25D366">+'+montant+' FCFA</b>' : 'a perdu <b style="color:#ff3333">-'+montant+' FCFA</b>';let ligne=document.createElement('div');ligne.style.cssText='padding:8px;border-bottom:1px solid #333;display:flex;justify-content:space-between';ligne.innerHTML='<span>'+emoji+' <b>'+prenom+'</b> • Mise '+miseJ+' FCFA</span><span>'+texte+'</span>';liste.prepend(ligne);if(liste.children.length>6){liste.removeChild(liste.lastChild)}let nb=240+Math.floor(Math.random()*40);document.getElementById('nbJoueurs').innerHTML=nb;}
 for(let i=0;i<5;i++){nouveauJoueur()}
 setInterval(nouveauJoueur,4000);
 chargerCompteAuDemarrage();
 majSoldeAffiche(false);
 majRejouerAffichage();
 majRejouerMortAffichage();
+majRejouerJeuAffichage();
 allerPage('accueil', true);
 </script>
 </body></html>
