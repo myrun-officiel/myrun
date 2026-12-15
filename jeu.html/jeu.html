@@ -13,12 +13,12 @@
 <button onclick="installerPWA()" style="background:white;color:#25D366;padding:12px;font-size:16px;width:90%">📲 INSTALLER MY RUN</button>
 </div>
 <h2 class="titre">🏃 MY RUN - MARIO 🍄</h2>
-<p class="sous-titre">Joue comme Mario, gagne, retire ! 💰🍄 | ❤️❤️ 2 VIES !</p>
+<p class="sous-titre">Joue comme Mario, gagne, retire ! 💰🍄 | ❤️❤️ 2 VIES ! | 🎲 OBSTACLES IMPRÉVISIBLES !</p>
 <button onclick="toggleMusique()" id="btnMusique" style="background:#25D366;color:white;padding:10px">🎵 MUSIQUE : ON</button>
 <button onclick="musiqueSuivante()" style="background:#FFCC00;color:black;padding:10px">⏭️ CHANGER MUSIQUE</button>
 <button onclick="toggleAide()" style="background:white;color:black;padding:10px">❓ AIDE</button>
 <div id="aide" style="display:none;background:white;padding:15px;border-radius:15px;text-align:left;font-size:15px;margin-top:10px;line-height:1.8">
-<b>COMMENT JOUER - MODE MARIO :</b><br>1. Crée ton compte<br>2. Va sur <b>💳 DÉPÔT</b> en bas<br>3. Choisis ta mise : 300 à 20000<br>4. Paie MTN MoMo au <b id="numAide">+242 TON NOUVEAU NUMERO</b><br>5. Fais capture<br>6. Reçois TON code<br>7. Tape TON code = Solde Général + Mise auto !<br>8. Saute 8 obstacles MARIO = 1 niveau<br>🍄 Goomba - 🐢 Koopa - 🟩 Tuyau - 🪴 Piranha - 🧱 Brique - ❓ Bloc ? - 🕳️ Trou - 🔥 Feu - 🐲 Bowser<br>9. ❤️❤️ <b>2 VIES !</b><br>10. Sur la page JEU, tu as <b>🔁 JOUER AVEC MON SOLDE</b> - choisis ton montant et rejoue direct !<br>11. Quand tu meurs, le bloc REJOUER apparaît aussi dans Solde / Perdu / Partage<br>12. RETRAIT Niveau 2-5, 1050 à 75000 FCFA - depuis Solde<br>13. Notifications comme avant : gagnant fond noir, perdant fond blanc
+<b>COMMENT JOUER - MODE MARIO :</b><br>1. Crée ton compte<br>2. Va sur <b>💳 DÉPÔT</b> en bas<br>3. Choisis ta mise : 300 à 20000<br>4. Paie MTN MoMo au <b id="numAide">+242 TON NOUVEAU NUMERO</b><br>5. Fais capture<br>6. Reçois TON code<br>7. Tape TON code = Solde Général + Mise auto !<br>8. Saute 8 obstacles MARIO = 1 niveau<br>🍄 Goomba - 🐢 Koopa - 🟩 Tuyau - 🪴 Piranha - 🧱 Brique - ❓ Bloc ? - 🕳️ Trou - 🔥 Feu - 🐲 Bowser<br>9. 🎲 <b>OBSTACLES IMPRÉVISIBLES !</b> Ordre mélangé à chaque partie, écart aléatoire, vitesse qui change un peu, un obstacle qui sort revient avec un autre type ! Tu ne peux pas prévoir !<br>10. ❤️❤️ <b>2 VIES !</b><br>11. Sur la page JEU, <b>🔁 JOUER AVEC MON SOLDE</b><br>12. Quand tu meurs, le bloc REJOUER apparaît aussi dans Solde / Perdu / Partage<br>13. RETRAIT Niveau 2-5, 1050 à 75000 FCFA - depuis Solde<br>14. SOLDE SAUVEGARDÉ MÊME SI TU PERDS<br>15. FUSION AUTO
 </div>
 
 <!-- PAGE ACCUEIL -->
@@ -42,7 +42,7 @@
 </div>
 <div id="connexion" style="display:none;background:#FFCC00;padding:20px;border-radius:15px;margin-bottom:10px">
 <h3>👋 BONJOUR <span id="nomAffiche"></span> !</h3><p>Tu es connecté à MY RUN MARIO ! Solde Général sauvegardé : <b id="soldeConnecte">0 FCFA</b></p>
-<p style="font-size:12px">🍄 Mode Mario - ❤️❤️ 2 VIES - Solde sauvegardé même si tu perds</p>
+<p style="font-size:12px">🍄 Mode Mario - ❤️❤️ 2 VIES - 🎲 Obstacles imprévisibles - Solde sauvegardé même si tu perds</p>
 <button onclick="seDeconnecter()" style="background:white;color:black;padding:10px">🚪 Se déconnecter (garder mon solde)</button>
 <br><br><button onclick="allerPage('depot')" style="background:#25D366;color:white;padding:15px;width:90%;font-size:17px">💳 ALLER FAIRE UN DÉPÔT →</button>
 </div>
@@ -110,7 +110,6 @@
 
 <!-- PAGE JEU -->
 <div id="pageJeu" class="page" style="display:none">
-<!-- JOUER AVEC MON SOLDE SUR LA PAGE JEU -->
 <div id="jouerSoldeJeu" style="background:white;padding:15px;border-radius:15px;margin-bottom:10px;border:2px solid #FFCC00">
 <h3 style="margin:0 0 8px 0">🔁 JOUER AVEC MON SOLDE</h3>
 <p style="font-size:13px;margin:0 0 8px 0">Solde Général : <b id="soldeJeu">0 FCFA</b> | Choisis combien tu mets et joue direct !</p>
@@ -135,11 +134,10 @@
 <div class="nuage n1">☁️</div><div class="nuage n2">☁️</div><div class="nuage n3">☁️</div>
 <div class="mario-decor">🧱 ❓ 🧱 ❓ 🧱 🏰 🧱 ❓ 🧱</div>
 <div class="mario-sol">🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫</div>
-<!-- NOTIFS COMME AVANT : GAGNANT FOND NOIR, PERDANT FOND BLANC -->
 <div id="notifJeu" style="position:absolute;top:45px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.75);color:white;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;z-index:25;white-space:nowrap;display:none">🟢 Kevin a gagné +1500 FCFA</div>
 <div id="notifJeu2" style="position:absolute;top:75px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,0.9);color:black;padding:5px 10px;border-radius:15px;font-size:12px;z-index:25;white-space:nowrap;display:none">🔴 Sarah a perdu -500 FCFA</div>
 <div id="player"><div id="playerBody">👨‍🔧</div><div id="ombre"></div></div>
-<div id="bienvenue" style="position:absolute;top:20px;left:0;width:100%;text-align:center;font-size:20px;font-weight:bold;color:white;text-shadow:2px 2px 4px black">Bienvenue dans le monde MARIO ! 🍄🏰 ❤️❤️ 2 VIES !</div>
+<div id="bienvenue" style="position:absolute;top:20px;left:0;width:100%;text-align:center;font-size:20px;font-weight:bold;color:white;text-shadow:2px 2px 4px black">Bienvenue dans le monde MARIO ! 🍄🏰 ❤️❤️ 2 VIES ! 🎲 IMPRÉVISIBLE !</div>
 <div id="pauseHit" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);color:white;text-align:center;padding-top:40px;z-index:20"><h2>💥 Oups ! Tu as perdu 1 vie !</h2><p>Il te reste <span id="viesRestantes"></span> vie(s). Fais attention ! ❤️</p><div id="countHit" style="font-size:80px;font-weight:bold;color:#FFCC00">3</div></div>
 <div id="pauseNiveau" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(37,211,102,0.95);color:white;text-align:center;padding-top:20px;z-index:20"><h2>🎉 BRAVO !</h2><p id="texteNiveau"></p><button onclick="passerNiveau()" style="background:white;color:#25D366;padding:15px;font-size:18px">➡️ PASSER AU NIVEAU SUIVANT</button><br><br><button onclick="ouvrirRetraitDepuisNiveau()" style="background:#FFCC00;color:black;padding:15px;font-size:18px;display:none" id="btnRetraitNiveau">💰 RETIRER MAINTENANT</button></div>
 <div id="perduTout" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(255,0,0,0.9);color:white;text-align:center;padding-top:30px;z-index:30"><h2>😢 TU AS PERDU TES 2 VIES !</h2><p id="textePerdu"></p>
@@ -176,7 +174,7 @@
 </div>
 <br>
 <button onclick="jump()" style="background:#E52521;color:white;padding:15px 30px;font-size:20px">🍄 SAUTER ⬆️</button>
-<p style="font-size:13px">👆 Saute comme Mario ! ❤️❤️ 2 VIES ! 1er toucher = tu perds 1 vie, 2ème = tu perds !</p>
+<p style="font-size:13px">👆 Saute comme Mario ! ❤️❤️ 2 VIES ! 🎲 Obstacles imprévisibles !</p>
 </div>
 
 <!-- PAGE SOLDE -->
@@ -390,7 +388,6 @@ function majRejouerMortAffichage(){
   let a1=document.getElementById('rejouerMortChoisi'); if(a1) a1.innerHTML='Tu vas rejouer avec : <b>'+montantRejouerChoisi+' FCFA</b><br>Tu vas gagner '+(montantRejouerChoisi/2)+' FCFA par niveau !<br>Il te restera : <b>'+reste+' FCFA</b>';
   let a2=document.getElementById('rejouerMortChoisi2'); if(a2) a2.innerHTML='Tu vas rejouer avec : <b>'+montantRejouerChoisi+' FCFA</b><br>Solde Général : <b>'+total+' FCFA</b> | Il te restera : <b>'+reste+' FCFA</b>';
 }
-// --- JOUER AVEC MON SOLDE SUR LA PAGE JEU ---
 function majRejouerJeuAffichage(){
   let total=soldeMyRun+gain;
   let maxR=Math.min(total,20000); if(maxR<300) maxR=300;
@@ -405,6 +402,10 @@ function majRejouerJeuAffichage(){
 function taperRejouerJeu(){ montantRejouerChoisi=parseInt(document.getElementById('inputRejouerJeu').value)||300; majRejouerJeuAffichage(); majRejouerAffichage(); majRejouerMortAffichage(); }
 function sliderRejouerJeu(){ montantRejouerChoisi=parseInt(document.getElementById('sliderRejouerJeu').value); majRejouerJeuAffichage(); majRejouerAffichage(); majRejouerMortAffichage(); }
 function changerRejouerJeu(d){ montantRejouerChoisi+=d; majRejouerJeuAffichage(); majRejouerAffichage(); majRejouerMortAffichage(); }
+function taperRejouerMort(){ montantRejouerChoisi=parseInt(document.getElementById('inputRejouerMort').value)||300; majRejouerMortAffichage(); majRejouerAffichage(); majRejouerJeuAffichage(); }
+function taperRejouerMort2(){ montantRejouerChoisi=parseInt(document.getElementById('inputRejouerMort2').value)||300; majRejouerMortAffichage(); majRejouerAffichage(); majRejouerJeuAffichage(); }
+function sliderRejouerMort(){ montantRejouerChoisi=parseInt(document.getElementById('sliderRejouerMort').value); majRejouerMortAffichage(); majRejouerAffichage(); majRejouerJeuAffichage(); }
+function changerRejouerMort(d){ montantRejouerChoisi+=d; majRejouerMortAffichage(); majRejouerAffichage(); majRejouerJeuAffichage(); }
 function fusionAuto(){ if(gain>0){ soldeMyRun+=gain; gain=0; } }
 function chargerCompteAuDemarrage(){
   try{
@@ -482,7 +483,7 @@ function rejouerAvecSolde(){
   document.getElementById('game').style.display='block';
   document.getElementById('score').style.display='block';
   document.getElementById('levelMsg').style.display='block';
-  document.getElementById('levelMsg').innerHTML='🍄 Tu rejoues mode MARIO ! Mise '+mise+' FCFA - Solde Général '+soldeMyRun+' FCFA - ❤️❤️ 2 VIES ! Si tu perds, tu perds seulement ta mise !';
+  document.getElementById('levelMsg').innerHTML='🍄 Tu rejoues mode MARIO ! Mise '+mise+' FCFA - Solde Général '+soldeMyRun+' FCFA - ❤️❤️ 2 VIES ! 🎲 Obstacles imprévisibles ! Si tu perds, tu perds seulement ta mise !';
   majSoldeAffiche(); sauvegarderMaintenant();
   unlockDirect();
 }
@@ -490,19 +491,52 @@ function retirerSolde(){ allerPage('retrait'); let total=soldeMyRun+gain; let mo
 function unlockDirect(){ document.getElementById('loading').style.display='block'; let pp=0; let load=setInterval(()=>{pp+=20;document.getElementById('fill').style.width=pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},80); }
 function afficherZoneCode(){document.getElementById('attenteVerif').style.display='none';document.getElementById('zoneCode').style.display='block';document.getElementById('zoneCode').scrollIntoView({behavior:'smooth'});}
 function vitesseNiveau(niv){ if(niv<=2) return {vit:9, ecart:980}; return {vit:9.5, ecart:980}; }
+// --- OBSTACLES IMPREVISIBLES ---
+function melangerTableau(arr){ let a=[...arr]; for(let i=a.length-1;i>0;i--){ let j=Math.floor(Math.random()*(i+1)); let tmp=a[i]; a[i]=a[j]; a[j]=tmp; } return a; }
+function obstacleAuHasard(niv){
+  let pool=[];
+  if(niv===1) pool=[{emoji:'🍄', nom:'Goomba', cls:'goomba'},{emoji:'🟩', nom:'Tuyau vert', cls:'tuyau'},{emoji:'🍄', nom:'Goomba', cls:'goomba'},{emoji:'🕳️', nom:'Trou', type:'trou'},{emoji:'🐢', nom:'Koopa', cls:'koopa'}];
+  else if(niv===2) pool=[{emoji:'🍄', nom:'Goomba', cls:'goomba'},{emoji:'🐢', nom:'Koopa', cls:'koopa'},{emoji:'🟩', nom:'Tuyau vert', cls:'tuyau'},{emoji:'🕳️', nom:'Trou', type:'trou'},{emoji:'🧱', nom:'Brique', cls:'brique'},{emoji:'🪴', nom:'Piranha', cls:'piranha'}];
+  else if(niv===3) pool=[{emoji:'🍄', nom:'Goomba', cls:'goomba'},{emoji:'🐢', nom:'Koopa', cls:'koopa'},{emoji:'🟩', nom:'Tuyau', cls:'tuyau'},{emoji:'🪴', nom:'Piranha', cls:'piranha'},{emoji:'🧱', nom:'Brique', cls:'brique'},{emoji:'🕳️', nom:'Trou', type:'trou'},{emoji:'❓', nom:'Bloc ?', cls:'bloc'}];
+  else if(niv===4) pool=[{emoji:'🐢', nom:'Koopa', cls:'koopa'},{emoji:'🟩', nom:'Tuyau', cls:'tuyau'},{emoji:'🪴', nom:'Piranha', cls:'piranha'},{emoji:'🧱', nom:'Brique', cls:'brique'},{emoji:'❓', nom:'Bloc ?', cls:'bloc'},{emoji:'🔥', nom:'Feu Bowser', cls:'feu'},{emoji:'🕳️', nom:'Trou', type:'trou'},{emoji:'🍄', nom:'Goomba', cls:'goomba'}];
+  else pool=[{emoji:'🐢', nom:'Koopa', cls:'koopa'},{emoji:'🟩', nom:'Tuyau', cls:'tuyau'},{emoji:'🪴', nom:'Piranha', cls:'piranha'},{emoji:'🧱', nom:'Brique', cls:'brique'},{emoji:'❓', nom:'Bloc ?', cls:'bloc'},{emoji:'🔥', nom:'Feu Bowser', cls:'feu'},{emoji:'🐲', nom:'Bowser', cls:'bowser'},{emoji:'🕳️', nom:'Trou', type:'trou'},{emoji:'🍄', nom:'Goomba', cls:'goomba'}];
+  return pool[Math.floor(Math.random()*pool.length)];
+}
 function obstaclesDuNiveau(niv){
-  if(niv===1) return [{emoji:'🍄', nom:'Goomba', cls:'goomba'},{emoji:'🟩', nom:'Tuyau vert', cls:'tuyau'},{emoji:'🍄', nom:'Goomba', cls:'goomba'},{emoji:'🕳️', nom:'Trou', type:'trou'},{emoji:'🕳️', nom:'Trou', type:'trou'}];
-  if(niv===2) return [{emoji:'🍄', nom:'Goomba', cls:'goomba'},{emoji:'🐢', nom:'Koopa', cls:'koopa'},{emoji:'🟩', nom:'Tuyau vert', cls:'tuyau'},{emoji:'🕳️', nom:'Trou', type:'trou'},{emoji:'🕳️', nom:'Trou', type:'trou'}];
-  if(niv===3) return [{emoji:'🍄', nom:'Goomba', cls:'goomba'},{emoji:'🐢', nom:'Koopa', cls:'koopa'},{emoji:'🟩', nom:'Tuyau', cls:'tuyau'},{emoji:'🪴', nom:'Piranha', cls:'piranha'},{emoji:'🧱', nom:'Brique', cls:'brique'},{emoji:'🕳️', nom:'Trou', type:'trou'},{emoji:'🕳️', nom:'Trou', type:'trou'}];
-  if(niv===4) return [{emoji:'🐢', nom:'Koopa', cls:'koopa'},{emoji:'🟩', nom:'Tuyau', cls:'tuyau'},{emoji:'🪴', nom:'Piranha', cls:'piranha'},{emoji:'🧱', nom:'Brique', cls:'brique'},{emoji:'❓', nom:'Bloc ?', cls:'bloc'},{emoji:'🔥', nom:'Feu Bowser', cls:'feu'},{emoji:'🕳️', nom:'Trou', type:'trou'},{emoji:'🕳️', nom:'Trou', type:'trou'}];
-  return [{emoji:'🐢', nom:'Koopa', cls:'koopa'},{emoji:'🟩', nom:'Tuyau', cls:'tuyau'},{emoji:'🪴', nom:'Piranha', cls:'piranha'},{emoji:'🧱', nom:'Brique', cls:'brique'},{emoji:'❓', nom:'Bloc ?', cls:'bloc'},{emoji:'🔥', nom:'Feu Bowser', cls:'feu'},{emoji:'🐲', nom:'Bowser', cls:'bowser'},{emoji:'🕳️', nom:'Trou', type:'trou'},{emoji:'🕳️', nom:'Trou', type:'trou'}];
+  // On génère 6 à 9 obstacles au hasard, ordre mélangé, jamais pareil
+  let nb=6+Math.floor(Math.random()*4);
+  let liste=[];
+  for(let i=0;i<nb;i++){ liste.push(obstacleAuHasard(niv)); }
+  return melangerTableau(liste);
 }
 function creerObstacles(){
   obstaclesActifs.forEach(o=>{if(o.el) o.el.remove();}); obstaclesActifs=[];
-  let liste=obstaclesDuNiveau(level); let cfg=vitesseNiveau(level); let xDepart=700;
-  liste.forEach((item,idx)=>{ let el=document.createElement('div'); el.textContent=item.emoji; el.className='obstacle '+(item.cls||''); el.style.left=(xDepart+idx*cfg.ecart)+'px'; if(item.type==='trou'){ el.style.bottom='55px'; } game.appendChild(el); obstaclesActifs.push({el:el,x:parseFloat(el.style.left),dejaSaute:false,emoji:item.emoji,nom:item.nom||'',type:item.type||'obstacle'}); });
+  let liste=obstaclesDuNiveau(level);
+  // Ecart aléatoire entre 700 et 1150, départ aléatoire
+  let xDepart=650+Math.floor(Math.random()*300);
+  let xCourant=xDepart;
+  liste.forEach((item,idx)=>{
+    let el=document.createElement('div'); el.textContent=item.emoji; el.className='obstacle '+(item.cls||'');
+    // Ecart imprévisible à chaque obstacle
+    let ecart=700+Math.floor(Math.random()*450);
+    xCourant = (idx===0) ? xDepart : xCourant+ecart;
+    el.style.left=xCourant+'px';
+    if(item.type==='trou'){ el.style.bottom='55px'; }
+    game.appendChild(el);
+    obstaclesActifs.push({el:el,x:parseFloat(el.style.left),dejaSaute:false,emoji:item.emoji,nom:item.nom||'',type:item.type||'obstacle'});
+  });
   let trous = obstaclesActifs.filter(o=>o.type==='trou');
   pieces.forEach((p,idx)=>{ if(p.risquee && trous.length>0){ let t = trous[idx % trous.length]; p.x = t.x - 30; p.el.style.left=p.x+'px'; p.el.style.bottom='130px'; } else { p.x = 300 + idx*260; p.el.style.left=p.x+'px'; } });
+}
+function changerTypeObstacle(o){
+  // Quand un obstacle sort, il revient avec un AUTRE type au hasard - imprévisible !
+  let nouveau=obstacleAuHasard(level);
+  // Evite de répéter 2 fois le même
+  if(nouveau.emoji===o.emoji && Math.random()>0.3){ nouveau=obstacleAuHasard(level); }
+  o.el.textContent=nouveau.emoji;
+  o.el.className='obstacle '+(nouveau.cls||'');
+  if(nouveau.type==='trou'){ o.el.style.bottom='55px'; } else { o.el.style.bottom=''; o.el.style.bottom='65px'; }
+  o.emoji=nouveau.emoji; o.nom=nouveau.nom||''; o.type=nouveau.type||'obstacle';
 }
 let playlist=["https://cdn.pixabay.com/audio/2024/02/14/audio_3c2c3a5a7f.mp3","https://www.bensound.com/bensound-music/bensound-energy.mp3","https://www.bensound.com/bensound-music/bensound-dubstep.mp3"];
 let idxMusique=0;
@@ -564,7 +598,7 @@ function unlock(){
   lives=VIES_MAX;
   cacherRejouer();
   allerPage('jeu');
-  document.getElementById('paywall').style.display='none';document.getElementById('popupDepot').style.display='none';document.getElementById('aide').style.display='none';document.getElementById('loading').style.display='block';document.getElementById('score').style.display='block';document.getElementById('game').style.display='block';document.getElementById('levelMsg').style.display='block';document.getElementById('levelMsg').innerHTML='🍄 Code validé ! Solde Général '+soldeMyRun+' FCFA (Mise '+mise+' FCFA ajoutée) ! Monde MARIO ! Saute Goomba, Tuyau, Koopa ! ❤️❤️ 2 VIES !';updateScore();majSoldeAffiche(false);let pp=0;let load=setInterval(()=>{pp+=20;document.getElementById('fill').style.width=pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},80);
+  document.getElementById('paywall').style.display='none';document.getElementById('popupDepot').style.display='none';document.getElementById('aide').style.display='none';document.getElementById('loading').style.display='block';document.getElementById('score').style.display='block';document.getElementById('game').style.display='block';document.getElementById('levelMsg').style.display='block';document.getElementById('levelMsg').innerHTML='🍄 Code validé ! Solde Général '+soldeMyRun+' FCFA (Mise '+mise+' FCFA ajoutée) ! Monde MARIO ! Saute Goomba, Tuyau, Koopa ! ❤️❤️ 2 VIES ! 🎲 IMPRÉVISIBLE !';updateScore();majSoldeAffiche(false);let pp=0;let load=setInterval(()=>{pp+=20;document.getElementById('fill').style.width=pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},80);
 }
 function startCount(){let n=3;let cd=document.getElementById('count');cd.style.display='block';cd.innerHTML=n;let iv=setInterval(()=>{n--;if(n>0){cd.innerHTML=n}else if(n==0){cd.innerHTML='GO !';}else{clearInterval(iv);cd.style.display='none';started=true;obstaclesSautes=0;creerObstacles();let a=document.getElementById('musiqueFond');let v=document.getElementById('vagues');if(musiqueOn){a.play().catch(()=>{});if(v){v.volume=0.2;v.play().catch(()=>{})}}}},900);}
 let playerY=0, playerV=0, enAir=false;
@@ -668,6 +702,7 @@ function niveauSuivant(){
   if(level<5){level++;pauseJeu=true;document.getElementById('pauseNiveau').style.display='block';document.getElementById('btnRetraitNiveau').style.display='none';document.getElementById('texteNiveau').innerHTML='Tu as fini le niveau '+(level-1)+' !<br>Tu as sauté <b>8 obstacles MARIO</b> !<br>Tu as gagné <b>'+g+' FCFA</b> !<br>🔁 Fusion automatique ! Solde Général : <b>'+soldeMyRun+' FCFA</b>';updateScore(); majRejouerAffichage(); sauvegarderMaintenant();}
 }
 let lastTick=0;
+let facteurVitesseImprevisible=1;
 function boucleJeu(t){
   requestAnimationFrame(boucleJeu);
   if(over||!started||pauseJeu){ lastTick=t; return; }
@@ -676,7 +711,9 @@ function boucleJeu(t){
   if(dt>2) dt=2;
   if(dt<0.5) dt=0.5;
   let cfg=vitesseNiveau(level);
-  let vit=cfg.vit * dt * 0.32;
+  // Vitesse imprévisible : change légèrement toutes les 2 sec
+  if(Math.random()<0.01){ facteurVitesseImprevisible=0.9+Math.random()*0.25; }
+  let vit=cfg.vit * dt * 0.32 * facteurVitesseImprevisible;
   majJoueur(dt);
   coinX-=vit; if(coinX<0) coinX=600;
   for(let i=0;i<pieces.length;i++){
@@ -695,14 +732,18 @@ function boucleJeu(t){
       if(assezHaut){ o.dejaSaute=true; obstaclesSautes++; if(obstaclesSautes>=8){ niveauSuivant(); } }
       else { o.dejaSaute=true; if(o.type==='trou'){ notifAnim('🕳️ TOMBÉ DANS LE TROU ! -1 VIE','#ff3333'); } else { notifAnim('💥 TOUCHÉ PAR '+ (o.nom||'obstacle') +' ! -1 VIE','#ff3333'); } hit(); }
     }
-    if(o.x<-80){ o.x=1700+Math.random()*600; o.dejaSaute=false; }
+    if(o.x<-80){
+      // Réapparition imprévisible : position + type au hasard
+      o.x=1500+Math.floor(Math.random()*900);
+      o.dejaSaute=false;
+      changerTypeObstacle(o);
+    }
   }
   updateScore();
 }
 requestAnimationFrame(boucleJeu);
 let prenoms=['Mario','Luigi','Peach','Kevin','Grâce','Antony','Merveille','Jordy','Chancel','Destin','Prisca','Exaucé','Gloria','Brayan','Nadia','Chris','Sarah','Elie','Dieu','Ruth','Prince','Esther','Jules','Aïcha','Mickael','Léa','Josué','Clarisse','Gédéon','Vanessa','Patrick','Naomie','Israël','Dorcas','Samuel','Belvie','Trésor','Ornella','Emmanuel','Fifi','Japhet','Deborah'];
 let liste=document.getElementById('listeJoueurs');
-// --- NOTIFS COMME AVANT : GAGNANT NOIR, PERDANT BLANC ---
 function notifGagnantPerdantJeu(){
   let prenom=prenoms[Math.floor(Math.random()*prenoms.length)];
   let miseJ=[300,500,1000,2000,5000,10000][Math.floor(Math.random()*6)];
