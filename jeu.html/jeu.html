@@ -18,8 +18,11 @@
 <button onclick="musiqueSuivante()" style="background:#FFCC00;color:black;padding:10px">⏭️ CHANGER MUSIQUE</button>
 <button onclick="toggleAide()" style="background:white;color:black;padding:10px">❓ AIDE</button>
 <div id="aide" style="display:none;background:white;padding:15px;border-radius:15px;text-align:left;font-size:15px;margin-top:10px;line-height:1.8">
-<b>COMMENT JOUER - MODE MARIO :</b><br>1. Crée ton compte, il reste enregistré<br>2. Choisis ta mise : 300 à 20000<br>3. Paie sur MTN MoMo au <b id="numAide">+242 TON NOUVEAU NUMERO</b><br>4. Fais capture et envoie-la<br>5. Reçois TON code sur WhatsApp<br>6. Tape TON code = Ton Solde Général augmente tout seul de ta mise !<br>7. Saute 8 obstacles MARIO = 1 niveau<br>🍄 Goomba - 🐢 Koopa - 🟩 Tuyau - 🪴 Piranha - 🧱 Brique - ❓ Bloc ? - 🕳️ Trou - 🔥 Feu - 🐲 Bowser<br>8. ⚠️ 1 VIE ❤️ - SIMPLE TOUCHER = TU PERDS !<br>9. 💰 RETRAIT Niveau 2, 3, 4 et 5, à partir de <b>1050 FCFA</b> max <b>75000 FCFA</b> !<br>10. 🪙 Pièces = juste des POINTS ! Prends les 🪙 Mario !<br>11. Vitesse 1-2 = 9 ! 3-4-5 = 9,5 ! Obstacles espacés !<br>12. 💾 SOLDE SAUVEGARDÉ MÊME SI TU PERDS !<br>13. À partir du Niveau 3, TU CHOISIS ta somme de retrait !<br>14. 🔁 FUSION AUTOMATIQUE : Ton Gain part tout seul dans ton Solde Général !<br>15. 🦘 SAUT SIMPLE - 1 seul saut !<br>16. 😢 SI TU PERDS : Tu perds seulement ta mise !
-</div><br><br>
+<b>COMMENT JOUER - MODE MARIO :</b><br>1. Crée ton compte<br>2. Choisis ta mise : 300 à 20000<br>3. Paie MTN MoMo au <b id="numAide">+242 TON NOUVEAU NUMERO</b><br>4. Fais capture<br>5. Reçois TON code<br>6. Tape TON code = Solde Général + Mise auto !<br>7. Saute 8 obstacles MARIO = 1 niveau<br>🍄 Goomba - 🐢 Koopa - 🟩 Tuyau - 🪴 Piranha - 🧱 Brique - ❓ Bloc ? - 🕳️ Trou - 🔥 Feu - 🐲 Bowser<br>8. 1 VIE - SIMPLE TOUCHER = TU PERDS<br>9. RETRAIT Niveau 2-5, 1050 à 75000 FCFA<br>10. Vitesse 9 / 9,5 - Obstacles espacés<br>11. SOLDE SAUVEGARDÉ MÊME SI TU PERDS<br>12. FUSION AUTO<br>13. 📱 EN BAS : Flèche ← Retour pour revenir à la page d'avant, et boutons pour aller de page en page comme une vraie appli !
+</div>
+
+<!-- PAGE ACCUEIL -->
+<div id="pageAccueil" class="page">
 <div id="inscription" style="background:white;padding:20px;border-radius:15px;margin-bottom:10px">
 <h3>📝 CRÉE TON COMPTE MY RUN MARIO</h3>
 <input id="nomJoueur" placeholder="Ton nom" style="padding:12px;width:85%;border-radius:10px;border:1px solid #ccc;text-align:center"><br><br>
@@ -86,6 +89,15 @@
 <br><br><button onclick="verifierCode()" style="background:white;color:#25D366;padding:15px;font-size:18px">✅ VALIDER MON CODE</button><p id="msgCode"></p>
 <p id="msgSoldeCode" style="font-size:14px;color:#FFCC00"></p>
 </div>
+<div id="liveJoueurs" style="background:#111;color:white;padding:15px;border-radius:15px;margin-top:15px;text-align:left">
+<h3 style="text-align:center;color:#FFCC00">🔴 EN DIRECT - Les autres joueurs MARIO</h3>
+<div id="listeJoueurs"></div>
+<p style="text-align:center;font-size:12px;color:#aaa">👥 <span id="nbJoueurs">247</span> joueurs en ligne</p>
+</div>
+</div>
+
+<!-- PAGE JEU -->
+<div id="pageJeu" class="page" style="display:none">
 <div id="loading" style="display:none">Chargement... 0%<div id="bar"><div id="fill"></div></div></div>
 <div id="count">3</div>
 <div id="score" style="display:none;background:white;padding:10px;border-radius:10px">💰 Pièces: 0 | ❤️ Vies: 1 | ⭐ Niveau: 1 | 🎁 Gain: 0</div>
@@ -98,47 +110,29 @@
 <div id="bienvenue" style="position:absolute;top:20px;left:0;width:100%;text-align:center;font-size:20px;font-weight:bold;color:white;text-shadow:2px 2px 4px black">Bienvenue dans le monde MARIO ! 🍄🏰</div>
 <div id="pauseHit" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);color:white;text-align:center;padding-top:40px;z-index:20"><h2>💥 Oups !</h2><p>Il te reste <span id="viesRestantes"></span> vies.</p><div id="countHit" style="font-size:80px;font-weight:bold;color:#FFCC00">3</div></div>
 <div id="pauseNiveau" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(37,211,102,0.95);color:white;text-align:center;padding-top:20px;z-index:20"><h2>🎉 BRAVO !</h2><p id="texteNiveau"></p><button onclick="passerNiveau()" style="background:white;color:#25D366;padding:15px;font-size:18px">➡️ PASSER AU NIVEAU SUIVANT</button><br><br><button onclick="ouvrirRetraitDepuisNiveau()" style="background:#FFCC00;color:black;padding:15px;font-size:18px;display:none" id="btnRetraitNiveau">💰 RETIRER MAINTENANT</button></div>
-<div id="perduTout" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(255,0,0,0.9);color:white;text-align:center;padding-top:50px;z-index:30"><h2>😢 TU AS PERDU TA MISE !</h2><p id="textePerdu"></p><p style="background:white;color:black;padding:10px;border-radius:10px;margin:10px">💾 Ton solde restant est sauvegardé ! Tu le retrouveras quand tu te reconnectes !</p><button onclick="recommencerJeu()" style="background:white;color:red;padding:15px;font-size:18px">🔄 REJOUER / RECHARGER</button><br><button onclick="allerSolde()" style="background:#FFCC00;color:black;padding:12px;font-size:16px">💰 VOIR MON SOLDE RESTANT</button></div>
+<div id="perduTout" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(255,0,0,0.9);color:white;text-align:center;padding-top:50px;z-index:30"><h2>😢 TU AS PERDU TA MISE !</h2><p id="textePerdu"></p><p style="background:white;color:black;padding:10px;border-radius:10px;margin:10px">💾 Ton solde restant est sauvegardé !</p><button onclick="recommencerJeu()" style="background:white;color:red;padding:15px;font-size:18px">🔄 REJOUER / RECHARGER</button><br><button onclick="allerSolde()" style="background:#FFCC00;color:black;padding:12px;font-size:16px">💰 VOIR MON SOLDE RESTANT</button></div>
 <div id="popupPartage" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.92);color:white;text-align:center;padding-top:30px;z-index:40">
 <h2>😱 OUPS ! PLUS DE VIE !</h2>
 <p style="font-size:18px;padding:0 15px">Tu as perdu ta seule vie au Niveau <span id="niveauPerdu"></span> !<br><br>🔥 <b>Bonne nouvelle :</b><br>Partage le lien MY RUN à tes amis<br>et gagne <b style="color:#25D366;font-size:22px">+1 VIE ❤️</b> pour continuer !</p>
 <button onclick="partagerPourVie()" style="background:#25D366;color:white;padding:15px;font-size:18px;width:85%">📲 PARTAGER LE LIEN + GAGNER 1 VIE</button>
 <br><button onclick="abandonnerPartage()" style="background:white;color:red;padding:12px;font-size:16px">❌ NON, J'ABANDONNE</button>
+<br><button onclick="rejouerAvecSolde()" style="background:#FFCC00;color:black;padding:15px;font-size:17px;width:85%;margin-top:10px">🔁 REJOUER AVEC MON SOLDE GÉNÉRAL</button>
 <p id="msgPartage" style="font-size:14px;color:#FFCC00"></p>
 </div>
 </div>
 <br>
 <button onclick="jump()" style="background:#E52521;color:white;padding:15px 30px;font-size:20px">🍄 SAUTER ⬆️</button>
 <p style="font-size:13px">👆 Saute comme Mario ! ⚠️ Touche un Goomba / Tuyau = TU PERDS !</p>
-<div id="retrait" style="display:none;background:#25D366;color:white;padding:20px;border-radius:15px;margin-top:10px">
-<h3>🎉 RETRAIT DISPONIBLE !</h3><p id="gainFinal"></p>
-<p style="font-size:13px">Retrait de 1050 FCFA à 75000 FCFA - Niveau 2, 3, 4 et 5 - À partir du Niveau 3, TU CHOISIS ta somme !</p>
-<button onclick="ouvrirRetrait()" style="background:white;color:#25D366;padding:15px">💰 RETIRER</button>
-<div id="popupRetrait" style="display:none;background:white;color:black;padding:15px;border-radius:10px;margin-top:10px">
-<p id="retraitDetail"></p>
-<div id="zoneChoixRetrait" style="background:#FFF8DC;padding:12px;border-radius:10px;margin-top:10px">
-<p><b>💰 Combien tu veux retirer ?</b></p>
-<button onclick="changerRetrait(-500)" style="background:#ff3333;color:white">-500</button>
-<button onclick="changerRetrait(-100)" style="background:#ff9999;color:black">-100</button>
-<input id="inputRetrait" type="number" value="1050" min="1050" max="75000" step="50" oninput="taperRetrait()" style="padding:12px;width:110px;border-radius:10px;border:2px solid #25D366;text-align:center;font-size:20px;font-weight:bold">
-<button onclick="changerRetrait(100)" style="background:#25D366;color:white">+100</button>
-<button onclick="changerRetrait(500)" style="background:#25D366;color:white">+500</button>
-<br><br>
-<input id="sliderRetrait" type="range" min="1050" max="75000" step="50" value="1050" oninput="sliderRetrait()" style="width:90%">
-<br>
-<button onclick="choisirToutRetrait()" style="background:#FFCC00;color:black;padding:10px">💰 TOUT RETIRER</button>
-<button onclick="choisirMoitiéRetrait()" style="background:white;color:black;padding:10px">½ MOITIÉ</button>
-<p id="retraitChoisi" style="background:#FFCC00;padding:10px;border-radius:10px;font-weight:bold">Tu vas retirer : 1050 FCFA<br>Il te restera : 0 FCFA (sauvegardé)</p>
 </div>
-<input id="pinRetrait" type="password" placeholder="Ton code PIN" style="padding:12px;width:85%;border-radius:10px;border:1px solid #ccc;text-align:center;margin-top:10px">
-<br><br><button onclick="confirmerRetrait()" style="background:#25D366;color:white;padding:15px">✅ CONFIRMER MON RETRAIT</button><p id="retraitMsg"></p>
-</div></div>
+
+<!-- PAGE SOLDE -->
+<div id="pageSolde" class="page" style="display:none">
 <div id="zoneSolde" style="background:white;padding:20px;border-radius:15px;margin-top:15px">
 <h3>💰 MON SOLDE MY RUN MARIO - SAUVEGARDÉ 💾</h3>
 <p>Solde Général : <b id="soldeAffiche">0 FCFA</b> | Gain du niveau : <b id="gainAffiche">0 FCFA</b> | Total : <b id="totalAffiche">0 FCFA</b></p>
-<p style="font-size:13px;background:#E8F5E9;padding:10px;border-radius:10px">🔁 <b>FUSION AUTOMATIQUE</b><br>Ton gain part tout seul dans ton Solde Général !<br>💰 <b>CODE = SOLDE + MISE</b> : Quand tu tapes ton code, ton Solde Général augmente tout seul de ta mise !<br>🍄 <b>MODE MARIO</b> : Goomba, Koopa, Tuyau, Piranha, Brique, Bloc ?, Trou, Feu, Bowser !</p>
+<p style="font-size:13px;background:#E8F5E9;padding:10px;border-radius:10px">🔁 <b>FUSION AUTOMATIQUE</b><br>Ton gain part tout seul dans ton Solde Général !<br>💰 <b>CODE = SOLDE + MISE</b><br>🍄 <b>MODE MARIO</b></p>
 <div style="background:#FFF8DC;padding:12px;border-radius:10px;margin-top:10px">
-<p><b>🔁 REJOUER - Choisis combien tu mets :</b><br>Tu choisis ta mise pour la prochaine partie avec ton Solde Général !</p>
+<p><b>🔁 REJOUER - Choisis combien tu mets :</b></p>
 <button onclick="changerRejouer(-500)" style="background:#ff3333;color:white">-500</button>
 <button onclick="changerRejouer(-100)" style="background:#ff9999;color:black">-100</button>
 <input id="inputRejouer" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouer()" style="padding:12px;width:110px;border-radius:10px;border:2px solid #FFCC00;text-align:center;font-size:20px;font-weight:bold">
@@ -162,16 +156,53 @@
 </div>
 <p id="msgSolde" style="font-size:14px"></p>
 </div>
-<div id="liveJoueurs" style="background:#111;color:white;padding:15px;border-radius:15px;margin-top:15px;text-align:left">
-<h3 style="text-align:center;color:#FFCC00">🔴 EN DIRECT - Les autres joueurs MARIO</h3>
-<div id="listeJoueurs"></div>
-<p style="text-align:center;font-size:12px;color:#aaa">👥 <span id="nbJoueurs">247</span> joueurs en ligne</p>
 </div>
+
+<!-- PAGE RETRAIT -->
+<div id="pageRetrait" class="page" style="display:none">
+<div id="retrait" style="background:#25D366;color:white;padding:20px;border-radius:15px;margin-top:10px">
+<h3>🎉 RETRAIT DISPONIBLE !</h3><p id="gainFinal"></p>
+<p style="font-size:13px">Retrait de 1050 FCFA à 75000 FCFA - Niveau 2, 3, 4 et 5 - À partir du Niveau 3, TU CHOISIS ta somme !</p>
+<button onclick="ouvrirRetrait()" style="background:white;color:#25D366;padding:15px">💰 RETIRER</button>
+<div id="popupRetrait" style="display:none;background:white;color:black;padding:15px;border-radius:10px;margin-top:10px">
+<p id="retraitDetail"></p>
+<div id="zoneChoixRetrait" style="background:#FFF8DC;padding:12px;border-radius:10px;margin-top:10px">
+<p><b>💰 Combien tu veux retirer ?</b></p>
+<button onclick="changerRetrait(-500)" style="background:#ff3333;color:white">-500</button>
+<button onclick="changerRetrait(-100)" style="background:#ff9999;color:black">-100</button>
+<input id="inputRetrait" type="number" value="1050" min="1050" max="75000" step="50" oninput="taperRetrait()" style="padding:12px;width:110px;border-radius:10px;border:2px solid #25D366;text-align:center;font-size:20px;font-weight:bold">
+<button onclick="changerRetrait(100)" style="background:#25D366;color:white">+100</button>
+<button onclick="changerRetrait(500)" style="background:#25D366;color:white">+500</button>
+<br><br>
+<input id="sliderRetrait" type="range" min="1050" max="75000" step="50" value="1050" oninput="sliderRetrait()" style="width:90%">
+<br>
+<button onclick="choisirToutRetrait()" style="background:#FFCC00;color:black;padding:10px">💰 TOUT RETIRER</button>
+<button onclick="choisirMoitiéRetrait()" style="background:white;color:black;padding:10px">½ MOITIÉ</button>
+<p id="retraitChoisi" style="background:#FFCC00;padding:10px;border-radius:10px;font-weight:bold">Tu vas retirer : 1050 FCFA<br>Il te restera : 0 FCFA (sauvegardé)</p>
+</div>
+<input id="pinRetrait" type="password" placeholder="Ton code PIN" style="padding:12px;width:85%;border-radius:10px;border:1px solid #ccc;text-align:center;margin-top:10px">
+<br><br><button onclick="confirmerRetrait()" style="background:#25D366;color:white;padding:15px">✅ CONFIRMER MON RETRAIT</button><p id="retraitMsg"></p>
+</div></div>
+</div>
+
+<!-- BARRE DE NAVIGATION APPLI - FIXE EN BAS -->
+<div id="navApp" style="position:fixed;bottom:0;left:0;width:100%;background:#111;color:white;display:flex;justify-content:space-around;align-items:center;padding:8px 0 12px 0;z-index:100;border-top:3px solid #FFCC00;box-shadow:0 -3px 10px rgba(0,0,0,0.3)">
+<button onclick="retourPage()" style="background:#FFCC00;color:black;padding:10px 12px;font-size:18px;border-radius:50%;min-width:50px">⬅️</button>
+<button onclick="allerPage('accueil')" id="btnNavAccueil" style="background:#333;color:white;padding:8px 10px;font-size:13px">🏠<br>Accueil</button>
+<button onclick="allerPage('jeu')" id="btnNavJeu" style="background:#333;color:white;padding:8px 10px;font-size:13px">🎮<br>Jeu</button>
+<button onclick="allerPage('solde')" id="btnNavSolde" style="background:#333;color:white;padding:8px 10px;font-size:13px">💰<br>Solde</button>
+<button onclick="allerPage('retrait')" id="btnNavRetrait" style="background:#333;color:white;padding:8px 10px;font-size:13px">💸<br>Retrait</button>
+</div>
+<div style="height:75px"></div>
+<div id="pageInfo" style="position:fixed;bottom:68px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.7);color:white;padding:4px 12px;border-radius:15px;font-size:12px;z-index:99">📄 Page : <b id="nomPageActuelle">Accueil</b> | ⬅️ Retour = page d'avant</div>
+
 <audio id="musiqueFond" loop><source src="https://cdn.pixabay.com/audio/2024/02/14/audio_3c2c3a5a7f.mp3" type="audio/mpeg"></audio>
 <audio id="vagues" loop><source src="https://cdn.pixabay.com/audio/2022/03/10/audio_1c2b8e8b3d.mp3" type="audio/mpeg"></audio>
 <style>
-body{text-align:center;font-family:Arial;background:#5C94FC;margin:0;padding:10px}
+body{text-align:center;font-family:Arial;background:#5C94FC;margin:0;padding:10px;padding-bottom:80px}
 .titre{font-size:38px;color:white;text-shadow:3px 3px 0 #E52521}
+.page{animation:pageIn 0.25s ease}
+@keyframes pageIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
 #game{width:100%;height:300px;background:linear-gradient(#5C94FC 0%,#5C94FC 55%,#C84C0C 55%,#C84C0C 65%,#8B4513 65%,#8B4513 100%);position:relative;overflow:hidden}
 .mario-decor{position:absolute;top:60px;left:0;width:100%;font-size:28px;white-space:nowrap;z-index:2}
 .mario-sol{position:absolute;bottom:55px;left:0;width:100%;font-size:18px;white-space:nowrap;z-index:1}
@@ -200,6 +231,7 @@ button:active{transform:scale(0.96)}
 .obstacle.feu{font-size:46px}
 .piece{position:absolute;bottom:80px;font-size:28px;z-index:5;will-change:transform}
 .piece.risquee{font-size:34px}
+#navApp button.actif{background:#FFCC00 !important;color:black !important;font-weight:bold}
 </style>
 <script>
 let deferredPrompt=null;
@@ -212,6 +244,36 @@ const LIEN_JEU = "https://myrun-officiel.github.io/myrun/jeu.html";
 document.querySelectorAll('.numBusiness').forEach(e=>e.innerText=NUMERO_AFFICHE);
 document.getElementById('numAide').innerText=NUMERO_AFFICHE;
 const API="https://myrun-g9ex.onrender.com";
+// --- NAVIGATION VRAIE APPLI : pages + flèche retour ---
+let pageActuelle='accueil';
+let historiquePages=['accueil'];
+let nomsPages={accueil:'Accueil 🏠', jeu:'Jeu 🎮', solde:'Solde 💰', retrait:'Retrait 💸'};
+function allerPage(nom, sansHistorique){
+  if(!nomsPages[nom]) nom='accueil';
+  if(!sansHistorique && nom!==pageActuelle){ historiquePages.push(nom); if(historiquePages.length>20) historiquePages.shift(); }
+  pageActuelle=nom;
+  ['accueil','jeu','solde','retrait'].forEach(p=>{
+    let el=document.getElementById('page'+p.charAt(0).toUpperCase()+p.slice(1));
+    if(el) el.style.display = (p===nom) ? 'block' : 'none';
+  });
+  ['Accueil','Jeu','Solde','Retrait'].forEach(b=>{
+    let btn=document.getElementById('btnNav'+b);
+    if(btn) btn.classList.toggle('actif', b.toLowerCase()===nom);
+  });
+  let info=document.getElementById('nomPageActuelle'); if(info) info.textContent=nomsPages[nom];
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function retourPage(){
+  if(historiquePages.length>1){
+    historiquePages.pop();
+    let prev=historiquePages[historiquePages.length-1];
+    allerPage(prev, true);
+    notifAnim('⬅️ Retour : '+nomsPages[prev],'#111');
+  } else {
+    notifAnim('⬅️ Tu es déjà sur Accueil','#111');
+  }
+}
+function allerSolde(){ allerPage('solde'); }
 let coins=0,lives=1,level=1,gain=0,mise=300,soldeMyRun=0,jumping=false,over=false,started=false,pauseJeu=false,musiqueOn=true,argentPerdu=0;
 let obstaclesSautes=0,obstaclesActifs=[],aDejaPartage=false,montantRetraitChoisi=1050,montantRetraitSolde=1050,montantRejouerChoisi=300;
 let soldeAvantPartie=0;
@@ -238,6 +300,11 @@ function sauvegarderMaintenant(){
 }
 window.addEventListener('beforeunload', ()=>{ try{ sauvegarderMaintenant(); }catch(e){} });
 window.addEventListener('pagehide', ()=>{ try{ sauvegarderMaintenant(); }catch(e){} });
+function fermerTousLesPopups(){
+  let ids=['popupPartage','perduTout','pauseNiveau','pauseHit','popupRetrait'];
+  ids.forEach(id=>{ let el=document.getElementById(id); if(el) el.style.display='none'; });
+  let mp=document.getElementById('msgPartage'); if(mp) mp.innerHTML='';
+}
 function fusionAuto(){ if(gain>0){ soldeMyRun+=gain; gain=0; } }
 function chargerCompteAuDemarrage(){
   try{
@@ -292,18 +359,22 @@ function choisirMoitiéRetrait(){ montantRetraitChoisi=Math.floor(Math.min(solde
 function taperRetraitSolde(){ montantRetraitSolde=parseInt(document.getElementById('inputRetraitSolde').value)||1050; let total=soldeMyRun+gain; let reste=total-montantRetraitSolde; if(reste<0) reste=0; document.getElementById('retraitSoldeChoisi').innerHTML='Tu vas retirer <b>'+montantRetraitSolde+' FCFA</b> - Il te restera <b>'+reste+' FCFA</b> sauvegardé'; }
 function changerRetraitSolde(d){ montantRetraitSolde+=d; document.getElementById('inputRetraitSolde').value=montantRetraitSolde; taperRetraitSolde(); }
 function rejouerAvecSolde(){
+  fermerTousLesPopups();
   fusionAuto();
   let totalGeneral=soldeMyRun;
-  if(totalGeneral < 300){ document.getElementById('msgSolde').innerHTML='❌ Pas assez. Solde Général '+totalGeneral+' FCFA. Il faut 300 FCFA minimum pour rejouer. Recharge par MTN MoMo.'; return; }
+  if(totalGeneral < 300){ document.getElementById('msgSolde').innerHTML='❌ Pas assez. Solde Général '+totalGeneral+' FCFA. Il faut 300 FCFA minimum pour rejouer. Recharge par MTN MoMo.'; allerPage('accueil'); return; }
   let montantChoisi=montantRejouerChoisi||300;
   if(montantChoisi<300) montantChoisi=300;
-  if(montantChoisi>totalGeneral){ document.getElementById('msgSolde').innerHTML='❌ Tu as seulement '+totalGeneral+' FCFA en Solde Général. Choisis moins.'; return; }
+  if(montantChoisi>totalGeneral){ document.getElementById('msgSolde').innerHTML='❌ Tu as seulement '+totalGeneral+' FCFA en Solde Général. Choisis moins.'; allerPage('solde'); return; }
   if(montantChoisi>20000) montantChoisi=20000;
   soldeAvantPartie=soldeMyRun;
   mise=montantChoisi;
   miseDejaAjoutee=true;
   coins=0;lives=1;level=1;gain=0;over=false;started=false;pauseJeu=false;obstaclesSautes=0;
-  document.getElementById('perduTout').style.display='none';
+  aDejaPartage=false;
+  playerY=0; playerV=0; enAir=false; jumping=false;
+  let pl=document.getElementById('player'); if(pl){ pl.classList.remove('enlair'); pl.style.bottom='70px'; document.getElementById('playerBody').textContent='👨‍🔧'; }
+  allerPage('jeu');
   document.getElementById('retrait').style.display='none';
   document.getElementById('paywall').style.display='none';
   document.getElementById('game').style.display='block';
@@ -313,56 +384,16 @@ function rejouerAvecSolde(){
   majSoldeAffiche(); sauvegarderMaintenant();
   unlockDirect();
 }
-function retirerSolde(){ let total=soldeMyRun+gain; let montant=montantRetraitSolde||1050; if(total < 1050){ document.getElementById('msgSolde').innerHTML='❌ Il faut 1050 FCFA minimum. Tu as '+total+' FCFA.'; return; } if(montant < 1050){ document.getElementById('msgSolde').innerHTML='❌ Choisis au moins 1050 FCFA'; return; } if(montant > total){ document.getElementById('msgSolde').innerHTML='❌ Tu as seulement '+total+' FCFA.'; return; } if(montant > 75000) montant=75000; let reste=total-montant; let msg="Bonjour MY RUN, je veux retirer "+montant+" FCFA. Total: "+total+" FCFA. Il me restera "+reste+" FCFA. Mon numéro: "+document.getElementById('num').value; window.open("https://wa.me/"+NUMERO_BUSINESS+"?text="+encodeURIComponent(msg),"_blank"); document.getElementById('msgSolde').innerHTML='✅ Retrait '+montant+' FCFA envoyé ! Il te restera '+reste+' FCFA sauvegardé.'; fusionAuto(); if(montant>soldeMyRun) montant=soldeMyRun; soldeMyRun-=montant; gain=0; majSoldeAffiche(); sauvegarderMaintenant(); }
+function retirerSolde(){ allerPage('retrait'); let total=soldeMyRun+gain; let montant=montantRetraitSolde||1050; if(total < 1050){ document.getElementById('msgSolde').innerHTML='❌ Il faut 1050 FCFA minimum. Tu as '+total+' FCFA.'; return; } if(montant < 1050){ document.getElementById('msgSolde').innerHTML='❌ Choisis au moins 1050 FCFA'; return; } if(montant > total){ document.getElementById('msgSolde').innerHTML='❌ Tu as seulement '+total+' FCFA.'; return; } if(montant > 75000) montant=75000; let reste=total-montant; let msg="Bonjour MY RUN, je veux retirer "+montant+" FCFA. Total: "+total+" FCFA. Il me restera "+reste+" FCFA. Mon numéro: "+document.getElementById('num').value; window.open("https://wa.me/"+NUMERO_BUSINESS+"?text="+encodeURIComponent(msg),"_blank"); document.getElementById('msgSolde').innerHTML='✅ Retrait '+montant+' FCFA envoyé ! Il te restera '+reste+' FCFA sauvegardé.'; fusionAuto(); if(montant>soldeMyRun) montant=soldeMyRun; soldeMyRun-=montant; gain=0; majSoldeAffiche(); sauvegarderMaintenant(); }
 function unlockDirect(){ document.getElementById('loading').style.display='block'; let pp=0; let load=setInterval(()=>{pp+=20;document.getElementById('fill').style.width=pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},80); }
 function afficherZoneCode(){document.getElementById('attenteVerif').style.display='none';document.getElementById('zoneCode').style.display='block';document.getElementById('zoneCode').scrollIntoView({behavior:'smooth'});}
 function vitesseNiveau(niv){ if(niv<=2) return {vit:9, ecart:980}; return {vit:9.5, ecart:980}; }
-// --- OBSTACLES MARIO - TOUT MARIO ---
 function obstaclesDuNiveau(niv){
-  if(niv===1) return [
-    {emoji:'🍄', nom:'Goomba', cls:'goomba'},
-    {emoji:'🟩', nom:'Tuyau vert', cls:'tuyau'},
-    {emoji:'🍄', nom:'Goomba', cls:'goomba'},
-    {emoji:'🕳️', nom:'Trou', type:'trou'},
-    {emoji:'🕳️', nom:'Trou', type:'trou'}
-  ];
-  if(niv===2) return [
-    {emoji:'🍄', nom:'Goomba', cls:'goomba'},
-    {emoji:'🐢', nom:'Koopa', cls:'koopa'},
-    {emoji:'🟩', nom:'Tuyau vert', cls:'tuyau'},
-    {emoji:'🕳️', nom:'Trou', type:'trou'},
-    {emoji:'🕳️', nom:'Trou', type:'trou'}
-  ];
-  if(niv===3) return [
-    {emoji:'🍄', nom:'Goomba', cls:'goomba'},
-    {emoji:'🐢', nom:'Koopa', cls:'koopa'},
-    {emoji:'🟩', nom:'Tuyau', cls:'tuyau'},
-    {emoji:'🪴', nom:'Piranha', cls:'piranha'},
-    {emoji:'🧱', nom:'Brique', cls:'brique'},
-    {emoji:'🕳️', nom:'Trou', type:'trou'},
-    {emoji:'🕳️', nom:'Trou', type:'trou'}
-  ];
-  if(niv===4) return [
-    {emoji:'🐢', nom:'Koopa', cls:'koopa'},
-    {emoji:'🟩', nom:'Tuyau', cls:'tuyau'},
-    {emoji:'🪴', nom:'Piranha', cls:'piranha'},
-    {emoji:'🧱', nom:'Brique', cls:'brique'},
-    {emoji:'❓', nom:'Bloc ?', cls:'bloc'},
-    {emoji:'🔥', nom:'Feu Bowser', cls:'feu'},
-    {emoji:'🕳️', nom:'Trou', type:'trou'},
-    {emoji:'🕳️', nom:'Trou', type:'trou'}
-  ];
-  return [
-    {emoji:'🐢', nom:'Koopa', cls:'koopa'},
-    {emoji:'🟩', nom:'Tuyau', cls:'tuyau'},
-    {emoji:'🪴', nom:'Piranha', cls:'piranha'},
-    {emoji:'🧱', nom:'Brique', cls:'brique'},
-    {emoji:'❓', nom:'Bloc ?', cls:'bloc'},
-    {emoji:'🔥', nom:'Feu Bowser', cls:'feu'},
-    {emoji:'🐲', nom:'Bowser', cls:'bowser'},
-    {emoji:'🕳️', nom:'Trou', type:'trou'},
-    {emoji:'🕳️', nom:'Trou', type:'trou'}
-  ];
+  if(niv===1) return [{emoji:'🍄', nom:'Goomba', cls:'goomba'},{emoji:'🟩', nom:'Tuyau vert', cls:'tuyau'},{emoji:'🍄', nom:'Goomba', cls:'goomba'},{emoji:'🕳️', nom:'Trou', type:'trou'},{emoji:'🕳️', nom:'Trou', type:'trou'}];
+  if(niv===2) return [{emoji:'🍄', nom:'Goomba', cls:'goomba'},{emoji:'🐢', nom:'Koopa', cls:'koopa'},{emoji:'🟩', nom:'Tuyau vert', cls:'tuyau'},{emoji:'🕳️', nom:'Trou', type:'trou'},{emoji:'🕳️', nom:'Trou', type:'trou'}];
+  if(niv===3) return [{emoji:'🍄', nom:'Goomba', cls:'goomba'},{emoji:'🐢', nom:'Koopa', cls:'koopa'},{emoji:'🟩', nom:'Tuyau', cls:'tuyau'},{emoji:'🪴', nom:'Piranha', cls:'piranha'},{emoji:'🧱', nom:'Brique', cls:'brique'},{emoji:'🕳️', nom:'Trou', type:'trou'},{emoji:'🕳️', nom:'Trou', type:'trou'}];
+  if(niv===4) return [{emoji:'🐢', nom:'Koopa', cls:'koopa'},{emoji:'🟩', nom:'Tuyau', cls:'tuyau'},{emoji:'🪴', nom:'Piranha', cls:'piranha'},{emoji:'🧱', nom:'Brique', cls:'brique'},{emoji:'❓', nom:'Bloc ?', cls:'bloc'},{emoji:'🔥', nom:'Feu Bowser', cls:'feu'},{emoji:'🕳️', nom:'Trou', type:'trou'},{emoji:'🕳️', nom:'Trou', type:'trou'}];
+  return [{emoji:'🐢', nom:'Koopa', cls:'koopa'},{emoji:'🟩', nom:'Tuyau', cls:'tuyau'},{emoji:'🪴', nom:'Piranha', cls:'piranha'},{emoji:'🧱', nom:'Brique', cls:'brique'},{emoji:'❓', nom:'Bloc ?', cls:'bloc'},{emoji:'🔥', nom:'Feu Bowser', cls:'feu'},{emoji:'🐲', nom:'Bowser', cls:'bowser'},{emoji:'🕳️', nom:'Trou', type:'trou'},{emoji:'🕳️', nom:'Trou', type:'trou'}];
 }
 function creerObstacles(){
   obstaclesActifs.forEach(o=>{if(o.el) o.el.remove();}); obstaclesActifs=[];
@@ -428,6 +459,7 @@ async function verifierCode(){
 }
 function unlock(){
   soldeAvantPartie=soldeMyRun;
+  allerPage('jeu');
   document.getElementById('paywall').style.display='none';document.getElementById('popupDepot').style.display='none';document.getElementById('aide').style.display='none';document.getElementById('loading').style.display='block';document.getElementById('score').style.display='block';document.getElementById('game').style.display='block';document.getElementById('levelMsg').style.display='block';document.getElementById('levelMsg').innerHTML='🍄 Code validé ! Solde Général '+soldeMyRun+' FCFA (Mise '+mise+' FCFA ajoutée) ! Monde MARIO ! Saute Goomba, Tuyau, Koopa ! 1 VIE !';updateScore();majSoldeAffiche(false);let pp=0;let load=setInterval(()=>{pp+=20;document.getElementById('fill').style.width=pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},80);
 }
 function startCount(){let n=3;let cd=document.getElementById('count');cd.style.display='block';cd.innerHTML=n;let iv=setInterval(()=>{n--;if(n>0){cd.innerHTML=n}else if(n==0){cd.innerHTML='GO !';}else{clearInterval(iv);cd.style.display='none';started=true;obstaclesSautes=0;creerObstacles();let a=document.getElementById('musiqueFond');let v=document.getElementById('vagues');if(musiqueOn){a.play().catch(()=>{});if(v){v.volume=0.2;v.play().catch(()=>{})}}}},900);}
@@ -462,8 +494,8 @@ function updateScore(){
   document.getElementById('gainAffiche').textContent=gain+' FCFA';
   document.getElementById('totalAffiche').textContent=(soldeMyRun+gain)+' FCFA';
 }
-function ouvrirRetraitDepuisNiveau(){ document.getElementById('pauseNiveau').style.display='none'; let total=soldeMyRun+gain; document.getElementById('retrait').style.display='block'; document.getElementById('gainFinal').innerHTML='Tu as fini le Niveau '+level+' !<br>Tu as mis : '+mise+' FCFA | Gagné : '+gain+' FCFA | Total : '+total+' FCFA'; document.getElementById('retrait').scrollIntoView({behavior:'smooth'}); if(total<1050){alert("Tu as "+total+" FCFA. Retrait à partir de 1050 FCFA.");} majAffichageRetrait(); }
-async function ouvrirRetrait(){ let total=soldeMyRun+gain; if(total<1050){alert("❌ Retrait à partir de 1050 FCFA. Tu as "+total+" FCFA.");return;} document.getElementById('popupRetrait').style.display='block'; document.getElementById('retraitDetail').innerHTML='✅ PREUVE DE GAIN<br>Nom : <b>'+(document.getElementById('nomJoueur').value||'Joueur')+'</b><br>Numéro : <b>'+(document.getElementById('num').value||'')+'</b><br>Mise : <b>'+mise+' FCFA</b><br>Gain : <b>'+gain+' FCFA</b><br>Total : <b style="color:#25D366;font-size:20px">'+total+' FCFA</b>'; let numJ=document.getElementById('num').value;let nomJ=document.getElementById('nomJoueur').value||"Joueur"; try{await fetch(API+'/winner',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:numJ,nom:nomJ,mise,gain,total})});}catch(e){} majAffichageRetrait(); let msg="🏆 WINNER MY RUN MARIO !%0A%0ANom : "+nomJ+"%0ANuméro : "+numJ+"%0AMise : "+mise+" FCFA%0AGain : "+gain+" FCFA%0ATOTAL : "+total+" FCFA%0AIl veut retirer : "+montantRetraitChoisi+" FCFA"; window.open("https://wa.me/"+NUMERO_BUSINESS+"?text="+msg,"_blank"); }
+function ouvrirRetraitDepuisNiveau(){ allerPage('retrait'); let total=soldeMyRun+gain; document.getElementById('retrait').style.display='block'; document.getElementById('gainFinal').innerHTML='Tu as fini le Niveau '+level+' !<br>Tu as mis : '+mise+' FCFA | Gagné : '+gain+' FCFA | Total : '+total+' FCFA'; if(total<1050){alert("Tu as "+total+" FCFA. Retrait à partir de 1050 FCFA.");} majAffichageRetrait(); }
+async function ouvrirRetrait(){ allerPage('retrait'); let total=soldeMyRun+gain; if(total<1050){alert("❌ Retrait à partir de 1050 FCFA. Tu as "+total+" FCFA.");return;} document.getElementById('popupRetrait').style.display='block'; document.getElementById('retraitDetail').innerHTML='✅ PREUVE DE GAIN<br>Nom : <b>'+(document.getElementById('nomJoueur').value||'Joueur')+'</b><br>Numéro : <b>'+(document.getElementById('num').value||'')+'</b><br>Mise : <b>'+mise+' FCFA</b><br>Gain : <b>'+gain+' FCFA</b><br>Total : <b style="color:#25D366;font-size:20px">'+total+' FCFA</b>'; let numJ=document.getElementById('num').value;let nomJ=document.getElementById('nomJoueur').value||"Joueur"; try{await fetch(API+'/winner',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:numJ,nom:nomJ,mise,gain,total})});}catch(e){} majAffichageRetrait(); let msg="🏆 WINNER MY RUN MARIO !%0A%0ANom : "+nomJ+"%0ANuméro : "+numJ+"%0AMise : "+mise+" FCFA%0AGain : "+gain+" FCFA%0ATOTAL : "+total+" FCFA%0AIl veut retirer : "+montantRetraitChoisi+" FCFA"; window.open("https://wa.me/"+NUMERO_BUSINESS+"?text="+msg,"_blank"); }
 function confirmerRetrait(){ let pin=document.getElementById('pinRetrait').value; if(pin.length<4){document.getElementById('retraitMsg').innerHTML='❌ Mets ton PIN';return} let total=soldeMyRun+gain; let montant=montantRetraitChoisi||1050; if(total<1050){document.getElementById('retraitMsg').innerHTML='❌ Retrait à partir de 1050 FCFA';return} if(montant<1050){document.getElementById('retraitMsg').innerHTML='❌ Choisis au moins 1050 FCFA';return} if(montant>total){document.getElementById('retraitMsg').innerHTML='❌ Tu as seulement '+total+' FCFA';return} if(montant>75000) montant=75000; let reste=total-montant; document.getElementById('retraitMsg').innerHTML='⏳ Ça quitte MY RUN... '+montant+' FCFA'; setTimeout(()=>{ document.getElementById('retraitMsg').innerHTML='✅ C’est bon ! '+montant+' FCFA dans ton MTN ! Il te reste '+reste+' FCFA sauvegardé 💾'; fusionAuto(); if(montant>soldeMyRun) montant=soldeMyRun; soldeMyRun-=montant; gain=0; updateScore(); majSoldeAffiche(); sauvegarderMaintenant(); },1500); }
 function pauseApresHit(){pauseJeu=true;sonHit();document.getElementById('viesRestantes').innerHTML=lives;document.getElementById('pauseHit').style.display='block';let n=2;document.getElementById('countHit').innerHTML=n;let iv=setInterval(()=>{n--;if(n>0){document.getElementById('countHit').innerHTML=n}else{clearInterval(iv);document.getElementById('pauseHit').style.display='none';pauseJeu=false;creerObstacles();coinX=600;}},800);}
 function hit(){lives--;updateScore();if(lives<=0){sonHit();document.getElementById('musiqueFond').pause();document.getElementById('niveauPerdu').innerHTML=level;document.getElementById('popupPartage').style.display='block';pauseJeu=true;over=true;sauvegarderMaintenant();}else{pauseApresHit()}}
@@ -487,9 +519,10 @@ function abandonnerPartage(){
   document.getElementById('perduTout').style.display='block';
   document.getElementById('textePerdu').innerHTML='Tu étais au Niveau '+level+'<br>Tu as mis : <b>'+res.perdue+' FCFA</b><br>Tu as perdu : <b>'+res.perdue+' FCFA</b><br>💾 <b>Il te reste : '+res.reste+' FCFA sauvegardé !</b><br>Tu le retrouveras quand tu te reconnectes !';
 }
-function allerSolde(){ document.getElementById('perduTout').style.display='none'; document.getElementById('zoneSolde').scrollIntoView({behavior:'smooth'}); majSoldeAffiche(false); majRejouerAffichage(); }
 function recommencerJeu(){
-  document.getElementById('perduTout').style.display='none';document.getElementById('popupPartage').style.display='none';document.getElementById('retrait').style.display='none';document.getElementById('paywall').style.display='block';document.getElementById('game').style.display='none';document.getElementById('score').style.display='none';document.getElementById('levelMsg').style.display='none';
+  fermerTousLesPopups();
+  allerPage('accueil');
+  document.getElementById('retrait').style.display='none';document.getElementById('game').style.display='none';document.getElementById('score').style.display='none';document.getElementById('levelMsg').style.display='none';
   coins=0;lives=1;level=1;gain=0;mise=300;miseDejaAjoutee=false;over=false;started=false;pauseJeu=false;obstaclesSautes=0;aDejaPartage=false;playerY=0;playerV=0;enAir=false;jumping=false;lastScoreText="";
   majSoldeAffiche(false); majRejouerAffichage(); sauvegarderMaintenant();
   notifAnim('💾 Ton solde '+soldeMyRun+' FCFA est toujours là !','#25D366');
@@ -510,7 +543,7 @@ function niveauSuivant(){
     document.getElementById('texteNiveau').innerHTML='Tu as fini le niveau '+niveauFini+' !<br>Tu as sauté <b>8 obstacles MARIO</b> !<br>Tu as gagné <b>'+g+' FCFA</b> !<br>🔁 Fusion automatique ! Solde Général : <b>'+soldeMyRun+' FCFA</b><br>Il te reste <b>'+lives+' vie ❤️</b><br><br>💰 <b>RETRAIT DISPONIBLE !</b>'+texteChoix+'<br><br>🍄 Tu peux rejouer direct avec ton Solde Général !';
     document.getElementById('btnRetraitNiveau').style.display='inline-block';
     updateScore(); majRejouerAffichage(); sauvegarderMaintenant();
-    if(niveauFini===5){ let total=soldeMyRun; document.getElementById('retrait').style.display='block'; document.getElementById('gainFinal').innerHTML='Tu as mis : '+mise+' FCFA | Gagné : '+g+' FCFA | Total : '+total+' FCFA'; }
+    if(niveauFini===5){ let total=soldeMyRun; allerPage('retrait'); document.getElementById('retrait').style.display='block'; document.getElementById('gainFinal').innerHTML='Tu as mis : '+mise+' FCFA | Gagné : '+g+' FCFA | Total : '+total+' FCFA'; }
     return;
   }
   if(level<5){level++;pauseJeu=true;document.getElementById('pauseNiveau').style.display='block';document.getElementById('btnRetraitNiveau').style.display='none';document.getElementById('texteNiveau').innerHTML='Tu as fini le niveau '+(level-1)+' !<br>Tu as sauté <b>8 obstacles MARIO</b> !<br>Tu as gagné <b>'+g+' FCFA</b> !<br>🔁 Fusion automatique ! Solde Général : <b>'+soldeMyRun+' FCFA</b>';updateScore(); majRejouerAffichage(); sauvegarderMaintenant();}
@@ -556,5 +589,6 @@ setInterval(nouveauJoueur,4000);
 chargerCompteAuDemarrage();
 majSoldeAffiche(false);
 majRejouerAffichage();
+allerPage('accueil', true);
 </script>
 </body></html>
