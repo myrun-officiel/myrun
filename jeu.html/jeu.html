@@ -20,9 +20,10 @@
 </div>
 
 <div class="wrap">
+<!-- BANNIÈRE AVEC VRAIE PHOTO MARIO -->
 <div class="hero">
   <div><h2>Joue comme Mario<br><span>gagne, retire ! 💰</span></h2><p>❤️❤️ 2 VIES &nbsp;•&nbsp; 🎲 IMPRÉVISIBLE &nbsp;•&nbsp; 🍄 MARIO</p></div>
-  <div class="heroEmoji">🍄</div>
+  <img src="https://upload.wikimedia.org/wikipedia/en/a/a9/MarioNSMBUDeluxe.png" alt="Mario" class="heroMario" onerror="this.style.display='none'">
 </div>
 
 <div class="rowBtns">
@@ -74,6 +75,11 @@
 <h3 style="text-align:center;color:#FFCC00;margin-top:0">🔴 EN DIRECT - Les autres joueurs</h3>
 <div id="listeJoueurs"></div>
 <p style="text-align:center;font-size:12px;color:#aaa">👥 <span id="nbJoueurs">247</span> joueurs en ligne</p>
+</div>
+<!-- PHOTO MARIO EN BAS DE L'ACCUEIL -->
+<div class="marioPhotoCard">
+<img src="https://upload.wikimedia.org/wikipedia/en/a/a9/MarioNSMBUDeluxe.png" alt="Mario réel" onerror="this.style.display='none'">
+<p><b>MARIO EST LÀ 🍄</b><br><small>Saute, gagne, retire !</small></p>
 </div>
 </div>
 
@@ -285,14 +291,20 @@
 <audio id="vagues" loop><source src="https://cdn.pixabay.com/audio/2022/03/10/audio_1c2b8e8b3d.mp3" type="audio/mpeg"></audio>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,Arial,sans-serif;background:#EEF2F7;color:#0F1B2D;padding-bottom:110px}
+body{margin:0;font-family:Inter,Arial,sans-serif;color:#0F1B2D;padding-bottom:110px;background:#0F1B2D}
+/* PHOTO RÉELLE MARIO DERRIÈRE TOUTE LA PAGE */
+body::before{content:"";position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2;background-image:url('https://images.nintendo.com/image/upload/f_auto/q_auto/dpr_1.5/ncom/en_US/games/switch/s/super-mario-bros-wonder-switch/hero');background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed}
+body::after{content:"";position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;background:rgba(238,242,247,0.88)}
 .topbar{position:sticky;top:0;z-index:50;background:#0F1B2D;color:white;display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
 .logo{font-size:18px;letter-spacing:.3px}.logo span{color:#FFCC00;font-size:13px}
 .topSolde{background:#1B2F4A;padding:7px 12px;border-radius:12px;text-align:right;line-height:1}.topSolde b{font-size:15px}.topSolde small{display:block;font-size:10px;color:#9FB0C6}
 .wrap{max-width:520px;margin:0 auto;padding:12px}
-.hero{background:linear-gradient(135deg,#FFCC00,#FF9A00);border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center;color:#111}
+.hero{background:linear-gradient(135deg,#FFCC00,#FF9A00);border-radius:18px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;color:#111;overflow:hidden}
 .hero h2{margin:0;font-size:22px;line-height:1.15}.hero h2 span{font-size:16px}.hero p{margin:8px 0 0;font-size:12px;opacity:.8}
-.heroEmoji{font-size:48px}
+.heroMario{width:110px;height:120px;object-fit:contain;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.2))}
+.marioPhotoCard{background:white;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 20px rgba(15,27,45,.07);margin-bottom:12px}
+.marioPhotoCard img{width:85px;height:95px;object-fit:contain}
+.marioPhotoCard p{margin:0;font-size:16px}
 .rowBtns{display:flex;gap:8px;margin:12px 0}.rowBtns>*{flex:1}
 .card{background:white;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 6px 20px rgba(15,27,45,.07)}
 .cardTitle{margin:0 0 4px;font-size:18px}.cardSub{margin:0 0 12px;color:#6B7A90;font-size:13px}
