@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MY RUN - MARIO</title>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>MY RUN - MARIO</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0F1B2D">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8,7 +8,6 @@
 <link rel="icon" type="image/png" href="icon.png">
 </head>
 <body>
-<!-- HEADER PROPRE COMME JEUX DE PARIS -->
 <header class="topbar">
   <div class="logo">🏃 <b>MY RUN</b> <span>MARIO 🍄</span></div>
   <div class="topSolde">💰 <b id="soldeTop">0 FCFA</b><small>Solde</small></div>
@@ -20,9 +19,8 @@
 </div>
 
 <div class="wrap">
-<!-- BANNIÈRE AVEC VRAIE PHOTO MARIO -->
 <div class="hero">
-  <div><h2>Joue comme Mario<br><span>gagne, retire ! 💰</span></h2><p>❤️❤️ 2 VIES &nbsp;•&nbsp; 🎲 IMPRÉVISIBLE &nbsp;•&nbsp; 🍄 MARIO</p></div>
+  <div><h2>Joue comme Mario<br><span>gagne, retire ! 💰</span></h2><p>❤️❤️ 2 VIES • 🎲 IMPRÉVISIBLE • 🍄 MARIO</p></div>
   <img src="https://upload.wikimedia.org/wikipedia/en/a/a9/MarioNSMBUDeluxe.png" alt="Mario" class="heroMario" onerror="this.style.display='none'">
 </div>
 
@@ -41,13 +39,13 @@
 <p style="margin:8px 0 0 0;font-size:14px;opacity:0.9">Mets ton code pour débloquer ton compte</p>
 </div>
 
-<!-- PAGE ACCUEIL -->
+<!-- PAGE ACCUEIL - LONGUE VERTICALE -->
 <div id="pageAccueil" class="page">
 <div id="inscription" class="card">
 <h3 class="cardTitle">📝 CRÉE TON COMPTE</h3>
 <p class="cardSub">MY RUN MARIO - 30 secondes</p>
-<input id="nomJoueur" placeholder="Ton nom" class="input"><br>
-<input id="numJoueur" placeholder="Ton numéro MTN" class="input"><br>
+<input id="nomJoueur" placeholder="Ton nom" class="input">
+<input id="numJoueur" placeholder="Ton numéro MTN" class="input">
 <div class="cardGreen innerCode">
 <p style="margin:0 0 10px 0;font-weight:bold">Mettre le code de votre compte</p>
 <input id="mdpJoueur" type="password" placeholder="Ton code" class="inputCode">
@@ -71,25 +69,47 @@
 <button onclick="seDeconnecter()" class="btnWhite">🚪 Se déconnecter</button>
 <br><br><button onclick="allerPage('depot')" class="btnPrimary">💳 ALLER FAIRE UN DÉPÔT →</button>
 </div>
+
+<!-- DESCENDS - ENCORE EN BAS -->
+<p class="scrollHint">👇 Descends, il y a encore en bas 👇</p>
 <div class="card cardDark">
 <h3 style="text-align:center;color:#FFCC00;margin-top:0">🔴 EN DIRECT - Les autres joueurs</h3>
 <div id="listeJoueurs"></div>
 <p style="text-align:center;font-size:12px;color:#aaa">👥 <span id="nbJoueurs">247</span> joueurs en ligne</p>
 </div>
-<!-- PHOTO MARIO EN BAS DE L'ACCUEIL -->
 <div class="marioPhotoCard">
 <img src="https://upload.wikimedia.org/wikipedia/en/a/a9/MarioNSMBUDeluxe.png" alt="Mario réel" onerror="this.style.display='none'">
 <p><b>MARIO EST LÀ 🍄</b><br><small>Saute, gagne, retire !</small></p>
 </div>
+<div class="card">
+<h3 class="cardTitle">🎮 COMMENT JOUER ?</h3>
+<p style="line-height:1.8;font-size:14px">1️⃣ Crée ton compte<br>2️⃣ Mettre le code de ton compte<br>3️⃣ Va sur DÉPÔT, choisis ta mise<br>4️⃣ Paie MTN MoMo, reçois ton code<br>5️⃣ Tape ton code = Solde + Mise<br>6️⃣ Va sur JEU, clique JOUER AVEC MON SOLDE<br>7️⃣ Saute 8 obstacles = 1 niveau = +50% de ta mise<br>8️⃣ Retrait Niveau 2 à 5</p>
+<button onclick="allerPage('jeu')" class="btnPrimary">🎮 ALLER JOUER</button>
+</div>
+<div class="card cardYellow">
+<h3 class="cardTitle">🏆 DERNIERS GAGNANTS</h3>
+<p style="line-height:1.9;font-size:14px">🟢 Kevin a gagné +1500 FCFA<br>🟢 Grâce a gagné +3000 FCFA<br>🟢 Antony a gagné +7500 FCFA<br>🟢 Merveille a gagné +1500 FCFA<br>🟢 Jordy a gagné +10000 FCFA<br>🟢 Prisca a gagné +4500 FCFA</p>
+</div>
+<div class="card">
+<h3 class="cardTitle">❓ QUESTIONS FRÉQUENTES</h3>
+<p style="line-height:1.8;font-size:14px"><b>Je perds si je meurs ?</b><br>Tu perds seulement ta mise, le reste de ton solde reste sauvegardé.<br><br><b>Je peux retirer quand ?</b><br>À partir du Niveau 2, de 1050 à 75000 FCFA.<br><br><b>Mon solde reste ?</b><br>Oui, sauvegardé même si tu fermes l'appli.</p>
+</div>
+<div class="card cardDark" style="text-align:center">
+<h3 style="color:#FFCC00;margin:0">🍄 MY RUN - MARIO</h3>
+<p style="font-size:13px;color:#aaa">Mise 300 à 20000 FCFA<br>Gain 150 à 10000 par niveau<br>Retrait 1050 à 75000 FCFA</p>
+<p style="font-size:12px;color:#666">© 2026 MY RUN - Tous droits réservés</p>
+</div>
+<p class="scrollHint">✅ Tu es tout en bas de l'Accueil ✅</p>
+<div style="height:30px"></div>
 </div>
 
-<!-- PAGE DEPOT -->
+<!-- PAGE DEPOT - LONGUE VERTICALE -->
 <div id="pageDepot" class="page" style="display:none">
 <div id="paywall" class="card cardYellow">
 <h3 class="cardTitle">💳 DÉPÔT MTN MoMo</h3>
 <p class="cardSub">Choisis ta mise, paie, reçois ton code, ton solde augmente tout seul !</p>
 <input id="num" placeholder="Ton numéro MTN MoMo" class="input">
-<br><button onclick="ouvrirMises()" class="btnDark">💸 PAYER À MY RUN</button>
+<button onclick="ouvrirMises()" class="btnDark">💸 PAYER À MY RUN</button>
 <div id="zoneMises" style="display:none" class="card innerWhite">
 <p><b>💰 Choisis ta mise :</b><br><small>Minimum <b>300 FCFA</b> - Maximum <b>20000 FCFA</b></small></p>
 <div class="stepper">
@@ -137,9 +157,21 @@
 <button onclick="allerPage('solde')" class="btnYellow">💰 VOIR MON SOLDE →</button>
 <br><button onclick="allerPage('jeu')" class="btnPrimary">🎮 ALLER JOUER →</button>
 </div>
+<p class="scrollHint">👇 Descends, il y a encore en bas 👇</p>
+<div class="card">
+<h3 class="cardTitle">💡 ASTUCE DÉPÔT</h3>
+<p style="line-height:1.8;font-size:14px">• Mets toujours ton vrai numéro MTN<br>• Fais une capture claire de ton paiement<br>• Attends ton code sur WhatsApp, 5 minutes max<br>• Ton code = 1 seule fois, ne le partage pas</p>
+</div>
+<div class="card cardYellow">
+<h3 class="cardTitle">📊 TABLEAU DES GAINS</h3>
+<p style="line-height:1.9;font-size:14px">Mise 300 → Gain 150 / niveau<br>Mise 1000 → Gain 500 / niveau<br>Mise 5000 → Gain 2500 / niveau<br>Mise 10000 → Gain 5000 / niveau<br>Mise 20000 → Gain 10000 / niveau</p>
+</div>
+<div class="card cardDark" style="text-align:center"><h3 style="color:#FFCC00;margin:0">🍄 MY RUN - MARIO</h3><p style="font-size:12px;color:#666">© 2026 MY RUN</p></div>
+<p class="scrollHint">✅ Tu es tout en bas du Dépôt ✅</p>
+<div style="height:30px"></div>
 </div>
 
-<!-- PAGE JEU -->
+<!-- PAGE JEU - LONGUE VERTICALE -->
 <div id="pageJeu" class="page" style="display:none">
 <div id="jouerSoldeJeu" class="card" style="border:2px solid #FFCC00">
 <h3 style="margin:0 0 8px 0">🔁 JOUER AVEC MON SOLDE</h3>
@@ -208,9 +240,21 @@
 <br>
 <button onclick="jump()" class="btnJump">🍄 SAUTER ⬆️</button>
 <p style="font-size:13px;color:#666">👆 Saute bien haut et au bon moment ! Si tu sautes trop tard ou trop bas, tu te prends l'obstacle !</p>
+<p class="scrollHint">👇 Descends, il y a encore en bas 👇</p>
+<div class="card">
+<h3 class="cardTitle">🍄 LES OBSTACLES MARIO</h3>
+<p style="line-height:1.9;font-size:14px">🍄 Goomba - facile à sauter<br>🐢 Koopa - un peu plus haut<br>🟩 Tuyau - très haut, saute bien<br>🪴 Piranha - attention, elle mord<br>🧱 Brique - saute vite<br>❓ Bloc ? - mystère<br>🕳️ Trou - ne tombe pas dedans<br>🔥 Feu - brûle<br>🐲 Bowser - le boss final</p>
+</div>
+<div class="card cardYellow">
+<h3 class="cardTitle">💡 ASTUCE POUR GAGNER</h3>
+<p style="line-height:1.8;font-size:14px">• Saute tôt, pas au dernier moment<br>• Saute bien haut, sinon tu touches<br>• Regarde l'obstacle qui arrive<br>• Garde tes 2 vies pour le Niveau 5<br>• Au Niveau 3, tu peux déjà retirer</p>
+</div>
+<div class="card cardDark" style="text-align:center"><h3 style="color:#FFCC00;margin:0">🍄 MY RUN - MARIO</h3><p style="font-size:12px;color:#666">© 2026 MY RUN</p></div>
+<p class="scrollHint">✅ Tu es tout en bas du Jeu ✅</p>
+<div style="height:30px"></div>
 </div>
 
-<!-- PAGE SOLDE -->
+<!-- PAGE SOLDE - LONGUE VERTICALE -->
 <div id="pageSolde" class="page" style="display:none">
 <div id="zoneSolde" class="card">
 <div class="soldeTop"><span>Solde Général</span><b id="soldeAffiche">0 FCFA</b></div>
@@ -244,9 +288,22 @@
 </div>
 <p id="msgSolde" style="font-size:14px"></p>
 </div>
+<p class="scrollHint">👇 Descends, il y a encore en bas 👇</p>
+<div class="card">
+<h3 class="cardTitle">📜 HISTORIQUE</h3>
+<p style="line-height:1.9;font-size:14px">• Ton solde est sauvegardé automatiquement<br>• Chaque niveau gagné = +50% de ta mise<br>• Tu peux rejouer avec ton solde à tout moment<br>• Tu peux retirer de 1050 à 75000 FCFA</p>
+<button onclick="allerPage('jeu')" class="btnPrimary">🎮 RETOURNER JOUER</button>
+</div>
+<div class="card cardYellow">
+<h3 class="cardTitle">🛡️ SÉCURITÉ</h3>
+<p style="line-height:1.8;font-size:14px">Ton code de compte est secret.<br>Ne le donne à personne.<br>Ton solde reste à toi, même si tu fermes l'appli.</p>
+</div>
+<div class="card cardDark" style="text-align:center"><h3 style="color:#FFCC00;margin:0">🍄 MY RUN - MARIO</h3><p style="font-size:12px;color:#666">© 2026 MY RUN</p></div>
+<p class="scrollHint">✅ Tu es tout en bas du Solde ✅</p>
+<div style="height:30px"></div>
 </div>
 
-<!-- PAGE RETRAIT -->
+<!-- PAGE RETRAIT - LONGUE VERTICALE -->
 <div id="pageRetrait" class="page" style="display:none">
 <div id="retrait" class="card cardGreen">
 <h3>🎉 RETRAIT DISPONIBLE !</h3><p id="gainFinal"></p>
@@ -275,9 +332,21 @@
 </div></div>
 <button onclick="allerPage('solde')" class="btnYellow">⬅️ RETOUR AU SOLDE</button>
 </div>
+<p class="scrollHint">👇 Descends, il y a encore en bas 👇</p>
+<div class="card">
+<h3 class="cardTitle">⏱️ COMBIEN DE TEMPS POUR RECEVOIR ?</h3>
+<p style="line-height:1.8;font-size:14px">Ton retrait arrive sur ton MTN MoMo.<br>En général en quelques minutes.<br>Si ça tarde, envoie un message sur WhatsApp MY RUN.</p>
+</div>
+<div class="card cardYellow">
+<h3 class="cardTitle">💡 ASTUCE RETRAIT</h3>
+<p style="line-height:1.8;font-size:14px">• Au Niveau 3, tu peux choisir ta somme<br>• Tu peux retirer une partie et garder le reste<br>• Le reste reste sauvegardé pour rejouer</p>
+</div>
+<div class="card cardDark" style="text-align:center"><h3 style="color:#FFCC00;margin:0">🍄 MY RUN - MARIO</h3><p style="font-size:12px;color:#666">© 2026 MY RUN</p></div>
+<p class="scrollHint">✅ Tu es tout en bas du Retrait ✅</p>
+<div style="height:30px"></div>
+</div>
 </div><!-- /wrap -->
 
-<!-- BARRE DE NAVIGATION PROPRE -->
 <nav id="navApp">
 <button onclick="retourPage()" class="navBack">⬅️</button>
 <button onclick="allerPage('accueil')" id="btnNavAccueil" class="navItem">🏠<span>Accueil</span></button>
@@ -291,40 +360,41 @@
 <audio id="vagues" loop><source src="https://cdn.pixabay.com/audio/2022/03/10/audio_1c2b8e8b3d.mp3" type="audio/mpeg"></audio>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,Arial,sans-serif;color:#0F1B2D;padding-bottom:110px;background:#0F1B2D}
-/* PHOTO RÉELLE MARIO DERRIÈRE TOUTE LA PAGE */
-body::before{content:"";position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2;background-image:url('https://images.nintendo.com/image/upload/f_auto/q_auto/dpr_1.5/ncom/en_US/games/switch/s/super-mario-bros-wonder-switch/hero');background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed}
+html,body{width:100%;max-width:100%;overflow-x:hidden !important;overflow-y:auto;-webkit-overflow-scrolling:touch}
+body{margin:0;font-family:Inter,Arial,sans-serif;color:#0F1B2D;padding-bottom:110px;background:#0F1B2D;touch-action:pan-y}
+body::before{content:"";position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2;background-image:url('https://images.nintendo.com/image/upload/f_auto/q_auto/dpr_1.5/ncom/en_US/games/switch/s/super-mario-bros-wonder-switch/hero');background-size:cover;background-position:center;background-repeat:no-repeat}
 body::after{content:"";position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;background:rgba(238,242,247,0.88)}
-.topbar{position:sticky;top:0;z-index:50;background:#0F1B2D;color:white;display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
+.topbar{position:sticky;top:0;z-index:50;background:#0F1B2D;color:white;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;width:100%}
 .logo{font-size:18px;letter-spacing:.3px}.logo span{color:#FFCC00;font-size:13px}
-.topSolde{background:#1B2F4A;padding:7px 12px;border-radius:12px;text-align:right;line-height:1}.topSolde b{font-size:15px}.topSolde small{display:block;font-size:10px;color:#9FB0C6}
-.wrap{max-width:520px;margin:0 auto;padding:12px}
-.hero{background:linear-gradient(135deg,#FFCC00,#FF9A00);border-radius:18px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;color:#111;overflow:hidden}
+.topSolde{background:#1B2F4A;padding:7px 12px;border-radius:12px;text-align:right;line-height:1;flex-shrink:0}.topSolde b{font-size:15px}.topSolde small{display:block;font-size:10px;color:#9FB0C6}
+.wrap{width:100%;max-width:520px;margin:0 auto;padding:12px;overflow-x:hidden;min-height:100vh}
+.hero{background:linear-gradient(135deg,#FFCC00,#FF9A00);border-radius:18px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;color:#111;overflow:hidden;width:100%}
 .hero h2{margin:0;font-size:22px;line-height:1.15}.hero h2 span{font-size:16px}.hero p{margin:8px 0 0;font-size:12px;opacity:.8}
-.heroMario{width:110px;height:120px;object-fit:contain;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.2))}
-.marioPhotoCard{background:white;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 20px rgba(15,27,45,.07);margin-bottom:12px}
-.marioPhotoCard img{width:85px;height:95px;object-fit:contain}
+.heroMario{width:90px;height:100px;object-fit:contain;flex-shrink:0;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.2))}
+.marioPhotoCard{background:white;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 20px rgba(15,27,45,.07);margin-bottom:12px;width:100%}
+.marioPhotoCard img{width:75px;height:85px;object-fit:contain;flex-shrink:0}
 .marioPhotoCard p{margin:0;font-size:16px}
-.rowBtns{display:flex;gap:8px;margin:12px 0}.rowBtns>*{flex:1}
-.card{background:white;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 6px 20px rgba(15,27,45,.07)}
+.scrollHint{text-align:center;color:#6B7A90;font-size:13px;margin:10px 0 16px;font-weight:700}
+.rowBtns{display:flex;gap:6px;margin:12px 0;width:100%}.rowBtns>*{flex:1;min-width:0}
+.card{background:white;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 6px 20px rgba(15,27,45,.07);width:100%;overflow-x:hidden}
 .cardTitle{margin:0 0 4px;font-size:18px}.cardSub{margin:0 0 12px;color:#6B7A90;font-size:13px}
 .cardGreen{background:#25D366;color:white}.cardYellow{background:#FFCC00;color:#111}.cardDark{background:#111;color:white}
-.innerWhite{background:#F7F8FA;border:1px solid #E6EAF0}.innerCode{background:#25D366;color:white;border-radius:14px;padding:14px}
-.aideCard{line-height:1.7;font-size:14px}
+.innerWhite{background:#F7F8FA;border:1px solid #E6EAF0}.innerCode{background:#25D366;color:white;border-radius:14px;padding:14px;width:100%}
+.aideCard{line-height:1.7;font-size:14px;word-wrap:break-word}
 .input{width:100%;padding:13px 12px;border:1.5px solid #E2E8F0;border-radius:12px;text-align:center;font-size:15px;margin-bottom:10px;background:#F8FAFC}
-.inputCode{width:70%;padding:12px;border:none;border-radius:10px;text-align:center;font-size:20px;font-weight:bold}
-.inputMise{width:90px;padding:11px;border:2px solid #FFCC00;border-radius:10px;text-align:center;font-size:18px;font-weight:bold}
-button{border:none;border-radius:12px;padding:12px 10px;font-size:15px;font-weight:700;cursor:pointer}
+.inputCode{width:100%;max-width:260px;padding:12px;border:none;border-radius:10px;text-align:center;font-size:20px;font-weight:bold}
+.inputMise{width:72px;min-width:0;padding:11px 4px;border:2px solid #FFCC00;border-radius:10px;text-align:center;font-size:16px;font-weight:bold}
+button{border:none;border-radius:12px;padding:12px 8px;font-size:14px;font-weight:700;cursor:pointer;max-width:100%}
 button:active{transform:scale(.97)}
 .btnPrimary{background:#25D366;color:white;width:100%}.btnWhite{background:white;color:#25D366;width:90%}.btnYellow{background:#FFCC00;color:#111;width:100%}.btnDark{background:#111;color:#FFCC00;width:100%}
 .btnGhost{background:white;color:#111;border:1.5px solid #E2E8F0;width:100%}.btnGhostWhite{background:rgba(255,255,255,.2);color:white;border:1px solid white}
 .btnGreen{background:#25D366;color:white}.btnRed{background:#FF3B30;color:white}.btnLight{background:#FFE8E8;color:#111}
-.stepper{display:flex;gap:6px;align-items:center;justify-content:center;margin:10px 0}.stepper button{padding:10px 8px;flex:1}
+.stepper{display:flex;gap:5px;align-items:center;justify-content:center;margin:10px 0;width:100%}.stepper button{padding:10px 4px;flex:1;min-width:0;font-size:13px}
 .pillYellow{background:#FFCC00;padding:10px;border-radius:12px;font-weight:bold;font-size:14px;text-align:center}.pillGreen{background:#E8F5E9;padding:10px;border-radius:12px;font-size:13px}.pillRed{background:#FFE0E0;padding:10px;border-radius:12px;font-size:14px}
-.soldeTop{display:flex;justify-content:space-between;align-items:center;background:#0F1B2D;color:white;padding:14px;border-radius:14px}.soldeTop b{font-size:22px}
+.soldeTop{display:flex;justify-content:space-between;align-items:center;background:#0F1B2D;color:white;padding:14px;border-radius:14px}.soldeTop b{font-size:20px}
 .soldeGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.soldeGrid>div{background:#F7F8FA;padding:12px;border-radius:12px}.soldeGrid small{display:block;color:#6B7A90}.soldeGrid b{font-size:16px}
 .btnJump{background:#E52521;color:white;padding:16px 30px;font-size:20px;width:100%;border-radius:14px}
-#game{width:100%;height:300px;background:linear-gradient(#5C94FC 0%,#5C94FC 55%,#C84C0C 55%,#C84C0C 65%,#8B4513 65%,#8B4513 100%);position:relative;overflow:hidden;border-radius:18px}
+#game{width:100%;max-width:100%;height:300px;background:linear-gradient(#5C94FC 0%,#5C94FC 55%,#C84C0C 55%,#C84C0C 65%,#8B4513 65%,#8B4513 100%);position:relative;overflow:hidden;border-radius:18px}
 .mario-decor{position:absolute;top:60px;left:0;width:100%;font-size:28px;white-space:nowrap;z-index:2}
 .mario-sol{position:absolute;bottom:55px;left:0;width:100%;font-size:18px;white-space:nowrap;z-index:1}
 .nuage{position:absolute;font-size:38px;z-index:3;will-change:transform;animation:nuageMove linear infinite}
@@ -341,11 +411,11 @@ button:active{transform:scale(.97)}
 .obstacle{position:absolute;bottom:65px;font-size:48px;z-index:5;will-change:transform;filter:drop-shadow(2px 2px 2px rgba(0,0,0,0.4))}
 .obstacle.tuyau{font-size:58px;bottom:60px}.obstacle.goomba{font-size:46px}.obstacle.koopa{font-size:46px}.obstacle.piranha{font-size:52px}.obstacle.bowser{font-size:60px}.obstacle.feu{font-size:46px}
 .piece{position:absolute;bottom:80px;font-size:28px;z-index:5;will-change:transform}.piece.risquee{font-size:34px}
-#navApp{position:fixed;bottom:0;left:0;width:100%;background:white;display:flex;justify-content:space-around;align-items:center;padding:8px 6px 12px;z-index:100;border-top:1px solid #E2E8F0;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
-.navItem{background:none;color:#6B7A90;font-size:20px;display:flex;flex-direction:column;align-items:center;gap:2px}.navItem span{font-size:11px}
-.navItem.actif{color:#25D366}.navBack{background:#FFCC00;color:#111;width:44px;height:44px;border-radius:50%;font-size:18px}
-#pageInfo{position:fixed;bottom:68px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.7);color:white;padding:4px 12px;border-radius:15px;font-size:12px;z-index:99}
-.page{animation:pageIn 0.25s ease}@keyframes pageIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+#navApp{position:fixed;bottom:0;left:0;width:100%;max-width:100%;background:white;display:flex;justify-content:space-around;align-items:center;padding:8px 6px 12px;z-index:100;border-top:1px solid #E2E8F0;box-shadow:0 -6px 20px rgba(0,0,0,.08);overflow-x:hidden}
+.navItem{background:none;color:#6B7A90;font-size:20px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;flex:1}.navItem span{font-size:11px}
+.navItem.actif{color:#25D366}.navBack{background:#FFCC00;color:#111;width:44px;height:44px;border-radius:50%;font-size:18px;flex-shrink:0}
+#pageInfo{position:fixed;bottom:68px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.7);color:white;padding:4px 12px;border-radius:15px;font-size:12px;z-index:99;white-space:nowrap}
+.page{animation:pageIn 0.25s ease;width:100%}@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 #notifJeu{animation:notifIn 0.3s ease}#notifJeu2{animation:notifIn 0.3s ease}@keyframes notifIn{from{opacity:0;transform:translateX(-50%) translateY(-10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
 </style>
 <script>
@@ -593,7 +663,7 @@ function rejouerAvecSolde(){
 }
 function retirerSolde(){ if(!verifierAccesCompte()) return; allerPage('retrait'); let total=soldeMyRun+gain; let montant=montantRetraitSolde||1050; if(total < 1050){ document.getElementById('msgSolde').innerHTML='❌ Il faut 1050 FCFA minimum. Tu as '+total+' FCFA.'; return; } if(montant < 1050){ document.getElementById('msgSolde').innerHTML='❌ Choisis au moins 1050 FCFA'; return; } if(montant > total){ document.getElementById('msgSolde').innerHTML='❌ Tu as seulement '+total+' FCFA.'; return; } if(montant > 75000) montant=75000; let reste=total-montant; let msg="Bonjour MY RUN, je veux retirer "+montant+" FCFA. Total: "+total+" FCFA. Il me restera "+reste+" FCFA. Mon numéro: "+document.getElementById('num').value; window.open("https://wa.me/"+NUMERO_BUSINESS+"?text="+encodeURIComponent(msg),"_blank"); document.getElementById('msgSolde').innerHTML='✅ Retrait '+montant+' FCFA envoyé ! Il te restera '+reste+' FCFA sauvegardé.'; fusionAuto(); if(montant>soldeMyRun) montant=soldeMyRun; soldeMyRun-=montant; gain=0; majSoldeAffiche(); sauvegarderMaintenant(); }
 function unlockDirect(){ document.getElementById('loading').style.display='block'; let pp=0; let load=setInterval(()=>{pp+=20;document.getElementById('fill').style.width=pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},80); }
-function afficherZoneCode(){document.getElementById('attenteVerif').style.display='none';document.getElementById('zoneCode').style.display='block';document.getElementById('zoneCode').scrollIntoView({behavior:'smooth'});}
+function afficherZoneCode(){document.getElementById('attenteVerif').style.display='none';document.getElementById('zoneCode').style.display='block';document.getElementById('zoneCode').scrollIntoView({behavior:'smooth',block:'start'});}
 function vitesseNiveau(niv){ if(niv<=2) return {vit:9, ecart:980}; return {vit:9.5, ecart:980}; }
 function melangerTableau(arr){ let a=[...arr]; for(let i=a.length-1;i>0;i--){ let j=Math.floor(Math.random()*(i+1)); let tmp=a[i]; a[i]=a[j]; a[j]=tmp; } return a; }
 function obstacleAuHasard(niv){
