@@ -1,61 +1,77 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MY RUN - MARIO</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#FFCC00">
+<meta name="theme-color" content="#0F1B2D">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" type="image/png" href="icon.png">
 </head>
 <body>
-<div id="installBanner" style="display:none;background:#25D366;color:white;padding:12px;border-radius:12px;margin-bottom:10px">
+<!-- HEADER PROPRE COMME JEUX DE PARIS -->
+<header class="topbar">
+  <div class="logo">🏃 <b>MY RUN</b> <span>MARIO 🍄</span></div>
+  <div class="topSolde">💰 <b id="soldeTop">0 FCFA</b><small>Solde</small></div>
+</header>
+
+<div id="installBanner" style="display:none;background:#25D366;color:white;padding:12px;border-radius:14px;margin:12px">
 📲 <b>Installe MY RUN comme une appli !</b><br>
 <button onclick="installerPWA()" style="background:white;color:#25D366;padding:12px;font-size:16px;width:90%">📲 INSTALLER MY RUN</button>
 </div>
-<h2 class="titre">🏃 MY RUN - MARIO 🍄</h2>
-<p class="sous-titre">Joue comme Mario, gagne, retire ! 💰🍄 | ❤️❤️ 2 VIES ! | 🎲 IMPRÉVISIBLE ! | ✅ ÉTAPES FINIES = ÉTAPE SUIVANTE EN PRINCIPAL !</p>
-<button onclick="toggleMusique()" id="btnMusique" style="background:#25D366;color:white;padding:10px">🎵 MUSIQUE : ON</button>
-<button onclick="musiqueSuivante()" style="background:#FFCC00;color:black;padding:10px">⏭️ CHANGER MUSIQUE</button>
-<button onclick="toggleAide()" style="background:white;color:black;padding:10px">❓ AIDE</button>
-<div id="aide" style="display:none;background:white;padding:15px;border-radius:15px;text-align:left;font-size:15px;margin-top:10px;line-height:1.8">
-<b>COMMENT JOUER - MODE MARIO :</b><br>1. Crée ton compte<br>2. Mettre le code de votre compte → <b>le code disparaît, le tableau de mise devient principal</b><br>3. Choisis ta mise : 300 à 20000<br>4. Paie MTN MoMo au <b id="numAide">+242 TON NOUVEAU NUMERO</b><br>5. Reçois TON code, tape-le = Solde + Mise<br>6. Sur la page JEU, clique <b>🔁 JOUER AVEC MON SOLDE</b> → <b>le bloc disparaît, le jeu devient principal</b><br>7. Saute 8 obstacles = 1 niveau<br>8. RETRAIT Niveau 2-5, 1050 à 75000 FCFA
+
+<div class="wrap">
+<div class="hero">
+  <div><h2>Joue comme Mario<br><span>gagne, retire ! 💰</span></h2><p>❤️❤️ 2 VIES &nbsp;•&nbsp; 🎲 IMPRÉVISIBLE &nbsp;•&nbsp; 🍄 MARIO</p></div>
+  <div class="heroEmoji">🍄</div>
 </div>
-<div id="bloqueCompte" style="display:none;background:#25D366;color:white;padding:20px;border-radius:15px;margin-top:10px;text-align:center">
+
+<div class="rowBtns">
+  <button onclick="toggleMusique()" id="btnMusique" class="btnGhost">🎵 MUSIQUE : ON</button>
+  <button onclick="musiqueSuivante()" class="btnGhost">⏭️ MUSIQUE</button>
+  <button onclick="toggleAide()" class="btnGhost">❓ AIDE</button>
+</div>
+
+<div id="aide" style="display:none" class="card aideCard">
+<b>COMMENT JOUER - MODE MARIO :</b><br>1. Crée ton compte<br>2. Mettre le code de votre compte<br>3. Va sur <b>💳 DÉPÔT</b> en bas<br>4. Choisis ta mise : 300 à 20000<br>5. Paie MTN MoMo au <b id="numAide">+242 TON NOUVEAU NUMERO</b><br>6. Fais capture<br>7. Reçois TON code<br>8. Tape TON code = Solde Général + Mise auto !<br>9. Saute 8 obstacles MARIO = 1 niveau<br>🍄 Goomba - 🐢 Koopa - 🟩 Tuyau - 🪴 Piranha - 🧱 Brique - ❓ Bloc ? - 🕳️ Trou - 🔥 Feu - 🐲 Bowser<br>10. 🎲 <b>OBSTACLES IMPRÉVISIBLES !</b><br>11. ❤️❤️ <b>2 VIES !</b><br>12. Sur la page JEU, <b>🔁 JOUER AVEC MON SOLDE</b><br>13. RETRAIT Niveau 2-5, 1050 à 75000 FCFA
+</div>
+
+<div id="bloqueCompte" class="card cardGreen" style="display:none;text-align:center">
 <h3 style="margin:0">🔒 Mettre le code de votre compte</h3>
 <p style="margin:8px 0 0 0;font-size:14px;opacity:0.9">Mets ton code pour débloquer ton compte</p>
 </div>
 
 <!-- PAGE ACCUEIL -->
 <div id="pageAccueil" class="page">
-<div id="inscription" style="background:white;padding:20px;border-radius:15px;margin-bottom:10px">
-<h3>📝 CRÉE TON COMPTE MY RUN MARIO</h3>
-<input id="nomJoueur" placeholder="Ton nom" style="padding:12px;width:85%;border-radius:10px;border:1px solid #ccc;text-align:center"><br><br>
-<input id="numJoueur" placeholder="Ton numéro MTN" style="padding:12px;width:85%;border-radius:10px;border:1px solid #ccc;text-align:center"><br><br>
-<div style="background:#25D366;color:white;padding:15px;border-radius:15px;margin-top:5px">
+<div id="inscription" class="card">
+<h3 class="cardTitle">📝 CRÉE TON COMPTE</h3>
+<p class="cardSub">MY RUN MARIO - 30 secondes</p>
+<input id="nomJoueur" placeholder="Ton nom" class="input"><br>
+<input id="numJoueur" placeholder="Ton numéro MTN" class="input"><br>
+<div class="cardGreen innerCode">
 <p style="margin:0 0 10px 0;font-weight:bold">Mettre le code de votre compte</p>
-<input id="mdpJoueur" type="password" placeholder="Ton code" style="padding:12px;width:70%;border-radius:10px;border:none;text-align:center;font-size:20px;font-weight:bold">
-</div><br>
-<button onclick="inscrire()" style="background:#25D366;color:white;padding:15px;font-size:18px">✅ S'INSCRIRE À MY RUN</button>
+<input id="mdpJoueur" type="password" placeholder="Ton code" class="inputCode">
+</div>
+<button onclick="inscrire()" class="btnPrimary">✅ S'INSCRIRE À MY RUN</button>
 <p id="msgInscription"></p>
 </div>
-<div id="boxLogin" style="display:none;background:#25D366;color:white;padding:20px;border-radius:15px;margin-bottom:10px;text-align:center">
+<div id="boxLogin" class="card cardGreen" style="display:none;text-align:center">
 <h3 style="margin:0">👋 RE-BONJOUR <span id="nomLogin"></span> !</h3>
 <p style="font-size:14px;opacity:0.9">Numéro : <b id="numLogin"></b> | Solde : <b id="soldeLogin">0 FCFA</b></p>
 <p style="font-weight:bold;font-size:16px;margin:15px 0 10px 0">Mettre le code de votre compte</p>
-<input id="mdpLogin" type="password" placeholder="Ton code" style="padding:12px;width:70%;border-radius:10px;border:none;text-align:center;font-size:20px;font-weight:bold">
+<input id="mdpLogin" type="password" placeholder="Ton code" class="inputCode">
 <br><br>
-<button onclick="seConnecter()" style="background:white;color:#25D366;padding:15px;font-size:18px;width:90%">✅ VALIDER MON CODE</button><br>
-<button onclick="changerCompte()" style="background:rgba(255,255,255,0.2);color:white;padding:10px;margin-top:5px;border:1px solid white">🔄 Ce n'est pas moi, créer un autre compte</button>
+<button onclick="seConnecter()" class="btnWhite">✅ VALIDER MON CODE</button><br>
+<button onclick="changerCompte()" class="btnGhostWhite">🔄 Ce n'est pas moi, créer un autre compte</button>
 <p id="msgLogin"></p>
 </div>
-<div id="connexion" style="display:none;background:#FFCC00;padding:20px;border-radius:15px;margin-bottom:10px">
-<h3>👋 BONJOUR <span id="nomAffiche"></span> !</h3><p>Tu es connecté à MY RUN MARIO ! Solde Général sauvegardé : <b id="soldeConnecte">0 FCFA</b></p>
-<p style="font-size:12px">🍄 Mode Mario - ❤️❤️ 2 VIES - 🎲 Imprévisible - ✅ Code fini, tableau de mise en principal !</p>
-<button onclick="seDeconnecter()" style="background:white;color:black;padding:10px">🚪 Se déconnecter (garder mon solde)</button>
-<br><br><button onclick="allerPage('depot')" style="background:#25D366;color:white;padding:15px;width:90%;font-size:17px">💳 ALLER FAIRE UN DÉPÔT →</button>
+<div id="connexion" class="card cardYellow" style="display:none">
+<h3>👋 BONJOUR <span id="nomAffiche"></span> !</h3><p>Tu es connecté à MY RUN MARIO ! Solde Général : <b id="soldeConnecte">0 FCFA</b></p>
+<p style="font-size:12px">🍄 Mode Mario - ❤️❤️ 2 VIES - 🎲 Imprévisible</p>
+<button onclick="seDeconnecter()" class="btnWhite">🚪 Se déconnecter</button>
+<br><br><button onclick="allerPage('depot')" class="btnPrimary">💳 ALLER FAIRE UN DÉPÔT →</button>
 </div>
-<div id="liveJoueurs" style="background:#111;color:white;padding:15px;border-radius:15px;margin-top:15px;text-align:left">
-<h3 style="text-align:center;color:#FFCC00">🔴 EN DIRECT - Les autres joueurs MARIO</h3>
+<div class="card cardDark">
+<h3 style="text-align:center;color:#FFCC00;margin-top:0">🔴 EN DIRECT - Les autres joueurs</h3>
 <div id="listeJoueurs"></div>
 <p style="text-align:center;font-size:12px;color:#aaa">👥 <span id="nbJoueurs">247</span> joueurs en ligne</p>
 </div>
@@ -63,81 +79,84 @@
 
 <!-- PAGE DEPOT -->
 <div id="pageDepot" class="page" style="display:none">
-<div id="paywall" style="background:#FFCC00;color:black;padding:20px;border-radius:15px">
-<h3>💳 DÉPÔT MTN MoMo → MY RUN</h3>
-<p style="font-size:13px">✅ Code compte fini ! Maintenant choisis ta mise, c'est l'étape principale !</p>
-<input id="num" placeholder="Ton numéro MTN MoMo" style="padding:12px;width:85%;border-radius:10px;border:none;text-align:center">
-<br><br><button onclick="ouvrirMises()" style="background:black;color:#FFCC00;padding:15px;font-size:18px">💸 PAYER À MY RUN</button>
-<div id="zoneMises" style="display:none;background:white;color:black;padding:15px;border-radius:15px;margin-top:10px">
-<p><b>💰 Choisis ta mise :</b><br>Minimum <b>300 FCFA</b> - Maximum <b>20000 FCFA</b></p>
-<button onclick="changerMise(-500)" style="background:#ff3333;color:white">-500</button>
-<button onclick="changerMise(-100)" style="background:#ff9999;color:black">-100</button>
-<input id="inputMise" type="number" value="300" min="300" max="20000" step="100" oninput="taperMise()" style="padding:15px;width:100px;border-radius:10px;border:2px solid #FFCC00;text-align:center;font-size:20px;font-weight:bold">
-<button onclick="changerMise(100)" style="background:#25D366;color:white">+100</button>
-<button onclick="changerMise(500)" style="background:#25D366;color:white">+500</button>
+<div id="paywall" class="card cardYellow">
+<h3 class="cardTitle">💳 DÉPÔT MTN MoMo</h3>
+<p class="cardSub">Choisis ta mise, paie, reçois ton code, ton solde augmente tout seul !</p>
+<input id="num" placeholder="Ton numéro MTN MoMo" class="input">
+<br><button onclick="ouvrirMises()" class="btnDark">💸 PAYER À MY RUN</button>
+<div id="zoneMises" style="display:none" class="card innerWhite">
+<p><b>💰 Choisis ta mise :</b><br><small>Minimum <b>300 FCFA</b> - Maximum <b>20000 FCFA</b></small></p>
+<div class="stepper">
+<button onclick="changerMise(-500)" class="btnRed">-500</button>
+<button onclick="changerMise(-100)" class="btnLight">-100</button>
+<input id="inputMise" type="number" value="300" min="300" max="20000" step="100" oninput="taperMise()" class="inputMise">
+<button onclick="changerMise(100)" class="btnGreen">+100</button>
+<button onclick="changerMise(500)" class="btnGreen">+500</button>
+</div>
+<input id="sliderMise" type="range" min="300" max="20000" step="100" value="300" oninput="sliderMise()" style="width:100%">
+<p id="miseChoisie" class="pillYellow"><b>Tu as choisi : 300 FCFA<br>Tu vas gagner 150 FCFA par niveau !</b></p>
+<button onclick="ouvrirDepot()" class="btnDark">💸 FAIRE MON DÉPÔT DE <span id="btnMiseTexte">300</span> FCFA</button>
 <br><br>
-<input id="sliderMise" type="range" min="300" max="20000" step="100" value="300" oninput="sliderMise()" style="width:90%">
-<p id="miseChoisie" style="background:#FFCC00;padding:10px;border-radius:10px"><b>Tu as choisi : 300 FCFA<br>Tu vas gagner 150 FCFA par niveau !</b></p>
-<button onclick="ouvrirDepot()" style="background:black;color:#FFCC00;padding:15px;font-size:18px">💸 FAIRE MON DÉPÔT DE <span id="btnMiseTexte">300</span> FCFA</button>
-<br><br>
-<button onclick="demanderCodeWhatsApp()" style="background:#25D366;color:white;padding:15px;font-size:18px;width:90%">📲 DEMANDE DE CODE SUR WHATSAPP</button>
-<br><br><button onclick="afficherZoneCode()" style="background:white;color:black;padding:12px;font-size:15px;width:90%">🔑 J'AI DÉJÀ MON CODE, LE METTRE</button>
+<button onclick="demanderCodeWhatsApp()" class="btnPrimary">📲 DEMANDE DE CODE SUR WHATSAPP</button>
+<br><br><button onclick="afficherZoneCode()" class="btnGhost">🔑 J'AI DÉJÀ MON CODE, LE METTRE</button>
 </div>
 <p id="msg"></p>
 </div>
-<div id="popupDepot" style="display:none;background:white;padding:20px;border-radius:15px;border:3px solid #FFCC00;margin-top:10px">
+<div id="popupDepot" class="card" style="display:none;border:2px solid #FFCC00">
 <h3>💳 DÉPÔT MTN MoMo → MY RUN</h3><p id="depotDetail"></p>
 <p>MTN MoMo : <b id="mtnSolde">- - -</b> → MY RUN : <b id="myrunSolde">0 FCFA</b></p>
 <p><b>1. Paie sur MTN MoMo au : <span class="numBusiness">+242 TON NOUVEAU NUMERO</span></b><br><b>2. Fais capture de ton paiement</b><br><b>3. Envoie ta capture ici :</b></p>
-<input type="file" id="captureInput" accept="image/*" style="padding:12px;width:85%;border-radius:10px;border:1px solid #ccc;text-align:center">
+<input type="file" id="captureInput" accept="image/*" class="input">
 <br><img id="previewCapture" style="max-width:90%;border-radius:10px;margin-top:10px;display:none"><br>
-<br><button onclick="envoyerCapture()" style="background:#25D366;color:white;padding:15px">📸 ENVOYER MA CAPTURE</button>
-<br><button onclick="fermerDepot()">❌ Annuler</button>
+<br><button onclick="envoyerCapture()" class="btnPrimary">📸 ENVOYER MA CAPTURE</button>
+<br><button onclick="fermerDepot()" class="btnGhost">❌ Annuler</button>
 <p id="depotMsg"></p>
 </div>
-<div id="attenteVerif" style="display:none;background:white;padding:20px;border-radius:15px;margin-top:10px;text-align:center">
+<div id="attenteVerif" class="card" style="display:none;text-align:center">
 <h3>⏳ VÉRIFICATION EN COURS...</h3><p>Ton paiement est vérifié par MY RUN. Tu vas recevoir TON code unique sur WhatsApp.</p>
 <div style="font-size:50px;font-weight:bold;color:#FFCC00" id="timerVerif">05:00</div>
-<div style="background:#eee;height:15px;border-radius:10px;overflow:hidden"><div id="barVerif" style="height:100%;width:100%;background:#25D366"></div></div>
+<div style="background:#eee;height:12px;border-radius:10px;overflow:hidden"><div id="barVerif" style="height:100%;width:100%;background:#25D366"></div></div>
 <p id="msgAttente">En attente...</p>
-<button onclick="afficherZoneCode()" style="background:white;color:black;padding:12px;margin-top:10px">🔑 J'AI DÉJÀ MON CODE</button>
+<button onclick="afficherZoneCode()" class="btnGhost">🔑 J'AI DÉJÀ MON CODE</button>
 </div>
-<div id="zoneCode" style="display:none;background:#25D366;color:white;padding:20px;border-radius:15px;margin-top:10px">
+<div id="zoneCode" class="card cardGreen" style="display:none;text-align:center">
 <h3>✅ C'EST BON !</h3><p>Mets TON code unique reçu sur WhatsApp :</p>
-<input id="codeAcces" placeholder="Ton code unique" style="padding:12px;width:70%;border-radius:10px;border:none;text-align:center;font-size:20px;font-weight:bold">
-<br><br><button onclick="verifierCode()" style="background:white;color:#25D366;padding:15px;font-size:18px">✅ VALIDER MON CODE</button><p id="msgCode"></p>
+<input id="codeAcces" placeholder="Ton code unique" class="inputCode">
+<br><br><button onclick="verifierCode()" class="btnWhite">✅ VALIDER MON CODE</button><p id="msgCode"></p>
 <p id="msgSoldeCode" style="font-size:14px;color:#FFCC00"></p>
 </div>
-<div style="background:white;padding:15px;border-radius:15px;margin-top:15px">
-<h3>💰 MON SOLDE ACTUEL</h3>
+<div class="card">
+<h3 class="cardTitle">💰 MON SOLDE ACTUEL</h3>
 <p>Solde Général : <b id="soldeDepot">0 FCFA</b></p>
-<button onclick="allerPage('solde')" style="background:#FFCC00;color:black;padding:12px;width:90%">💰 VOIR MON SOLDE →</button>
-<br><button onclick="allerPage('jeu')" style="background:#25D366;color:white;padding:12px;width:90%">🎮 ALLER JOUER →</button>
+<button onclick="allerPage('solde')" class="btnYellow">💰 VOIR MON SOLDE →</button>
+<br><button onclick="allerPage('jeu')" class="btnPrimary">🎮 ALLER JOUER →</button>
 </div>
 </div>
 
 <!-- PAGE JEU -->
 <div id="pageJeu" class="page" style="display:none">
-<div id="jouerSoldeJeu" style="background:white;padding:15px;border-radius:15px;margin-bottom:10px;border:2px solid #FFCC00">
+<div id="jouerSoldeJeu" class="card" style="border:2px solid #FFCC00">
 <h3 style="margin:0 0 8px 0">🔁 JOUER AVEC MON SOLDE</h3>
-<p style="font-size:13px;margin:0 0 8px 0">Solde Général : <b id="soldeJeu">0 FCFA</b> | Choisis combien tu mets et joue direct !</p>
-<button onclick="changerRejouerJeu(-500)" style="background:#ff3333;color:white;padding:8px">-500</button>
-<button onclick="changerRejouerJeu(-100)" style="background:#ff9999;color:black;padding:8px">-100</button>
-<input id="inputRejouerJeu" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouerJeu()" style="padding:10px;width:95px;border-radius:10px;border:2px solid #FFCC00;text-align:center;font-size:18px;font-weight:bold">
-<button onclick="changerRejouerJeu(100)" style="background:#25D366;color:white;padding:8px">+100</button>
-<button onclick="changerRejouerJeu(500)" style="background:#25D366;color:white;padding:8px">+500</button>
-<br>
-<input id="sliderRejouerJeu" type="range" min="300" max="20000" step="100" value="300" oninput="sliderRejouerJeu()" style="width:90%;margin-top:8px">
-<br>
-<button onclick="choisirToutRejouer()" style="background:#FFCC00;color:black;padding:8px">💰 TOUT METTRE</button>
-<button onclick="choisirMoitiéRejouer()" style="background:white;color:black;padding:8px">½ MOITIÉ</button>
-<p id="rejouerJeuChoisi" style="background:#FFCC00;padding:8px;border-radius:10px;font-weight:bold;font-size:14px;margin:8px 0">Tu vas jouer avec : 300 FCFA<br>Tu vas gagner 150 FCFA par niveau !</p>
-<button onclick="rejouerAvecSolde()" style="background:#FFCC00;color:black;padding:15px;width:95%;font-size:18px">🔁 JOUER AVEC MON SOLDE - 2 VIES ❤️❤️</button>
+<p style="font-size:13px;margin:0 0 10px 0;color:#666">Solde Général : <b id="soldeJeu">0 FCFA</b> | Choisis combien tu mets et joue direct !</p>
+<div class="stepper">
+<button onclick="changerRejouerJeu(-500)" class="btnRed">-500</button>
+<button onclick="changerRejouerJeu(-100)" class="btnLight">-100</button>
+<input id="inputRejouerJeu" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouerJeu()" class="inputMise">
+<button onclick="changerRejouerJeu(100)" class="btnGreen">+100</button>
+<button onclick="changerRejouerJeu(500)" class="btnGreen">+500</button>
+</div>
+<input id="sliderRejouerJeu" type="range" min="300" max="20000" step="100" value="300" oninput="sliderRejouerJeu()" style="width:100%">
+<div class="rowBtns">
+<button onclick="choisirToutRejouer()" class="btnYellow">💰 TOUT METTRE</button>
+<button onclick="choisirMoitiéRejouer()" class="btnGhost">½ MOITIÉ</button>
+</div>
+<p id="rejouerJeuChoisi" class="pillYellow">Tu vas jouer avec : 300 FCFA<br>Tu vas gagner 150 FCFA par niveau !</p>
+<button onclick="rejouerAvecSolde()" class="btnYellow" style="width:100%">🔁 JOUER AVEC MON SOLDE - 2 VIES ❤️❤️</button>
 </div>
 <div id="loading" style="display:none">Chargement... 0%<div id="bar"><div id="fill"></div></div></div>
 <div id="count">3</div>
-<div id="score" style="display:none;background:white;padding:10px;border-radius:10px">💰 Pièces: 0 | ❤️❤️ Vies: 2 | ⭐ Niveau: 1 | 🎁 Gain: 0</div>
-<div id="levelMsg" style="display:none;background:#25D366;color:white;padding:15px;border-radius:10px;margin:10px;font-size:18px;font-weight:bold"></div>
+<div id="score" class="card" style="display:none;padding:10px">💰 Pièces: 0 | ❤️❤️ Vies: 2 | ⭐ Niveau: 1 | 🎁 Gain: 0</div>
+<div id="levelMsg" class="card cardGreen" style="display:none"></div>
 <div id="game" style="display:none">
 <div class="nuage n1">☁️</div><div class="nuage n2">☁️</div><div class="nuage n3">☁️</div>
 <div class="mario-decor">🧱 ❓ 🧱 ❓ 🧱 🏰 🧱 ❓ 🧱</div>
@@ -181,39 +200,40 @@
 </div>
 </div>
 <br>
-<button onclick="jump()" style="background:#E52521;color:white;padding:15px 30px;font-size:20px">🍄 SAUTER ⬆️</button>
-<p style="font-size:13px">👆 Saute bien haut et au bon moment ! Si tu sautes trop tard ou trop bas, tu te prends l'obstacle !</p>
+<button onclick="jump()" class="btnJump">🍄 SAUTER ⬆️</button>
+<p style="font-size:13px;color:#666">👆 Saute bien haut et au bon moment ! Si tu sautes trop tard ou trop bas, tu te prends l'obstacle !</p>
 </div>
 
 <!-- PAGE SOLDE -->
 <div id="pageSolde" class="page" style="display:none">
-<div id="zoneSolde" style="background:white;padding:20px;border-radius:15px;margin-top:15px">
-<h3>💰 MON SOLDE MY RUN MARIO - SAUVEGARDÉ 💾</h3>
-<p>Solde Général : <b id="soldeAffiche">0 FCFA</b> | Gain du niveau : <b id="gainAffiche">0 FCFA</b> | Total : <b id="totalAffiche">0 FCFA</b></p>
-<p style="font-size:13px;background:#E8F5E9;padding:10px;border-radius:10px">🔁 <b>FUSION AUTOMATIQUE</b><br>Ton gain part tout seul dans ton Solde Général !<br>💰 <b>CODE = SOLDE + MISE</b><br>🍄 <b>MODE MARIO - ❤️❤️ 2 VIES</b></p>
-<div id="blocRejouer" style="display:none;background:#FFF8DC;padding:12px;border-radius:10px;margin-top:10px;border:2px dashed #FFCC00">
-<p><b>😢 TU ES MORT - 🔁 REJOUER - Choisis combien tu mets :</b></p>
-<button onclick="changerRejouer(-500)" style="background:#ff3333;color:white">-500</button>
-<button onclick="changerRejouer(-100)" style="background:#ff9999;color:black">-100</button>
-<input id="inputRejouer" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouer()" style="padding:12px;width:110px;border-radius:10px;border:2px solid #FFCC00;text-align:center;font-size:20px;font-weight:bold">
-<button onclick="changerRejouer(100)" style="background:#25D366;color:white">+100</button>
-<button onclick="changerRejouer(500)" style="background:#25D366;color:white">+500</button>
-<br><br>
-<input id="sliderRejouer" type="range" min="300" max="20000" step="100" value="300" oninput="sliderRejouer()" style="width:90%">
-<br>
-<button onclick="choisirToutRejouer()" style="background:#FFCC00;color:black;padding:10px">💰 TOUT METTRE</button>
-<button onclick="choisirMoitiéRejouer()" style="background:white;color:black;padding:10px">½ MOITIÉ</button>
-<p id="rejouerChoisi" style="background:#FFCC00;padding:10px;border-radius:10px;font-weight:bold">Tu vas rejouer avec : 300 FCFA<br>Tu vas gagner 150 FCFA par niveau !<br>Il te restera : 0 FCFA en Solde Général</p>
-<button onclick="rejouerAvecSolde()" style="background:#FFCC00;color:black;padding:15px;width:90%;font-size:17px">🔁 REJOUER AVEC MON SOLDE GÉNÉRAL - 2 VIES ❤️❤️</button><br>
+<div id="zoneSolde" class="card">
+<div class="soldeTop"><span>Solde Général</span><b id="soldeAffiche">0 FCFA</b></div>
+<div class="soldeGrid"><div><small>Gain niveau</small><b id="gainAffiche">0 FCFA</b></div><div><small>Total</small><b id="totalAffiche">0 FCFA</b></div></div>
+<p class="pillGreen">🔁 <b>FUSION AUTOMATIQUE</b> - Ton gain part tout seul dans ton Solde Général ! &nbsp; 💰 <b>CODE = SOLDE + MISE</b></p>
+<div id="blocRejouer" style="display:none" class="card innerWhite">
+<p><b>😢 TU ES MORT - 🔁 REJOUER :</b></p>
+<div class="stepper">
+<button onclick="changerRejouer(-500)" class="btnRed">-500</button>
+<button onclick="changerRejouer(-100)" class="btnLight">-100</button>
+<input id="inputRejouer" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouer()" class="inputMise">
+<button onclick="changerRejouer(100)" class="btnGreen">+100</button>
+<button onclick="changerRejouer(500)" class="btnGreen">+500</button>
 </div>
-<p id="msgMortSolde" style="display:none;background:#ffe0e0;padding:10px;border-radius:10px;font-size:14px">😢 Tu es mort, choisis ton montant ci-dessus pour rejouer !</p>
-<button onclick="allerPage('depot')" style="background:#111;color:white;padding:12px;width:90%;font-size:16px">💳 FAIRE UN NOUVEAU DÉPÔT →</button><br>
-<button onclick="retirerSolde()" style="background:#25D366;color:white;padding:15px;width:90%;font-size:17px">💰 RETIRER LA SOMME CHOISIE (Min 1050)</button>
-<div style="background:#FFF8DC;padding:12px;border-radius:10px;margin-top:10px">
+<input id="sliderRejouer" type="range" min="300" max="20000" step="100" value="300" oninput="sliderRejouer()" style="width:100%">
+<div class="rowBtns"><button onclick="choisirToutRejouer()" class="btnYellow">💰 TOUT METTRE</button><button onclick="choisirMoitiéRejouer()" class="btnGhost">½ MOITIÉ</button></div>
+<p id="rejouerChoisi" class="pillYellow">Tu vas rejouer avec : 300 FCFA<br>Tu vas gagner 150 FCFA par niveau !</p>
+<button onclick="rejouerAvecSolde()" class="btnYellow" style="width:100%">🔁 REJOUER AVEC MON SOLDE - 2 VIES ❤️❤️</button>
+</div>
+<p id="msgMortSolde" style="display:none" class="pillRed">😢 Tu es mort, choisis ton montant ci-dessus pour rejouer !</p>
+<button onclick="allerPage('depot')" class="btnDark">💳 FAIRE UN NOUVEAU DÉPÔT →</button><br>
+<button onclick="retirerSolde()" class="btnPrimary">💰 RETIRER LA SOMME CHOISIE (Min 1050)</button>
+<div class="card innerWhite">
 <p><b>💰 Retrait libre - Tu choisis ta somme :</b></p>
-<input id="inputRetraitSolde" type="number" value="1050" min="1050" step="50" oninput="taperRetraitSolde()" style="padding:12px;width:120px;border-radius:10px;border:2px solid #25D366;text-align:center;font-size:18px;font-weight:bold">
-<button onclick="changerRetraitSolde(100)" style="background:#25D366;color:white">+100</button>
-<button onclick="changerRetraitSolde(500)" style="background:#25D366;color:white">+500</button>
+<div class="stepper">
+<input id="inputRetraitSolde" type="number" value="1050" min="1050" step="50" oninput="taperRetraitSolde()" class="inputMise">
+<button onclick="changerRetraitSolde(100)" class="btnGreen">+100</button>
+<button onclick="changerRetraitSolde(500)" class="btnGreen">+500</button>
+</div>
 <p id="retraitSoldeChoisi" style="font-size:13px"></p>
 </div>
 <p id="msgSolde" style="font-size:14px"></p>
@@ -222,60 +242,81 @@
 
 <!-- PAGE RETRAIT -->
 <div id="pageRetrait" class="page" style="display:none">
-<div id="retrait" style="background:#25D366;color:white;padding:20px;border-radius:15px;margin-top:10px">
+<div id="retrait" class="card cardGreen">
 <h3>🎉 RETRAIT DISPONIBLE !</h3><p id="gainFinal"></p>
 <p style="font-size:13px">Retrait de 1050 FCFA à 75000 FCFA - Niveau 2, 3, 4 et 5 - À partir du Niveau 3, TU CHOISIS ta somme !</p>
-<button onclick="ouvrirRetrait()" style="background:white;color:#25D366;padding:15px">💰 RETIRER</button>
-<div id="popupRetrait" style="display:none;background:white;color:black;padding:15px;border-radius:10px;margin-top:10px">
+<button onclick="ouvrirRetrait()" class="btnWhite">💰 RETIRER</button>
+<div id="popupRetrait" style="display:none" class="card innerWhite">
 <p id="retraitDetail"></p>
-<div id="zoneChoixRetrait" style="background:#FFF8DC;padding:12px;border-radius:10px;margin-top:10px">
+<div class="card innerWhite" style="background:#FFF8DC">
 <p><b>💰 Combien tu veux retirer ?</b></p>
-<button onclick="changerRetrait(-500)" style="background:#ff3333;color:white">-500</button>
-<button onclick="changerRetrait(-100)" style="background:#ff9999;color:black">-100</button>
-<input id="inputRetrait" type="number" value="1050" min="1050" max="75000" step="50" oninput="taperRetrait()" style="padding:12px;width:110px;border-radius:10px;border:2px solid #25D366;text-align:center;font-size:20px;font-weight:bold">
-<button onclick="changerRetrait(100)" style="background:#25D366;color:white">+100</button>
-<button onclick="changerRetrait(500)" style="background:#25D366;color:white">+500</button>
-<br><br>
-<input id="sliderRetrait" type="range" min="1050" max="75000" step="50" value="1050" oninput="sliderRetrait()" style="width:90%">
-<br>
-<button onclick="choisirToutRetrait()" style="background:#FFCC00;color:black;padding:10px">💰 TOUT RETIRER</button>
-<button onclick="choisirMoitiéRetrait()" style="background:white;color:black;padding:10px">½ MOITIÉ</button>
-<p id="retraitChoisi" style="background:#FFCC00;padding:10px;border-radius:10px;font-weight:bold">Tu vas retirer : 1050 FCFA<br>Il te restera : 0 FCFA (sauvegardé)</p>
+<div class="stepper">
+<button onclick="changerRetrait(-500)" class="btnRed">-500</button>
+<button onclick="changerRetrait(-100)" class="btnLight">-100</button>
+<input id="inputRetrait" type="number" value="1050" min="1050" max="75000" step="50" oninput="taperRetrait()" class="inputMise">
+<button onclick="changerRetrait(100)" class="btnGreen">+100</button>
+<button onclick="changerRetrait(500)" class="btnGreen">+500</button>
 </div>
-<div style="background:#25D366;color:white;padding:15px;border-radius:15px;margin-top:10px">
+<input id="sliderRetrait" type="range" min="1050" max="75000" step="50" value="1050" oninput="sliderRetrait()" style="width:100%">
+<div class="rowBtns"><button onclick="choisirToutRetrait()" class="btnYellow">💰 TOUT RETIRER</button><button onclick="choisirMoitiéRetrait()" class="btnGhost">½ MOITIÉ</button></div>
+<p id="retraitChoisi" class="pillYellow">Tu vas retirer : 1050 FCFA<br>Il te restera : 0 FCFA (sauvegardé)</p>
+</div>
+<div class="cardGreen innerCode">
 <p style="margin:0 0 10px 0;font-weight:bold">Mettre le code de votre compte</p>
-<input id="pinRetrait" type="password" placeholder="Ton code" style="padding:12px;width:70%;border-radius:10px;border:none;text-align:center;font-size:20px;font-weight:bold">
+<input id="pinRetrait" type="password" placeholder="Ton code" class="inputCode">
 </div>
-<br><button onclick="confirmerRetrait()" style="background:#25D366;color:white;padding:15px">✅ CONFIRMER MON RETRAIT</button><p id="retraitMsg"></p>
+<br><button onclick="confirmerRetrait()" class="btnPrimary">✅ CONFIRMER MON RETRAIT</button><p id="retraitMsg"></p>
 </div></div>
-<button onclick="allerPage('solde')" style="background:#FFCC00;color:black;padding:12px;width:90%">⬅️ RETOUR AU SOLDE</button>
+<button onclick="allerPage('solde')" class="btnYellow">⬅️ RETOUR AU SOLDE</button>
 </div>
+</div><!-- /wrap -->
 
-<!-- BARRE DE NAVIGATION -->
-<div id="navApp" style="position:fixed;bottom:0;left:0;width:100%;background:#111;color:white;display:flex;justify-content:space-around;align-items:center;padding:8px 0 12px 0;z-index:100;border-top:3px solid #FFCC00;box-shadow:0 -3px 10px rgba(0,0,0,0.3)">
-<button onclick="retourPage()" style="background:#FFCC00;color:black;padding:10px 12px;font-size:18px;border-radius:50%;min-width:50px">⬅️</button>
-<button onclick="allerPage('accueil')" id="btnNavAccueil" style="background:#333;color:white;padding:8px 10px;font-size:13px">🏠<br>Accueil</button>
-<button onclick="allerPage('jeu')" id="btnNavJeu" style="background:#333;color:white;padding:8px 10px;font-size:13px">🎮<br>Jeu</button>
-<button onclick="allerPage('solde')" id="btnNavSolde" style="background:#333;color:white;padding:8px 10px;font-size:13px">💰<br>Solde</button>
-<button onclick="allerPage('depot')" id="btnNavDepot" style="background:#333;color:white;padding:8px 10px;font-size:13px">💳<br>Dépôt</button>
-</div>
-<div style="height:75px"></div>
-<div id="pageInfo" style="position:fixed;bottom:68px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.7);color:white;padding:4px 12px;border-radius:15px;font-size:12px;z-index:99">📄 Page : <b id="nomPageActuelle">Accueil</b> | ⬅️ Retour = page d'avant</div>
+<!-- BARRE DE NAVIGATION PROPRE -->
+<nav id="navApp">
+<button onclick="retourPage()" class="navBack">⬅️</button>
+<button onclick="allerPage('accueil')" id="btnNavAccueil" class="navItem">🏠<span>Accueil</span></button>
+<button onclick="allerPage('jeu')" id="btnNavJeu" class="navItem">🎮<span>Jeu</span></button>
+<button onclick="allerPage('solde')" id="btnNavSolde" class="navItem">💰<span>Solde</span></button>
+<button onclick="allerPage('depot')" id="btnNavDepot" class="navItem">💳<span>Dépôt</span></button>
+</nav>
+<div id="pageInfo">📄 <b id="nomPageActuelle">Accueil</b> &nbsp;|&nbsp; ⬅️ Retour = page d'avant</div>
 
 <audio id="musiqueFond" loop><source src="https://cdn.pixabay.com/audio/2024/02/14/audio_3c2c3a5a7f.mp3" type="audio/mpeg"></audio>
 <audio id="vagues" loop><source src="https://cdn.pixabay.com/audio/2022/03/10/audio_1c2b8e8b3d.mp3" type="audio/mpeg"></audio>
 <style>
-body{text-align:center;font-family:Arial;background:#5C94FC;margin:0;padding:10px;padding-bottom:80px}
-.titre{font-size:38px;color:white;text-shadow:3px 3px 0 #E52521}
-.page{animation:pageIn 0.25s ease}
-@keyframes pageIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
-#game{width:100%;height:300px;background:linear-gradient(#5C94FC 0%,#5C94FC 55%,#C84C0C 55%,#C84C0C 65%,#8B4513 65%,#8B4513 100%);position:relative;overflow:hidden}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:#EEF2F7;color:#0F1B2D;padding-bottom:110px}
+.topbar{position:sticky;top:0;z-index:50;background:#0F1B2D;color:white;display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
+.logo{font-size:18px;letter-spacing:.3px}.logo span{color:#FFCC00;font-size:13px}
+.topSolde{background:#1B2F4A;padding:7px 12px;border-radius:12px;text-align:right;line-height:1}.topSolde b{font-size:15px}.topSolde small{display:block;font-size:10px;color:#9FB0C6}
+.wrap{max-width:520px;margin:0 auto;padding:12px}
+.hero{background:linear-gradient(135deg,#FFCC00,#FF9A00);border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center;color:#111}
+.hero h2{margin:0;font-size:22px;line-height:1.15}.hero h2 span{font-size:16px}.hero p{margin:8px 0 0;font-size:12px;opacity:.8}
+.heroEmoji{font-size:48px}
+.rowBtns{display:flex;gap:8px;margin:12px 0}.rowBtns>*{flex:1}
+.card{background:white;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 6px 20px rgba(15,27,45,.07)}
+.cardTitle{margin:0 0 4px;font-size:18px}.cardSub{margin:0 0 12px;color:#6B7A90;font-size:13px}
+.cardGreen{background:#25D366;color:white}.cardYellow{background:#FFCC00;color:#111}.cardDark{background:#111;color:white}
+.innerWhite{background:#F7F8FA;border:1px solid #E6EAF0}.innerCode{background:#25D366;color:white;border-radius:14px;padding:14px}
+.aideCard{line-height:1.7;font-size:14px}
+.input{width:100%;padding:13px 12px;border:1.5px solid #E2E8F0;border-radius:12px;text-align:center;font-size:15px;margin-bottom:10px;background:#F8FAFC}
+.inputCode{width:70%;padding:12px;border:none;border-radius:10px;text-align:center;font-size:20px;font-weight:bold}
+.inputMise{width:90px;padding:11px;border:2px solid #FFCC00;border-radius:10px;text-align:center;font-size:18px;font-weight:bold}
+button{border:none;border-radius:12px;padding:12px 10px;font-size:15px;font-weight:700;cursor:pointer}
+button:active{transform:scale(.97)}
+.btnPrimary{background:#25D366;color:white;width:100%}.btnWhite{background:white;color:#25D366;width:90%}.btnYellow{background:#FFCC00;color:#111;width:100%}.btnDark{background:#111;color:#FFCC00;width:100%}
+.btnGhost{background:white;color:#111;border:1.5px solid #E2E8F0;width:100%}.btnGhostWhite{background:rgba(255,255,255,.2);color:white;border:1px solid white}
+.btnGreen{background:#25D366;color:white}.btnRed{background:#FF3B30;color:white}.btnLight{background:#FFE8E8;color:#111}
+.stepper{display:flex;gap:6px;align-items:center;justify-content:center;margin:10px 0}.stepper button{padding:10px 8px;flex:1}
+.pillYellow{background:#FFCC00;padding:10px;border-radius:12px;font-weight:bold;font-size:14px;text-align:center}.pillGreen{background:#E8F5E9;padding:10px;border-radius:12px;font-size:13px}.pillRed{background:#FFE0E0;padding:10px;border-radius:12px;font-size:14px}
+.soldeTop{display:flex;justify-content:space-between;align-items:center;background:#0F1B2D;color:white;padding:14px;border-radius:14px}.soldeTop b{font-size:22px}
+.soldeGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.soldeGrid>div{background:#F7F8FA;padding:12px;border-radius:12px}.soldeGrid small{display:block;color:#6B7A90}.soldeGrid b{font-size:16px}
+.btnJump{background:#E52521;color:white;padding:16px 30px;font-size:20px;width:100%;border-radius:14px}
+#game{width:100%;height:300px;background:linear-gradient(#5C94FC 0%,#5C94FC 55%,#C84C0C 55%,#C84C0C 65%,#8B4513 65%,#8B4513 100%);position:relative;overflow:hidden;border-radius:18px}
 .mario-decor{position:absolute;top:60px;left:0;width:100%;font-size:28px;white-space:nowrap;z-index:2}
 .mario-sol{position:absolute;bottom:55px;left:0;width:100%;font-size:18px;white-space:nowrap;z-index:1}
 .nuage{position:absolute;font-size:38px;z-index:3;will-change:transform;animation:nuageMove linear infinite}
-.n1{top:5px;animation-duration:22s}
-.n2{top:20px;animation-duration:30s;font-size:30px}
-.n3{top:0px;animation-duration:38s;font-size:45px}
+.n1{top:5px;animation-duration:22s}.n2{top:20px;animation-duration:30s;font-size:30px}.n3{top:0px;animation-duration:38s;font-size:45px}
 @keyframes nuageMove{from{transform:translateX(110vw)}to{transform:translateX(-90px)}}
 #player{position:absolute;bottom:70px;left:20px;font-size:55px;z-index:10;width:60px;height:65px;will-change:transform}
 #playerBody{position:absolute;top:0;left:0;width:100%;text-align:center;animation:cours 0.32s infinite}
@@ -283,24 +324,17 @@ body{text-align:center;font-family:Arial;background:#5C94FC;margin:0;padding:10p
 #player.enlair #playerBody{animation:sautAir 0.5s ease-out forwards}
 @keyframes sautAir{0%{transform:translateY(0) rotate(-8deg) scale(1.05)}50%{transform:translateY(-10px) rotate(6deg) scale(1.1)}100%{transform:translateY(0) rotate(0deg)}}
 #ombre{position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);width:45px;height:8px;background:rgba(0,0,0,0.3);border-radius:50%}
-#bar{width:80%;height:20px;background:white;margin:10px auto;border-radius:10px;overflow:hidden}
-#fill{height:100%;width:0%;background:#FFCC00}
-#count{font-size:80px;font-weight:bold;color:#FFCC00;display:none}
-button{padding:12px 15px;border-radius:10px;border:none;background:#FFCC00;color:black;font-size:16px;margin:5px}
-button:active{transform:scale(0.96)}
+#bar{width:80%;height:20px;background:white;margin:10px auto;border-radius:10px;overflow:hidden}#fill{height:100%;width:0%;background:#FFCC00}
+#count{font-size:80px;font-weight:bold;color:#FFCC00;display:none;text-align:center}
 .obstacle{position:absolute;bottom:65px;font-size:48px;z-index:5;will-change:transform;filter:drop-shadow(2px 2px 2px rgba(0,0,0,0.4))}
-.obstacle.tuyau{font-size:58px;bottom:60px}
-.obstacle.goomba{font-size:46px}
-.obstacle.koopa{font-size:46px}
-.obstacle.piranha{font-size:52px}
-.obstacle.bowser{font-size:60px}
-.obstacle.feu{font-size:46px}
-.piece{position:absolute;bottom:80px;font-size:28px;z-index:5;will-change:transform}
-.piece.risquee{font-size:34px}
-#navApp button.actif{background:#FFCC00 !important;color:black !important;font-weight:bold}
-#notifJeu{animation:notifIn 0.3s ease}
-#notifJeu2{animation:notifIn 0.3s ease}
-@keyframes notifIn{from{opacity:0;transform:translateX(-50%) translateY(-10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.obstacle.tuyau{font-size:58px;bottom:60px}.obstacle.goomba{font-size:46px}.obstacle.koopa{font-size:46px}.obstacle.piranha{font-size:52px}.obstacle.bowser{font-size:60px}.obstacle.feu{font-size:46px}
+.piece{position:absolute;bottom:80px;font-size:28px;z-index:5;will-change:transform}.piece.risquee{font-size:34px}
+#navApp{position:fixed;bottom:0;left:0;width:100%;background:white;display:flex;justify-content:space-around;align-items:center;padding:8px 6px 12px;z-index:100;border-top:1px solid #E2E8F0;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+.navItem{background:none;color:#6B7A90;font-size:20px;display:flex;flex-direction:column;align-items:center;gap:2px}.navItem span{font-size:11px}
+.navItem.actif{color:#25D366}.navBack{background:#FFCC00;color:#111;width:44px;height:44px;border-radius:50%;font-size:18px}
+#pageInfo{position:fixed;bottom:68px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.7);color:white;padding:4px 12px;border-radius:15px;font-size:12px;z-index:99}
+.page{animation:pageIn 0.25s ease}@keyframes pageIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+#notifJeu{animation:notifIn 0.3s ease}#notifJeu2{animation:notifIn 0.3s ease}@keyframes notifIn{from{opacity:0;transform:translateX(-50%) translateY(-10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
 </style>
 <script>
 let deferredPrompt=null;
@@ -314,40 +348,11 @@ document.querySelectorAll('.numBusiness').forEach(e=>e.innerText=NUMERO_AFFICHE)
 document.getElementById('numAide').innerText=NUMERO_AFFICHE;
 const API="https://myrun-g9ex.onrender.com";
 let compteDebloque=false;
-// --- ÉTAPES : QUAND UNE ÉTAPE EST FINIE, ELLE DISPARAÎT ET LA SUIVANTE DEVIENT PRINCIPALE ---
-function etapeCodeFinie(){
-  // 1. Code compte fini -> cache le bloc code, cache l'inscription, montre tableau de mise en principal
-  let b=document.getElementById('bloqueCompte'); if(b) b.style.display='none';
-  let box=document.getElementById('boxLogin'); if(box) box.style.display='none';
-  let ins=document.getElementById('inscription'); if(ins) ins.style.display='none';
-  let conn=document.getElementById('connexion'); if(conn) conn.style.display='none';
-  // Va sur Dépôt et ouvre direct le tableau de mise
-  allerPage('depot');
-  let numEl=document.getElementById('num');
-  if(numEl && numEl.value.length<9){
-    let c=JSON.parse(localStorage.getItem('myrun_compte')||"{}");
-    if(c.num) numEl.value=c.num;
-  }
-  ouvrirMises();
-  window.scrollTo({top:0});
-}
-function etapeJouerFinie(){
-  // 2. Jouer avec solde fini -> cache le bloc jouer, le jeu devient principal
-  let j=document.getElementById('jouerSoldeJeu'); if(j) j.style.display='none';
-  let lm=document.getElementById('levelMsg'); if(lm) lm.style.display='none';
-  document.getElementById('game').style.display='block';
-  document.getElementById('score').style.display='block';
-  window.scrollTo({top:0});
-}
-function montrerJouerSolde(){
-  // Quand partie finie / mort / recommencer -> on re-montre le bloc jouer
-  let j=document.getElementById('jouerSoldeJeu'); if(j) j.style.display='block';
-  let lm=document.getElementById('levelMsg'); if(lm) lm.style.display='block';
-}
 function majBloqueCompte(){
   let b=document.getElementById('bloqueCompte');
   if(b) b.style.display = compteDebloque ? 'none' : 'block';
 }
+function majSoldeTop(){ let t=document.getElementById('soldeTop'); if(t) t.textContent = compteDebloque ? (soldeMyRun+gain)+' FCFA' : '🔒 Bloqué'; }
 function verifierAccesCompte(){
   if(compteDebloque) return true;
   majBloqueCompte();
@@ -485,7 +490,7 @@ function chargerCompteAuDemarrage(){
   try{
     let c=JSON.parse(localStorage.getItem('myrun_compte')||"null");
     compteDebloque=false;
-    majBloqueCompte();
+    majBloqueCompte(); majSoldeTop();
     if(c){
       soldeMyRun=0;
       gain=0;
@@ -499,15 +504,12 @@ function inscrire(){
   if(nom.length<2){document.getElementById('msgInscription').innerHTML='❌ Mets ton nom';return}
   if(num.length<9){document.getElementById('msgInscription').innerHTML='❌ Mets ton numéro MTN';return}
   if(mdp.length<4){document.getElementById('msgInscription').innerHTML='🔒 Mettre le code de votre compte';return}
-  compteDebloque=true; majBloqueCompte();
-  localStorage.setItem('myrun_compte',JSON.stringify({nom:nom,num:num,mdp:mdp,solde:soldeMyRun,gain:0,total:soldeMyRun})); localStorage.setItem('myrun_mdp',mdp);
-  document.getElementById('nomAffiche').innerHTML=nom; document.getElementById('soldeConnecte').innerText=soldeMyRun+' FCFA'; document.getElementById('num').value=num; notifAnim('✅ Bienvenue '+nom+' ! Code fini, tableau de mise en principal !','#25D366'); sauvegarderMaintenant();
-  // ÉTAPE CODE FINIE -> TABLEAU DE MISE EN PRINCIPAL
-  etapeCodeFinie();
+  compteDebloque=true; majBloqueCompte(); majSoldeTop();
+  localStorage.setItem('myrun_compte',JSON.stringify({nom:nom,num:num,mdp:mdp,solde:soldeMyRun,gain:0,total:soldeMyRun})); localStorage.setItem('myrun_mdp',mdp); document.getElementById('inscription').style.display='none'; document.getElementById('connexion').style.display='block'; document.getElementById('nomAffiche').innerHTML=nom; document.getElementById('soldeConnecte').innerText=soldeMyRun+' FCFA'; document.getElementById('num').value=num; notifAnim('✅ Bienvenue '+nom+' !','#25D366'); sauvegarderMaintenant();
 }
 function seConnecter(){
   let mdp=document.getElementById('mdpLogin').value; let c=JSON.parse(localStorage.getItem('myrun_compte')||"{}");
-  if(!mdp || mdp.length<4){ document.getElementById('msgLogin').innerHTML='🔒 Mettre le code de votre compte'; compteDebloque=false; majBloqueCompte(); return; }
+  if(!mdp || mdp.length<4){ document.getElementById('msgLogin').innerHTML='🔒 Mettre le code de votre compte'; compteDebloque=false; majBloqueCompte(); majSoldeTop(); return; }
   if(mdp===c.mdp){
     compteDebloque=true; majBloqueCompte();
     soldeMyRun=(c.solde||0)+(c.gain||0);
@@ -515,16 +517,14 @@ function seConnecter(){
     if(last && parseInt(last)>soldeMyRun) soldeMyRun=parseInt(last);
     try{ let s=JSON.parse(localStorage.getItem('myrun_solde_'+c.num)||"null"); if(s && (s.total||0) > soldeMyRun){ soldeMyRun=s.total||0; } }catch(e){}
     gain=0;
-    document.getElementById('nomAffiche').innerText=c.nom; document.getElementById('soldeConnecte').innerText=soldeMyRun+' FCFA'; document.getElementById('num').value=c.num; majSoldeAffiche(false); majRejouerAffichage(); updateScore(); notifAnim('✅ Bon retour '+c.nom+' ! Code fini, tableau de mise en principal !','#25D366');
-    // ÉTAPE CODE FINIE -> TABLEAU DE MISE EN PRINCIPAL
-    etapeCodeFinie();
-  } else { document.getElementById('msgLogin').innerHTML='🔒 Mettre le code de votre compte'; compteDebloque=false; majBloqueCompte(); }
+    document.getElementById('boxLogin').style.display='none'; document.getElementById('connexion').style.display='block'; document.getElementById('nomAffiche').innerText=c.nom; document.getElementById('soldeConnecte').innerText=soldeMyRun+' FCFA'; document.getElementById('num').value=c.num; majSoldeAffiche(false); majRejouerAffichage(); updateScore(); majSoldeTop(); notifAnim('✅ Bon retour '+c.nom+' !','#25D366');
+  } else { document.getElementById('msgLogin').innerHTML='🔒 Mettre le code de votre compte'; compteDebloque=false; majBloqueCompte(); majSoldeTop(); }
 }
-function changerCompte(){ sauvegarderMaintenant(); compteDebloque=false; majBloqueCompte(); localStorage.removeItem('myrun_compte'); document.getElementById('boxLogin').style.display='none'; document.getElementById('inscription').style.display='block'; document.getElementById('connexion').style.display='none'; }
-function seDeconnecter(){ fusionAuto(); sauvegarderMaintenant(); compteDebloque=false; majBloqueCompte(); document.getElementById('connexion').style.display='none'; document.getElementById('boxLogin').style.display='block'; let c=JSON.parse(localStorage.getItem('myrun_compte')||"{}"); document.getElementById('nomLogin').innerText=c.nom||""; document.getElementById('soldeLogin').innerText='🔒 Bloqué'; allerPageForceAccueil(); notifAnim('🔒 Mettre le code de votre compte','#ff3333'); }
+function changerCompte(){ sauvegarderMaintenant(); compteDebloque=false; majBloqueCompte(); majSoldeTop(); localStorage.removeItem('myrun_compte'); document.getElementById('boxLogin').style.display='none'; document.getElementById('inscription').style.display='block'; document.getElementById('connexion').style.display='none'; }
+function seDeconnecter(){ fusionAuto(); sauvegarderMaintenant(); compteDebloque=false; majBloqueCompte(); majSoldeTop(); document.getElementById('connexion').style.display='none'; document.getElementById('boxLogin').style.display='block'; let c=JSON.parse(localStorage.getItem('myrun_compte')||"{}"); document.getElementById('nomLogin').innerText=c.nom||""; document.getElementById('soldeLogin').innerText='🔒 Bloqué'; allerPageForceAccueil(); notifAnim('🔒 Mettre le code de votre compte','#ff3333'); }
 function majSoldeAffiche(doSave){
-  if(!compteDebloque){ document.getElementById('soldeAffiche').textContent='🔒 Bloqué'; return; }
-  document.getElementById('soldeAffiche').textContent=soldeMyRun+' FCFA'; document.getElementById('gainAffiche').textContent=gain+' FCFA'; document.getElementById('totalAffiche').textContent=(soldeMyRun+gain)+' FCFA'; let sc=document.getElementById('soldeConnecte'); if(sc) sc.textContent=(soldeMyRun+gain)+' FCFA'; let sl=document.getElementById('soldeLogin'); if(sl) sl.textContent=(soldeMyRun+gain)+' FCFA'; let sd=document.getElementById('soldeDepot'); if(sd) sd.textContent=soldeMyRun+' FCFA'; if(doSave!==false) sauvegarderCompte(); majRejouerAffichage(); majRejouerMortAffichage(); majRejouerJeuAffichage();
+  if(!compteDebloque){ document.getElementById('soldeAffiche').textContent='🔒 Bloqué'; majSoldeTop(); return; }
+  document.getElementById('soldeAffiche').textContent=soldeMyRun+' FCFA'; document.getElementById('gainAffiche').textContent=gain+' FCFA'; document.getElementById('totalAffiche').textContent=(soldeMyRun+gain)+' FCFA'; let sc=document.getElementById('soldeConnecte'); if(sc) sc.textContent=(soldeMyRun+gain)+' FCFA'; let sl=document.getElementById('soldeLogin'); if(sl) sl.textContent=(soldeMyRun+gain)+' FCFA'; let sd=document.getElementById('soldeDepot'); if(sd) sd.textContent=soldeMyRun+' FCFA'; majSoldeTop(); if(doSave!==false) sauvegarderCompte(); majRejouerAffichage(); majRejouerMortAffichage(); majRejouerJeuAffichage();
 }
 function majRejouerAffichage(){
   let total=soldeMyRun+gain;
@@ -572,8 +572,10 @@ function rejouerAvecSolde(){
   allerPage('jeu');
   document.getElementById('retrait').style.display='none';
   document.getElementById('paywall').style.display='none';
-  // ÉTAPE JOUER FINIE -> JEU EN PRINCIPAL
-  etapeJouerFinie();
+  document.getElementById('game').style.display='block';
+  document.getElementById('score').style.display='block';
+  document.getElementById('levelMsg').style.display='block';
+  document.getElementById('levelMsg').innerHTML='🍄 Tu rejoues mode MARIO ! Mise '+mise+' FCFA - Solde Général '+soldeMyRun+' FCFA - ❤️❤️ 2 VIES ! 🎲 Obstacles imprévisibles ! Si tu perds, tu perds seulement ta mise !';
   majSoldeAffiche(); sauvegarderMaintenant();
   unlockDirect();
 }
@@ -624,7 +626,7 @@ function changerTypeObstacle(o){
 }
 let playlist=["https://cdn.pixabay.com/audio/2024/02/14/audio_3c2c3a5a7f.mp3","https://www.bensound.com/bensound-music/bensound-energy.mp3","https://www.bensound.com/bensound-music/bensound-dubstep.mp3"];
 let idxMusique=0;
-function toggleMusique(){ let a=document.getElementById('musiqueFond');let v=document.getElementById('vagues'); if(musiqueOn){musiqueOn=false;a.pause();if(v)v.pause();document.getElementById('btnMusique').innerHTML='🔇 MUSIQUE : OFF'} else{musiqueOn=true;a.play().catch(()=>{});if(v){v.volume=0.2;v.play().catch(()=>{})}document.getElementById('btnMusique').innerHTML='🎵 MUSIQUE : ON'} }
+function toggleMusique(){ let a=document.getElementById('musiqueFond');let v=document.getElementById('vagues'); if(musiqueOn){musiqueOn=false;a.pause();if(v)v.pause();document.getElementById('btnMusique').innerHTML='🎵 MUSIQUE : OFF'} else{musiqueOn=true;a.play().catch(()=>{});if(v){v.volume=0.2;v.play().catch(()=>{})}document.getElementById('btnMusique').innerHTML='🎵 MUSIQUE : ON'} }
 function musiqueSuivante(){idxMusique=(idxMusique+1)%playlist.length;let a=document.getElementById('musiqueFond');a.src=playlist[idxMusique];a.play().catch(()=>{});notifAnim('🎵 Nouvelle musique !','#25D366');}
 let notifEnCours=false;
 function notifAnim(texte,couleur){ if(notifEnCours) return; notifEnCours=true; let n=document.createElement('div');n.textContent=texte;n.style.cssText='position:fixed;top:5px;left:50%;transform:translateX(-50%);background:'+couleur+';color:white;padding:8px 12px;border-radius:20px;font-size:14px;font-weight:bold;z-index:100;text-align:center;max-width:90%';document.body.appendChild(n);setTimeout(()=>{n.remove();notifEnCours=false;},1200); }
@@ -686,8 +688,6 @@ function unlock(){
   cacherRejouer();
   allerPage('jeu');
   document.getElementById('paywall').style.display='none';document.getElementById('popupDepot').style.display='none';document.getElementById('aide').style.display='none';document.getElementById('loading').style.display='block';document.getElementById('score').style.display='block';document.getElementById('game').style.display='block';document.getElementById('levelMsg').style.display='block';document.getElementById('levelMsg').innerHTML='🍄 Code validé ! Solde Général '+soldeMyRun+' FCFA (Mise '+mise+' FCFA ajoutée) ! Monde MARIO ! Saute bien haut ! ❤️❤️ 2 VIES !';updateScore();majSoldeAffiche(false);let pp=0;let load=setInterval(()=>{pp+=20;document.getElementById('fill').style.width=pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},80);
-  // Code dépôt fini -> jeu en principal aussi
-  setTimeout(()=>{ etapeJouerFinie(); },100);
 }
 function startCount(){let n=3;let cd=document.getElementById('count');cd.style.display='block';cd.innerHTML=n;let iv=setInterval(()=>{n--;if(n>0){cd.innerHTML=n}else if(n==0){cd.innerHTML='GO !';}else{clearInterval(iv);cd.style.display='none';started=true;obstaclesSautes=0;creerObstacles();let a=document.getElementById('musiqueFond');let v=document.getElementById('vagues');if(musiqueOn){a.play().catch(()=>{});if(v){v.volume=0.2;v.play().catch(()=>{})}}}},900);}
 let playerY=0, playerV=0, enAir=false;
@@ -767,8 +767,6 @@ function recommencerJeu(){
   allerPage('accueil');
   document.getElementById('retrait').style.display='none';document.getElementById('game').style.display='none';document.getElementById('score').style.display='none';document.getElementById('levelMsg').style.display='none';
   coins=0;lives=VIES_MAX;level=1;gain=0;mise=300;miseDejaAjoutee=false;over=false;started=false;pauseJeu=false;obstaclesSautes=0;aDejaPartage=false;playerY=0;playerV=0;enAir=false;jumping=false;lastScoreText="";
-  // On re-montre le bloc jouer pour la prochaine partie
-  montrerJouerSolde();
   majSoldeAffiche(false); majRejouerAffichage(); sauvegarderMaintenant();
   notifAnim('💾 Ton solde '+soldeMyRun+' FCFA est toujours là !','#25D366');
 }
