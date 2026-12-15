@@ -18,9 +18,9 @@
 <button onclick="musiqueSuivante()" style="background:#FFCC00;color:black;padding:10px">⏭️ CHANGER MUSIQUE</button>
 <button onclick="toggleAide()" style="background:white;color:black;padding:10px">❓ AIDE</button>
 <div id="aide" style="display:none;background:white;padding:15px;border-radius:15px;text-align:left;font-size:15px;margin-top:10px;line-height:1.8">
-<b>COMMENT JOUER - MODE MARIO :</b><br>1. Crée ton compte + mets ton code de compte (mot de passe)<br>2. <b>SANS TON CODE, PAS D'ACCÈS AU COMPTE !</b> Tu dois mettre ton code pour aller sur Jeu, Solde, Dépôt.<br>3. Va sur <b>💳 DÉPÔT</b> en bas<br>4. Choisis ta mise : 300 à 20000<br>5. Paie MTN MoMo au <b id="numAide">+242 TON NOUVEAU NUMERO</b><br>6. Fais capture<br>7. Reçois TON code<br>8. Tape TON code = Solde Général + Mise auto !<br>9. Saute 8 obstacles MARIO = 1 niveau<br>🍄 Goomba - 🐢 Koopa - 🟩 Tuyau - 🪴 Piranha - 🧱 Brique - ❓ Bloc ? - 🕳️ Trou - 🔥 Feu - 🐲 Bowser<br>10. 🎲 <b>OBSTACLES IMPRÉVISIBLES !</b><br>11. ❤️❤️ <b>2 VIES !</b><br>12. Sur la page JEU, <b>🔁 JOUER AVEC MON SOLDE</b><br>13. RETRAIT Niveau 2-5, 1050 à 75000 FCFA
+<b>COMMENT JOUER - MODE MARIO :</b><br>1. Crée ton compte<br>2. <b>Mettre le code de votre compte</b><br>3. Va sur <b>💳 DÉPÔT</b> en bas<br>4. Choisis ta mise : 300 à 20000<br>5. Paie MTN MoMo au <b id="numAide">+242 TON NOUVEAU NUMERO</b><br>6. Fais capture<br>7. Reçois TON code<br>8. Tape TON code = Solde Général + Mise auto !<br>9. Saute 8 obstacles MARIO = 1 niveau<br>🍄 Goomba - 🐢 Koopa - 🟩 Tuyau - 🪴 Piranha - 🧱 Brique - ❓ Bloc ? - 🕳️ Trou - 🔥 Feu - 🐲 Bowser<br>10. 🎲 <b>OBSTACLES IMPRÉVISIBLES !</b><br>11. ❤️❤️ <b>2 VIES !</b><br>12. Sur la page JEU, <b>🔁 JOUER AVEC MON SOLDE</b><br>13. RETRAIT Niveau 2-5, 1050 à 75000 FCFA
 </div>
-<div id="bloqueCompte" style="display:none;background:#ff3333;color:white;padding:15px;border-radius:12px;margin-top:10px;font-weight:bold">🔒 COMPTE BLOQUÉ ! Mets ton code de compte d'abord pour avoir accès au Jeu, Solde, Dépôt !</div>
+<div id="bloqueCompte" style="display:none;background:#ff3333;color:white;padding:15px;border-radius:12px;margin-top:10px;font-weight:bold">🔒 Mettre le code de votre compte</div>
 
 <!-- PAGE ACCUEIL -->
 <div id="pageAccueil" class="page">
@@ -28,7 +28,7 @@
 <h3>📝 CRÉE TON COMPTE MY RUN MARIO</h3>
 <input id="nomJoueur" placeholder="Ton nom" style="padding:12px;width:85%;border-radius:10px;border:1px solid #ccc;text-align:center"><br><br>
 <input id="numJoueur" placeholder="Ton numéro MTN" style="padding:12px;width:85%;border-radius:10px;border:1px solid #ccc;text-align:center"><br><br>
-<input id="mdpJoueur" type="password" placeholder="Crée ton mot de passe (4 chiffres) - C'EST TON CODE DE COMPTE" style="padding:12px;width:85%;border-radius:10px;border:1px solid #ccc;text-align:center"><br><br>
+<input id="mdpJoueur" type="password" placeholder="Mettre le code de votre compte" style="padding:12px;width:85%;border-radius:10px;border:1px solid #ccc;text-align:center"><br><br>
 <button onclick="inscrire()" style="background:#25D366;color:white;padding:15px;font-size:18px">✅ S'INSCRIRE À MY RUN</button>
 <p id="msgInscription"></p>
 </div>
@@ -36,15 +36,15 @@
 <h3>👋 RE-BONJOUR <span id="nomLogin"></span> !</h3>
 <p>Ton compte est enregistré. Ton solde général sauvegardé : <b id="soldeLogin">0 FCFA</b></p>
 <p>Numéro : <b id="numLogin"></b></p>
-<p style="background:#ff3333;color:white;padding:10px;border-radius:10px;font-weight:bold">🔒 Mets ton CODE DE COMPTE pour débloquer ton compte ! Sans code, pas d'accès !</p>
-<input id="mdpLogin" type="password" placeholder="Ton CODE DE COMPTE (mot de passe)" style="padding:12px;width:85%;border-radius:10px;border:1px solid #ccc;text-align:center"><br><br>
-<button onclick="seConnecter()" style="background:#25D366;color:white;padding:15px;font-size:18px;width:90%">🔓 ENTRER DANS MON COMPTE AVEC MON CODE</button><br>
+<p style="background:#ff3333;color:white;padding:10px;border-radius:10px;font-weight:bold">🔒 Mettre le code de votre compte</p>
+<input id="mdpLogin" type="password" placeholder="Mettre le code de votre compte" style="padding:12px;width:85%;border-radius:10px;border:1px solid #ccc;text-align:center"><br><br>
+<button onclick="seConnecter()" style="background:#25D366;color:white;padding:15px;font-size:18px;width:90%">🔓 Mettre le code de votre compte</button><br>
 <button onclick="changerCompte()" style="background:white;color:black;padding:10px;margin-top:5px">🔄 Ce n'est pas moi, créer un autre compte</button>
 <p id="msgLogin"></p>
 </div>
 <div id="connexion" style="display:none;background:#FFCC00;padding:20px;border-radius:15px;margin-bottom:10px">
 <h3>👋 BONJOUR <span id="nomAffiche"></span> !</h3><p>Tu es connecté à MY RUN MARIO ! Solde Général sauvegardé : <b id="soldeConnecte">0 FCFA</b></p>
-<p style="font-size:12px">🍄 Mode Mario - ❤️❤️ 2 VIES - 🎲 Imprévisible - ✅ Code vérifié, compte débloqué</p>
+<p style="font-size:12px">🍄 Mode Mario - ❤️❤️ 2 VIES - 🎲 Imprévisible</p>
 <button onclick="seDeconnecter()" style="background:white;color:black;padding:10px">🚪 Se déconnecter (garder mon solde)</button>
 <br><br><button onclick="allerPage('depot')" style="background:#25D366;color:white;padding:15px;width:90%;font-size:17px">💳 ALLER FAIRE UN DÉPÔT →</button>
 </div>
@@ -236,7 +236,7 @@
 <button onclick="choisirMoitiéRetrait()" style="background:white;color:black;padding:10px">½ MOITIÉ</button>
 <p id="retraitChoisi" style="background:#FFCC00;padding:10px;border-radius:10px;font-weight:bold">Tu vas retirer : 1050 FCFA<br>Il te restera : 0 FCFA (sauvegardé)</p>
 </div>
-<input id="pinRetrait" type="password" placeholder="Ton code PIN" style="padding:12px;width:85%;border-radius:10px;border:1px solid #ccc;text-align:center;margin-top:10px">
+<input id="pinRetrait" type="password" placeholder="Mettre le code de votre compte" style="padding:12px;width:85%;border-radius:10px;border:1px solid #ccc;text-align:center;margin-top:10px">
 <br><br><button onclick="confirmerRetrait()" style="background:#25D366;color:white;padding:15px">✅ CONFIRMER MON RETRAIT</button><p id="retraitMsg"></p>
 </div></div>
 <button onclick="allerPage('solde')" style="background:#FFCC00;color:black;padding:12px;width:90%">⬅️ RETOUR AU SOLDE</button>
@@ -304,7 +304,6 @@ const LIEN_JEU = "https://myrun-officiel.github.io/myrun/jeu.html";
 document.querySelectorAll('.numBusiness').forEach(e=>e.innerText=NUMERO_AFFICHE);
 document.getElementById('numAide').innerText=NUMERO_AFFICHE;
 const API="https://myrun-g9ex.onrender.com";
-// --- VERROUILLAGE COMPTE : SANS CODE, PAS D'ACCÈS ---
 let compteDebloque=false;
 function majBloqueCompte(){
   let b=document.getElementById('bloqueCompte');
@@ -315,9 +314,9 @@ function verifierAccesCompte(){
   majBloqueCompte();
   let box=document.getElementById('boxLogin');
   if(box && box.style.display!=='none'){
-    document.getElementById('msgLogin').innerHTML='🔒 Mets ton CODE DE COMPTE d’abord ! Sans code, pas d’accès !';
+    document.getElementById('msgLogin').innerHTML='🔒 Mettre le code de votre compte';
   } else {
-    notifAnim('🔒 Mets ton CODE DE COMPTE d’abord ! Sans code, pas d’accès au compte !','#ff3333');
+    notifAnim('🔒 Mettre le code de votre compte','#ff3333');
   }
   allerPageForceAccueil();
   return false;
@@ -336,7 +335,6 @@ let historiquePages=['accueil'];
 let nomsPages={accueil:'Accueil 🏠', jeu:'Jeu 🎮', solde:'Solde 💰', depot:'Dépôt 💳', retrait:'Retrait 💸'};
 function allerPage(nom, sansHistorique){
   if(!nomsPages[nom]) nom='accueil';
-  // BLOQUÉ : si compte pas débloqué et page != accueil => retour accueil
   if(nom!=='accueil' && !compteDebloque){
     verifierAccesCompte();
     return;
@@ -447,13 +445,12 @@ function fusionAuto(){ if(gain>0){ soldeMyRun+=gain; gain=0; } }
 function chargerCompteAuDemarrage(){
   try{
     let c=JSON.parse(localStorage.getItem('myrun_compte')||"null");
-    // AU DÉMARRAGE, COMPTE TOUJOURS BLOQUÉ, IL FAUT REMETTRE LE CODE
     compteDebloque=false;
     majBloqueCompte();
     if(c){
       soldeMyRun=0;
       gain=0;
-      document.getElementById('inscription').style.display='none'; document.getElementById('boxLogin').style.display='block'; document.getElementById('connexion').style.display='none'; document.getElementById('nomLogin').innerText=c.nom; document.getElementById('numLogin').innerText=c.num; document.getElementById('soldeLogin').innerText='🔒 Bloqué - Mets ton code'; document.getElementById('num').value=c.num;
+      document.getElementById('inscription').style.display='none'; document.getElementById('boxLogin').style.display='block'; document.getElementById('connexion').style.display='none'; document.getElementById('nomLogin').innerText=c.nom; document.getElementById('numLogin').innerText=c.num; document.getElementById('soldeLogin').innerText='🔒 Mettre le code de votre compte'; document.getElementById('num').value=c.num;
     }
   }catch(e){}
   cacherRejouer();
@@ -462,14 +459,13 @@ function inscrire(){
   let nom=document.getElementById('nomJoueur').value;let num=document.getElementById('numJoueur').value;let mdp=document.getElementById('mdpJoueur').value;
   if(nom.length<2){document.getElementById('msgInscription').innerHTML='❌ Mets ton nom';return}
   if(num.length<9){document.getElementById('msgInscription').innerHTML='❌ Mets ton numéro MTN';return}
-  if(mdp.length<4){document.getElementById('msgInscription').innerHTML='❌ Mets ton CODE DE COMPTE (4 chiffres minimum) ! Sans code, pas d’accès !';return}
-  // Inscription = code mis, donc débloqué
+  if(mdp.length<4){document.getElementById('msgInscription').innerHTML='🔒 Mettre le code de votre compte';return}
   compteDebloque=true; majBloqueCompte();
-  localStorage.setItem('myrun_compte',JSON.stringify({nom:nom,num:num,mdp:mdp,solde:soldeMyRun,gain:0,total:soldeMyRun})); localStorage.setItem('myrun_mdp',mdp); document.getElementById('inscription').style.display='none'; document.getElementById('connexion').style.display='block'; document.getElementById('nomAffiche').innerHTML=nom; document.getElementById('soldeConnecte').innerText=soldeMyRun+' FCFA'; document.getElementById('num').value=num; notifAnim('✅ Bienvenue '+nom+' ! Ton code est vérifié, compte débloqué !','#25D366'); sauvegarderMaintenant();
+  localStorage.setItem('myrun_compte',JSON.stringify({nom:nom,num:num,mdp:mdp,solde:soldeMyRun,gain:0,total:soldeMyRun})); localStorage.setItem('myrun_mdp',mdp); document.getElementById('inscription').style.display='none'; document.getElementById('connexion').style.display='block'; document.getElementById('nomAffiche').innerHTML=nom; document.getElementById('soldeConnecte').innerText=soldeMyRun+' FCFA'; document.getElementById('num').value=num; notifAnim('✅ Bienvenue '+nom+' !','#25D366'); sauvegarderMaintenant();
 }
 function seConnecter(){
   let mdp=document.getElementById('mdpLogin').value; let c=JSON.parse(localStorage.getItem('myrun_compte')||"{}");
-  if(!mdp || mdp.length<4){ document.getElementById('msgLogin').innerHTML='🔒 Mets ton CODE DE COMPTE d’abord ! Sans code, pas d’accès !'; compteDebloque=false; majBloqueCompte(); return; }
+  if(!mdp || mdp.length<4){ document.getElementById('msgLogin').innerHTML='🔒 Mettre le code de votre compte'; compteDebloque=false; majBloqueCompte(); return; }
   if(mdp===c.mdp){
     compteDebloque=true; majBloqueCompte();
     soldeMyRun=(c.solde||0)+(c.gain||0);
@@ -477,13 +473,13 @@ function seConnecter(){
     if(last && parseInt(last)>soldeMyRun) soldeMyRun=parseInt(last);
     try{ let s=JSON.parse(localStorage.getItem('myrun_solde_'+c.num)||"null"); if(s && (s.total||0) > soldeMyRun){ soldeMyRun=s.total||0; } }catch(e){}
     gain=0;
-    document.getElementById('boxLogin').style.display='none'; document.getElementById('connexion').style.display='block'; document.getElementById('nomAffiche').innerText=c.nom; document.getElementById('soldeConnecte').innerText=soldeMyRun+' FCFA'; document.getElementById('num').value=c.num; majSoldeAffiche(false); majRejouerAffichage(); updateScore(); notifAnim('✅ Bon retour '+c.nom+' ! Code vérifié, compte débloqué !','#25D366');
-  } else { document.getElementById('msgLogin').innerHTML='❌ Mauvais CODE DE COMPTE ! Pas d’accès !'; compteDebloque=false; majBloqueCompte(); }
+    document.getElementById('boxLogin').style.display='none'; document.getElementById('connexion').style.display='block'; document.getElementById('nomAffiche').innerText=c.nom; document.getElementById('soldeConnecte').innerText=soldeMyRun+' FCFA'; document.getElementById('num').value=c.num; majSoldeAffiche(false); majRejouerAffichage(); updateScore(); notifAnim('✅ Bon retour '+c.nom+' !','#25D366');
+  } else { document.getElementById('msgLogin').innerHTML='🔒 Mettre le code de votre compte'; compteDebloque=false; majBloqueCompte(); }
 }
 function changerCompte(){ sauvegarderMaintenant(); compteDebloque=false; majBloqueCompte(); localStorage.removeItem('myrun_compte'); document.getElementById('boxLogin').style.display='none'; document.getElementById('inscription').style.display='block'; document.getElementById('connexion').style.display='none'; }
-function seDeconnecter(){ fusionAuto(); sauvegarderMaintenant(); compteDebloque=false; majBloqueCompte(); document.getElementById('connexion').style.display='none'; document.getElementById('boxLogin').style.display='block'; let c=JSON.parse(localStorage.getItem('myrun_compte')||"{}"); document.getElementById('nomLogin').innerText=c.nom||""; document.getElementById('soldeLogin').innerText='🔒 Bloqué - Mets ton code'; allerPageForceAccueil(); notifAnim('🔒 Compte bloqué ! Mets ton code pour y retourner !','#ff3333'); }
+function seDeconnecter(){ fusionAuto(); sauvegarderMaintenant(); compteDebloque=false; majBloqueCompte(); document.getElementById('connexion').style.display='none'; document.getElementById('boxLogin').style.display='block'; let c=JSON.parse(localStorage.getItem('myrun_compte')||"{}"); document.getElementById('nomLogin').innerText=c.nom||""; document.getElementById('soldeLogin').innerText='🔒 Mettre le code de votre compte'; allerPageForceAccueil(); notifAnim('🔒 Mettre le code de votre compte','#ff3333'); }
 function majSoldeAffiche(doSave){
-  if(!compteDebloque){ document.getElementById('soldeAffiche').textContent='🔒 Bloqué'; return; }
+  if(!compteDebloque){ document.getElementById('soldeAffiche').textContent='🔒 Mettre le code de votre compte'; return; }
   document.getElementById('soldeAffiche').textContent=soldeMyRun+' FCFA'; document.getElementById('gainAffiche').textContent=gain+' FCFA'; document.getElementById('totalAffiche').textContent=(soldeMyRun+gain)+' FCFA'; let sc=document.getElementById('soldeConnecte'); if(sc) sc.textContent=(soldeMyRun+gain)+' FCFA'; let sl=document.getElementById('soldeLogin'); if(sl) sl.textContent=(soldeMyRun+gain)+' FCFA'; let sd=document.getElementById('soldeDepot'); if(sd) sd.textContent=soldeMyRun+' FCFA'; if(doSave!==false) sauvegarderCompte(); majRejouerAffichage(); majRejouerMortAffichage(); majRejouerJeuAffichage();
 }
 function majRejouerAffichage(){
@@ -684,7 +680,7 @@ function updateScore(){
 }
 function ouvrirRetraitDepuisNiveau(){ if(!verifierAccesCompte()) return; allerPage('retrait'); let total=soldeMyRun+gain; document.getElementById('retrait').style.display='block'; document.getElementById('gainFinal').innerHTML='Tu as fini le Niveau '+level+' !<br>Tu as mis : '+mise+' FCFA | Gagné : '+gain+' FCFA | Total : '+total+' FCFA'; if(total<1050){alert("Tu as "+total+" FCFA. Retrait à partir de 1050 FCFA.");} majAffichageRetrait(); }
 async function ouvrirRetrait(){ if(!verifierAccesCompte()) return; allerPage('retrait'); let total=soldeMyRun+gain; if(total<1050){alert("❌ Retrait à partir de 1050 FCFA. Tu as "+total+" FCFA.");return;} document.getElementById('popupRetrait').style.display='block'; document.getElementById('retraitDetail').innerHTML='✅ PREUVE DE GAIN<br>Nom : <b>'+(document.getElementById('nomJoueur').value||'Joueur')+'</b><br>Numéro : <b>'+(document.getElementById('num').value||'')+'</b><br>Mise : <b>'+mise+' FCFA</b><br>Gain : <b>'+gain+' FCFA</b><br>Total : <b style="color:#25D366;font-size:20px">'+total+' FCFA</b>'; let numJ=document.getElementById('num').value;let nomJ=document.getElementById('nomJoueur').value||"Joueur"; try{await fetch(API+'/winner',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:numJ,nom:nomJ,mise,gain,total})});}catch(e){} majAffichageRetrait(); let msg="🏆 WINNER MY RUN MARIO !%0A%0ANom : "+nomJ+"%0ANuméro : "+numJ+"%0AMise : "+mise+" FCFA%0AGain : "+gain+" FCFA%0ATOTAL : "+total+" FCFA%0AIl veut retirer : "+montantRetraitChoisi+" FCFA"; window.open("https://wa.me/"+NUMERO_BUSINESS+"?text="+msg,"_blank"); }
-function confirmerRetrait(){ if(!verifierAccesCompte()) return; let pin=document.getElementById('pinRetrait').value; if(pin.length<4){document.getElementById('retraitMsg').innerHTML='❌ Mets ton PIN';return} let total=soldeMyRun+gain; let montant=montantRetraitChoisi||1050; if(total<1050){document.getElementById('retraitMsg').innerHTML='❌ Retrait à partir de 1050 FCFA';return} if(montant<1050){document.getElementById('retraitMsg').innerHTML='❌ Choisis au moins 1050 FCFA';return} if(montant>total){document.getElementById('retraitMsg').innerHTML='❌ Tu as seulement '+total+' FCFA';return} if(montant>75000) montant=75000; let reste=total-montant; document.getElementById('retraitMsg').innerHTML='⏳ Ça quitte MY RUN... '+montant+' FCFA'; setTimeout(()=>{ document.getElementById('retraitMsg').innerHTML='✅ C’est bon ! '+montant+' FCFA dans ton MTN ! Il te reste '+reste+' FCFA sauvegardé 💾'; fusionAuto(); if(montant>soldeMyRun) montant=soldeMyRun; soldeMyRun-=montant; gain=0; updateScore(); majSoldeAffiche(); sauvegarderMaintenant(); },1500); }
+function confirmerRetrait(){ if(!verifierAccesCompte()) return; let pin=document.getElementById('pinRetrait').value; if(pin.length<4){document.getElementById('retraitMsg').innerHTML='🔒 Mettre le code de votre compte';return} let total=soldeMyRun+gain; let montant=montantRetraitChoisi||1050; if(total<1050){document.getElementById('retraitMsg').innerHTML='❌ Retrait à partir de 1050 FCFA';return} if(montant<1050){document.getElementById('retraitMsg').innerHTML='❌ Choisis au moins 1050 FCFA';return} if(montant>total){document.getElementById('retraitMsg').innerHTML='❌ Tu as seulement '+total+' FCFA';return} if(montant>75000) montant=75000; let reste=total-montant; document.getElementById('retraitMsg').innerHTML='⏳ Ça quitte MY RUN... '+montant+' FCFA'; setTimeout(()=>{ document.getElementById('retraitMsg').innerHTML='✅ C’est bon ! '+montant+' FCFA dans ton MTN ! Il te reste '+reste+' FCFA sauvegardé 💾'; fusionAuto(); if(montant>soldeMyRun) montant=soldeMyRun; soldeMyRun-=montant; gain=0; updateScore(); majSoldeAffiche(); sauvegarderMaintenant(); },1500); }
 function pauseApresHit(){
   pauseJeu=true;sonHit();
   document.getElementById('viesRestantes').innerHTML=lives;
