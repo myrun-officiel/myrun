@@ -13,14 +13,13 @@
 <button onclick="installerPWA()" style="background:white;color:#25D366;padding:12px;font-size:16px;width:90%">📲 INSTALLER MY RUN</button>
 </div>
 <h2 class="titre">🏃 MY RUN - MARIO 🍄</h2>
-<p class="sous-titre">Joue comme Mario, gagne, retire ! 💰🍄 | ❤️❤️ 2 VIES ! | 🎲 IMPRÉVISIBLE !</p>
+<p class="sous-titre">Joue comme Mario, gagne, retire ! 💰🍄 | ❤️❤️ 2 VIES ! | 🎲 IMPRÉVISIBLE ! | ✅ SAUT CORRIGÉ !</p>
 <button onclick="toggleMusique()" id="btnMusique" style="background:#25D366;color:white;padding:10px">🎵 MUSIQUE : ON</button>
 <button onclick="musiqueSuivante()" style="background:#FFCC00;color:black;padding:10px">⏭️ CHANGER MUSIQUE</button>
 <button onclick="toggleAide()" style="background:white;color:black;padding:10px">❓ AIDE</button>
 <div id="aide" style="display:none;background:white;padding:15px;border-radius:15px;text-align:left;font-size:15px;margin-top:10px;line-height:1.8">
-<b>COMMENT JOUER - MODE MARIO :</b><br>1. Crée ton compte<br>2. Mettre le code de votre compte<br>3. Va sur <b>💳 DÉPÔT</b> en bas<br>4. Choisis ta mise : 300 à 20000<br>5. Paie MTN MoMo au <b id="numAide">+242 TON NOUVEAU NUMERO</b><br>6. Fais capture<br>7. Reçois TON code<br>8. Tape TON code = Solde Général + Mise auto !<br>9. Saute 8 obstacles MARIO = 1 niveau<br>🍄 Goomba - 🐢 Koopa - 🟩 Tuyau - 🪴 Piranha - 🧱 Brique - ❓ Bloc ? - 🕳️ Trou - 🔥 Feu - 🐲 Bowser<br>10. 🎲 <b>OBSTACLES IMPRÉVISIBLES !</b><br>11. ❤️❤️ <b>2 VIES !</b><br>12. Sur la page JEU, <b>🔁 JOUER AVEC MON SOLDE</b><br>13. RETRAIT Niveau 2-5, 1050 à 75000 FCFA
+<b>COMMENT JOUER - MODE MARIO :</b><br>1. Crée ton compte<br>2. Mettre le code de votre compte<br>3. Va sur <b>💳 DÉPÔT</b> en bas<br>4. Choisis ta mise : 300 à 20000<br>5. Paie MTN MoMo au <b id="numAide">+242 TON NOUVEAU NUMERO</b><br>6. Fais capture<br>7. Reçois TON code<br>8. Tape TON code = Solde Général + Mise auto !<br>9. Saute 8 obstacles MARIO = 1 niveau<br>🍄 Goomba - 🐢 Koopa - 🟩 Tuyau - 🪴 Piranha - 🧱 Brique - ❓ Bloc ? - 🕳️ Trou - 🔥 Feu - 🐲 Bowser<br>10. 🎲 <b>OBSTACLES IMPRÉVISIBLES !</b><br>11. ❤️❤️ <b>2 VIES !</b><br>12. <b>SAUT CORRIGÉ :</b> il faut sauter au bon moment et bien haut, sinon tu te prends l'obstacle, tu ne traverses plus !<br>13. Sur la page JEU, <b>🔁 JOUER AVEC MON SOLDE</b><br>14. RETRAIT Niveau 2-5, 1050 à 75000 FCFA
 </div>
-<!-- BLOC CODE COMPTE PROPRE, COMME LES AUTRES CODES -->
 <div id="bloqueCompte" style="display:none;background:#25D366;color:white;padding:20px;border-radius:15px;margin-top:10px;text-align:center">
 <h3 style="margin:0">🔒 Mettre le code de votre compte</h3>
 <p style="margin:8px 0 0 0;font-size:14px;opacity:0.9">Mets ton code pour débloquer ton compte</p>
@@ -32,7 +31,6 @@
 <h3>📝 CRÉE TON COMPTE MY RUN MARIO</h3>
 <input id="nomJoueur" placeholder="Ton nom" style="padding:12px;width:85%;border-radius:10px;border:1px solid #ccc;text-align:center"><br><br>
 <input id="numJoueur" placeholder="Ton numéro MTN" style="padding:12px;width:85%;border-radius:10px;border:1px solid #ccc;text-align:center"><br><br>
-<!-- CODE COMPTE PROPRE COMME LES AUTRES -->
 <div style="background:#25D366;color:white;padding:15px;border-radius:15px;margin-top:5px">
 <p style="margin:0 0 10px 0;font-weight:bold">Mettre le code de votre compte</p>
 <input id="mdpJoueur" type="password" placeholder="Ton code" style="padding:12px;width:70%;border-radius:10px;border:none;text-align:center;font-size:20px;font-weight:bold">
@@ -40,7 +38,6 @@
 <button onclick="inscrire()" style="background:#25D366;color:white;padding:15px;font-size:18px">✅ S'INSCRIRE À MY RUN</button>
 <p id="msgInscription"></p>
 </div>
-<!-- CODE COMPTE PROPRE COMME LES AUTRES CODES - MÊME STYLE QUE ZONE CODE DÉPÔT -->
 <div id="boxLogin" style="display:none;background:#25D366;color:white;padding:20px;border-radius:15px;margin-bottom:10px;text-align:center">
 <h3 style="margin:0">👋 RE-BONJOUR <span id="nomLogin"></span> !</h3>
 <p style="font-size:14px;opacity:0.9">Numéro : <b id="numLogin"></b> | Solde : <b id="soldeLogin">0 FCFA</b></p>
@@ -148,7 +145,7 @@
 <div id="notifJeu" style="position:absolute;top:45px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.75);color:white;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;z-index:25;white-space:nowrap;display:none">🟢 Kevin a gagné +1500 FCFA</div>
 <div id="notifJeu2" style="position:absolute;top:75px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,0.9);color:black;padding:5px 10px;border-radius:15px;font-size:12px;z-index:25;white-space:nowrap;display:none">🔴 Sarah a perdu -500 FCFA</div>
 <div id="player"><div id="playerBody">👨‍🔧</div><div id="ombre"></div></div>
-<div id="bienvenue" style="position:absolute;top:20px;left:0;width:100%;text-align:center;font-size:20px;font-weight:bold;color:white;text-shadow:2px 2px 4px black">Bienvenue dans le monde MARIO ! 🍄🏰 ❤️❤️ 2 VIES ! 🎲 IMPRÉVISIBLE !</div>
+<div id="bienvenue" style="position:absolute;top:20px;left:0;width:100%;text-align:center;font-size:20px;font-weight:bold;color:white;text-shadow:2px 2px 4px black">Bienvenue dans le monde MARIO ! 🍄🏰 ❤️❤️ 2 VIES ! Saute bien haut !</div>
 <div id="pauseHit" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);color:white;text-align:center;padding-top:40px;z-index:20"><h2>💥 Oups ! Tu as perdu 1 vie !</h2><p>Il te reste <span id="viesRestantes"></span> vie(s). Fais attention ! ❤️</p><div id="countHit" style="font-size:80px;font-weight:bold;color:#FFCC00">3</div></div>
 <div id="pauseNiveau" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(37,211,102,0.95);color:white;text-align:center;padding-top:20px;z-index:20"><h2>🎉 BRAVO !</h2><p id="texteNiveau"></p><button onclick="passerNiveau()" style="background:white;color:#25D366;padding:15px;font-size:18px">➡️ PASSER AU NIVEAU SUIVANT</button><br><br><button onclick="ouvrirRetraitDepuisNiveau()" style="background:#FFCC00;color:black;padding:15px;font-size:18px;display:none" id="btnRetraitNiveau">💰 RETIRER MAINTENANT</button></div>
 <div id="perduTout" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(255,0,0,0.9);color:white;text-align:center;padding-top:30px;z-index:30"><h2>😢 TU AS PERDU TES 2 VIES !</h2><p id="textePerdu"></p>
@@ -185,7 +182,7 @@
 </div>
 <br>
 <button onclick="jump()" style="background:#E52521;color:white;padding:15px 30px;font-size:20px">🍄 SAUTER ⬆️</button>
-<p style="font-size:13px">👆 Saute comme Mario ! ❤️❤️ 2 VIES ! 🎲 Obstacles imprévisibles !</p>
+<p style="font-size:13px">👆 Saute bien haut et au bon moment ! Si tu sautes trop tard ou trop bas, tu te prends l'obstacle !</p>
 </div>
 
 <!-- PAGE SOLDE -->
@@ -245,7 +242,6 @@
 <button onclick="choisirMoitiéRetrait()" style="background:white;color:black;padding:10px">½ MOITIÉ</button>
 <p id="retraitChoisi" style="background:#FFCC00;padding:10px;border-radius:10px;font-weight:bold">Tu vas retirer : 1050 FCFA<br>Il te restera : 0 FCFA (sauvegardé)</p>
 </div>
-<!-- CODE RETRAIT PROPRE COMME LES AUTRES -->
 <div style="background:#25D366;color:white;padding:15px;border-radius:15px;margin-top:10px">
 <p style="margin:0 0 10px 0;font-weight:bold">Mettre le code de votre compte</p>
 <input id="pinRetrait" type="password" placeholder="Ton code" style="padding:12px;width:70%;border-radius:10px;border:none;text-align:center;font-size:20px;font-weight:bold">
@@ -656,11 +652,12 @@ function unlock(){
   lives=VIES_MAX;
   cacherRejouer();
   allerPage('jeu');
-  document.getElementById('paywall').style.display='none';document.getElementById('popupDepot').style.display='none';document.getElementById('aide').style.display='none';document.getElementById('loading').style.display='block';document.getElementById('score').style.display='block';document.getElementById('game').style.display='block';document.getElementById('levelMsg').style.display='block';document.getElementById('levelMsg').innerHTML='🍄 Code validé ! Solde Général '+soldeMyRun+' FCFA (Mise '+mise+' FCFA ajoutée) ! Monde MARIO ! Saute Goomba, Tuyau, Koopa ! ❤️❤️ 2 VIES ! 🎲 IMPRÉVISIBLE !';updateScore();majSoldeAffiche(false);let pp=0;let load=setInterval(()=>{pp+=20;document.getElementById('fill').style.width=pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},80);
+  document.getElementById('paywall').style.display='none';document.getElementById('popupDepot').style.display='none';document.getElementById('aide').style.display='none';document.getElementById('loading').style.display='block';document.getElementById('score').style.display='block';document.getElementById('game').style.display='block';document.getElementById('levelMsg').style.display='block';document.getElementById('levelMsg').innerHTML='🍄 Code validé ! Solde Général '+soldeMyRun+' FCFA (Mise '+mise+' FCFA ajoutée) ! Monde MARIO ! Saute bien haut ! ❤️❤️ 2 VIES !';updateScore();majSoldeAffiche(false);let pp=0;let load=setInterval(()=>{pp+=20;document.getElementById('fill').style.width=pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},80);
 }
 function startCount(){let n=3;let cd=document.getElementById('count');cd.style.display='block';cd.innerHTML=n;let iv=setInterval(()=>{n--;if(n>0){cd.innerHTML=n}else if(n==0){cd.innerHTML='GO !';}else{clearInterval(iv);cd.style.display='none';started=true;obstaclesSautes=0;creerObstacles();let a=document.getElementById('musiqueFond');let v=document.getElementById('vagues');if(musiqueOn){a.play().catch(()=>{});if(v){v.volume=0.2;v.play().catch(()=>{})}}}},900);}
 let playerY=0, playerV=0, enAir=false;
-let gravity=0.9, jumpForce=-15;
+// --- SAUT CORRIGÉ : PLUS HAUT, PLUS LONG, PAS DE TRAVERSÉE ---
+let gravity=0.85, jumpForce=-18.5;
 function jump(){
   if(!verifierAccesCompte()) return;
   if(over||!started||pauseJeu) return;
@@ -784,10 +781,22 @@ function boucleJeu(t){
   for(let i=0;i<obstaclesActifs.length;i++){
     let o=obstaclesActifs[i];
     o.x-=vit; o.el.style.left=o.x+'px';
-    let toucheZone = (o.x < 85 && o.x > 5);
-    let assezHaut = (playerY < -95);
+    // --- COLLISION CORRIGÉE : PAS DE TRAVERSÉE ---
+    // Mario est à x 20-80, obstacle doit être pile dedans
+    // Il faut être VRAIMENT haut : playerY < -125, sinon c'est un HIT
+    let toucheZone = (o.x < 75 && o.x > 15);
+    let assezHaut = (playerY < -125);
+    // Hauteur réelle de l'obstacle : Tuyau / Bowser plus haut
+    let hauteurObstacle = 55;
+    if(o.cls==='tuyau' || o.nom==='Tuyau' || o.nom==='Tuyau vert') hauteurObstacle=65;
+    if(o.cls==='bowser' || o.nom==='Bowser') hauteurObstacle=70;
+    if(o.cls==='piranha' || o.nom==='Piranha') hauteurObstacle=60;
+    // Si Mario est bas, même en l'air un peu, il touche
+    let marioBas = (70 - playerY);
+    let hautObstacle = 65 + hauteurObstacle;
+    let chevaucheHauteur = (marioBas < hautObstacle);
     if(toucheZone && !o.dejaSaute){
-      if(assezHaut){ o.dejaSaute=true; obstaclesSautes++; if(obstaclesSautes>=8){ niveauSuivant(); } }
+      if(assezHaut && !chevaucheHauteur){ o.dejaSaute=true; obstaclesSautes++; if(obstaclesSautes>=8){ niveauSuivant(); } }
       else { o.dejaSaute=true; if(o.type==='trou'){ notifAnim('🕳️ TOMBÉ DANS LE TROU ! -1 VIE','#ff3333'); } else { notifAnim('💥 TOUCHÉ PAR '+ (o.nom||'obstacle') +' ! -1 VIE','#ff3333'); } hit(); }
     }
     if(o.x<-80){
