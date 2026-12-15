@@ -13,12 +13,12 @@
 <button onclick="installerPWA()" style="background:white;color:#25D366;padding:12px;font-size:16px;width:90%">📲 INSTALLER MY RUN</button>
 </div>
 <h2 class="titre">🏃 MY RUN - MARIO 🍄</h2>
-<p class="sous-titre">Joue comme Mario, gagne, retire ! 💰🍄 | ❤️❤️ 2 VIES ! | 🎲 IMPRÉVISIBLE ! | ✅ SAUT CORRIGÉ !</p>
+<p class="sous-titre">Joue comme Mario, gagne, retire ! 💰🍄 | ❤️❤️ 2 VIES ! | 🎲 IMPRÉVISIBLE ! | ✅ ÉTAPES FINIES = ÉTAPE SUIVANTE EN PRINCIPAL !</p>
 <button onclick="toggleMusique()" id="btnMusique" style="background:#25D366;color:white;padding:10px">🎵 MUSIQUE : ON</button>
 <button onclick="musiqueSuivante()" style="background:#FFCC00;color:black;padding:10px">⏭️ CHANGER MUSIQUE</button>
 <button onclick="toggleAide()" style="background:white;color:black;padding:10px">❓ AIDE</button>
 <div id="aide" style="display:none;background:white;padding:15px;border-radius:15px;text-align:left;font-size:15px;margin-top:10px;line-height:1.8">
-<b>COMMENT JOUER - MODE MARIO :</b><br>1. Crée ton compte<br>2. Mettre le code de votre compte<br>3. Va sur <b>💳 DÉPÔT</b> en bas<br>4. Choisis ta mise : 300 à 20000<br>5. Paie MTN MoMo au <b id="numAide">+242 TON NOUVEAU NUMERO</b><br>6. Fais capture<br>7. Reçois TON code<br>8. Tape TON code = Solde Général + Mise auto !<br>9. Saute 8 obstacles MARIO = 1 niveau<br>🍄 Goomba - 🐢 Koopa - 🟩 Tuyau - 🪴 Piranha - 🧱 Brique - ❓ Bloc ? - 🕳️ Trou - 🔥 Feu - 🐲 Bowser<br>10. 🎲 <b>OBSTACLES IMPRÉVISIBLES !</b><br>11. ❤️❤️ <b>2 VIES !</b><br>12. <b>SAUT CORRIGÉ :</b> il faut sauter au bon moment et bien haut, sinon tu te prends l'obstacle, tu ne traverses plus !<br>13. Sur la page JEU, <b>🔁 JOUER AVEC MON SOLDE</b><br>14. RETRAIT Niveau 2-5, 1050 à 75000 FCFA
+<b>COMMENT JOUER - MODE MARIO :</b><br>1. Crée ton compte<br>2. Mettre le code de votre compte → <b>le code disparaît, le tableau de mise devient principal</b><br>3. Choisis ta mise : 300 à 20000<br>4. Paie MTN MoMo au <b id="numAide">+242 TON NOUVEAU NUMERO</b><br>5. Reçois TON code, tape-le = Solde + Mise<br>6. Sur la page JEU, clique <b>🔁 JOUER AVEC MON SOLDE</b> → <b>le bloc disparaît, le jeu devient principal</b><br>7. Saute 8 obstacles = 1 niveau<br>8. RETRAIT Niveau 2-5, 1050 à 75000 FCFA
 </div>
 <div id="bloqueCompte" style="display:none;background:#25D366;color:white;padding:20px;border-radius:15px;margin-top:10px;text-align:center">
 <h3 style="margin:0">🔒 Mettre le code de votre compte</h3>
@@ -50,7 +50,7 @@
 </div>
 <div id="connexion" style="display:none;background:#FFCC00;padding:20px;border-radius:15px;margin-bottom:10px">
 <h3>👋 BONJOUR <span id="nomAffiche"></span> !</h3><p>Tu es connecté à MY RUN MARIO ! Solde Général sauvegardé : <b id="soldeConnecte">0 FCFA</b></p>
-<p style="font-size:12px">🍄 Mode Mario - ❤️❤️ 2 VIES - 🎲 Imprévisible</p>
+<p style="font-size:12px">🍄 Mode Mario - ❤️❤️ 2 VIES - 🎲 Imprévisible - ✅ Code fini, tableau de mise en principal !</p>
 <button onclick="seDeconnecter()" style="background:white;color:black;padding:10px">🚪 Se déconnecter (garder mon solde)</button>
 <br><br><button onclick="allerPage('depot')" style="background:#25D366;color:white;padding:15px;width:90%;font-size:17px">💳 ALLER FAIRE UN DÉPÔT →</button>
 </div>
@@ -65,7 +65,7 @@
 <div id="pageDepot" class="page" style="display:none">
 <div id="paywall" style="background:#FFCC00;color:black;padding:20px;border-radius:15px">
 <h3>💳 DÉPÔT MTN MoMo → MY RUN</h3>
-<p style="font-size:13px">Tu es sur la page Dépôt. Choisis ta mise, paie, reçois ton code, ton Solde Général augmente tout seul !</p>
+<p style="font-size:13px">✅ Code compte fini ! Maintenant choisis ta mise, c'est l'étape principale !</p>
 <input id="num" placeholder="Ton numéro MTN MoMo" style="padding:12px;width:85%;border-radius:10px;border:none;text-align:center">
 <br><br><button onclick="ouvrirMises()" style="background:black;color:#FFCC00;padding:15px;font-size:18px">💸 PAYER À MY RUN</button>
 <div id="zoneMises" style="display:none;background:white;color:black;padding:15px;border-radius:15px;margin-top:10px">
@@ -314,6 +314,36 @@ document.querySelectorAll('.numBusiness').forEach(e=>e.innerText=NUMERO_AFFICHE)
 document.getElementById('numAide').innerText=NUMERO_AFFICHE;
 const API="https://myrun-g9ex.onrender.com";
 let compteDebloque=false;
+// --- ÉTAPES : QUAND UNE ÉTAPE EST FINIE, ELLE DISPARAÎT ET LA SUIVANTE DEVIENT PRINCIPALE ---
+function etapeCodeFinie(){
+  // 1. Code compte fini -> cache le bloc code, cache l'inscription, montre tableau de mise en principal
+  let b=document.getElementById('bloqueCompte'); if(b) b.style.display='none';
+  let box=document.getElementById('boxLogin'); if(box) box.style.display='none';
+  let ins=document.getElementById('inscription'); if(ins) ins.style.display='none';
+  let conn=document.getElementById('connexion'); if(conn) conn.style.display='none';
+  // Va sur Dépôt et ouvre direct le tableau de mise
+  allerPage('depot');
+  let numEl=document.getElementById('num');
+  if(numEl && numEl.value.length<9){
+    let c=JSON.parse(localStorage.getItem('myrun_compte')||"{}");
+    if(c.num) numEl.value=c.num;
+  }
+  ouvrirMises();
+  window.scrollTo({top:0});
+}
+function etapeJouerFinie(){
+  // 2. Jouer avec solde fini -> cache le bloc jouer, le jeu devient principal
+  let j=document.getElementById('jouerSoldeJeu'); if(j) j.style.display='none';
+  let lm=document.getElementById('levelMsg'); if(lm) lm.style.display='none';
+  document.getElementById('game').style.display='block';
+  document.getElementById('score').style.display='block';
+  window.scrollTo({top:0});
+}
+function montrerJouerSolde(){
+  // Quand partie finie / mort / recommencer -> on re-montre le bloc jouer
+  let j=document.getElementById('jouerSoldeJeu'); if(j) j.style.display='block';
+  let lm=document.getElementById('levelMsg'); if(lm) lm.style.display='block';
+}
 function majBloqueCompte(){
   let b=document.getElementById('bloqueCompte');
   if(b) b.style.display = compteDebloque ? 'none' : 'block';
@@ -470,7 +500,10 @@ function inscrire(){
   if(num.length<9){document.getElementById('msgInscription').innerHTML='❌ Mets ton numéro MTN';return}
   if(mdp.length<4){document.getElementById('msgInscription').innerHTML='🔒 Mettre le code de votre compte';return}
   compteDebloque=true; majBloqueCompte();
-  localStorage.setItem('myrun_compte',JSON.stringify({nom:nom,num:num,mdp:mdp,solde:soldeMyRun,gain:0,total:soldeMyRun})); localStorage.setItem('myrun_mdp',mdp); document.getElementById('inscription').style.display='none'; document.getElementById('connexion').style.display='block'; document.getElementById('nomAffiche').innerHTML=nom; document.getElementById('soldeConnecte').innerText=soldeMyRun+' FCFA'; document.getElementById('num').value=num; notifAnim('✅ Bienvenue '+nom+' !','#25D366'); sauvegarderMaintenant();
+  localStorage.setItem('myrun_compte',JSON.stringify({nom:nom,num:num,mdp:mdp,solde:soldeMyRun,gain:0,total:soldeMyRun})); localStorage.setItem('myrun_mdp',mdp);
+  document.getElementById('nomAffiche').innerHTML=nom; document.getElementById('soldeConnecte').innerText=soldeMyRun+' FCFA'; document.getElementById('num').value=num; notifAnim('✅ Bienvenue '+nom+' ! Code fini, tableau de mise en principal !','#25D366'); sauvegarderMaintenant();
+  // ÉTAPE CODE FINIE -> TABLEAU DE MISE EN PRINCIPAL
+  etapeCodeFinie();
 }
 function seConnecter(){
   let mdp=document.getElementById('mdpLogin').value; let c=JSON.parse(localStorage.getItem('myrun_compte')||"{}");
@@ -482,7 +515,9 @@ function seConnecter(){
     if(last && parseInt(last)>soldeMyRun) soldeMyRun=parseInt(last);
     try{ let s=JSON.parse(localStorage.getItem('myrun_solde_'+c.num)||"null"); if(s && (s.total||0) > soldeMyRun){ soldeMyRun=s.total||0; } }catch(e){}
     gain=0;
-    document.getElementById('boxLogin').style.display='none'; document.getElementById('connexion').style.display='block'; document.getElementById('nomAffiche').innerText=c.nom; document.getElementById('soldeConnecte').innerText=soldeMyRun+' FCFA'; document.getElementById('num').value=c.num; majSoldeAffiche(false); majRejouerAffichage(); updateScore(); notifAnim('✅ Bon retour '+c.nom+' !','#25D366');
+    document.getElementById('nomAffiche').innerText=c.nom; document.getElementById('soldeConnecte').innerText=soldeMyRun+' FCFA'; document.getElementById('num').value=c.num; majSoldeAffiche(false); majRejouerAffichage(); updateScore(); notifAnim('✅ Bon retour '+c.nom+' ! Code fini, tableau de mise en principal !','#25D366');
+    // ÉTAPE CODE FINIE -> TABLEAU DE MISE EN PRINCIPAL
+    etapeCodeFinie();
   } else { document.getElementById('msgLogin').innerHTML='🔒 Mettre le code de votre compte'; compteDebloque=false; majBloqueCompte(); }
 }
 function changerCompte(){ sauvegarderMaintenant(); compteDebloque=false; majBloqueCompte(); localStorage.removeItem('myrun_compte'); document.getElementById('boxLogin').style.display='none'; document.getElementById('inscription').style.display='block'; document.getElementById('connexion').style.display='none'; }
@@ -537,10 +572,8 @@ function rejouerAvecSolde(){
   allerPage('jeu');
   document.getElementById('retrait').style.display='none';
   document.getElementById('paywall').style.display='none';
-  document.getElementById('game').style.display='block';
-  document.getElementById('score').style.display='block';
-  document.getElementById('levelMsg').style.display='block';
-  document.getElementById('levelMsg').innerHTML='🍄 Tu rejoues mode MARIO ! Mise '+mise+' FCFA - Solde Général '+soldeMyRun+' FCFA - ❤️❤️ 2 VIES ! 🎲 Obstacles imprévisibles ! Si tu perds, tu perds seulement ta mise !';
+  // ÉTAPE JOUER FINIE -> JEU EN PRINCIPAL
+  etapeJouerFinie();
   majSoldeAffiche(); sauvegarderMaintenant();
   unlockDirect();
 }
@@ -653,10 +686,11 @@ function unlock(){
   cacherRejouer();
   allerPage('jeu');
   document.getElementById('paywall').style.display='none';document.getElementById('popupDepot').style.display='none';document.getElementById('aide').style.display='none';document.getElementById('loading').style.display='block';document.getElementById('score').style.display='block';document.getElementById('game').style.display='block';document.getElementById('levelMsg').style.display='block';document.getElementById('levelMsg').innerHTML='🍄 Code validé ! Solde Général '+soldeMyRun+' FCFA (Mise '+mise+' FCFA ajoutée) ! Monde MARIO ! Saute bien haut ! ❤️❤️ 2 VIES !';updateScore();majSoldeAffiche(false);let pp=0;let load=setInterval(()=>{pp+=20;document.getElementById('fill').style.width=pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},80);
+  // Code dépôt fini -> jeu en principal aussi
+  setTimeout(()=>{ etapeJouerFinie(); },100);
 }
 function startCount(){let n=3;let cd=document.getElementById('count');cd.style.display='block';cd.innerHTML=n;let iv=setInterval(()=>{n--;if(n>0){cd.innerHTML=n}else if(n==0){cd.innerHTML='GO !';}else{clearInterval(iv);cd.style.display='none';started=true;obstaclesSautes=0;creerObstacles();let a=document.getElementById('musiqueFond');let v=document.getElementById('vagues');if(musiqueOn){a.play().catch(()=>{});if(v){v.volume=0.2;v.play().catch(()=>{})}}}},900);}
 let playerY=0, playerV=0, enAir=false;
-// --- SAUT CORRIGÉ : PLUS HAUT, PLUS LONG, PAS DE TRAVERSÉE ---
 let gravity=0.85, jumpForce=-18.5;
 function jump(){
   if(!verifierAccesCompte()) return;
@@ -733,6 +767,8 @@ function recommencerJeu(){
   allerPage('accueil');
   document.getElementById('retrait').style.display='none';document.getElementById('game').style.display='none';document.getElementById('score').style.display='none';document.getElementById('levelMsg').style.display='none';
   coins=0;lives=VIES_MAX;level=1;gain=0;mise=300;miseDejaAjoutee=false;over=false;started=false;pauseJeu=false;obstaclesSautes=0;aDejaPartage=false;playerY=0;playerV=0;enAir=false;jumping=false;lastScoreText="";
+  // On re-montre le bloc jouer pour la prochaine partie
+  montrerJouerSolde();
   majSoldeAffiche(false); majRejouerAffichage(); sauvegarderMaintenant();
   notifAnim('💾 Ton solde '+soldeMyRun+' FCFA est toujours là !','#25D366');
 }
@@ -781,17 +817,12 @@ function boucleJeu(t){
   for(let i=0;i<obstaclesActifs.length;i++){
     let o=obstaclesActifs[i];
     o.x-=vit; o.el.style.left=o.x+'px';
-    // --- COLLISION CORRIGÉE : PAS DE TRAVERSÉE ---
-    // Mario est à x 20-80, obstacle doit être pile dedans
-    // Il faut être VRAIMENT haut : playerY < -125, sinon c'est un HIT
     let toucheZone = (o.x < 75 && o.x > 15);
     let assezHaut = (playerY < -125);
-    // Hauteur réelle de l'obstacle : Tuyau / Bowser plus haut
     let hauteurObstacle = 55;
     if(o.cls==='tuyau' || o.nom==='Tuyau' || o.nom==='Tuyau vert') hauteurObstacle=65;
     if(o.cls==='bowser' || o.nom==='Bowser') hauteurObstacle=70;
     if(o.cls==='piranha' || o.nom==='Piranha') hauteurObstacle=60;
-    // Si Mario est bas, même en l'air un peu, il touche
     let marioBas = (70 - playerY);
     let hautObstacle = 65 + hauteurObstacle;
     let chevaucheHauteur = (marioBas < hautObstacle);
