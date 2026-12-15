@@ -18,7 +18,7 @@
 <button onclick="musiqueSuivante()" style="background:#FFCC00;color:black;padding:10px">⏭️ CHANGER MUSIQUE</button>
 <button onclick="toggleAide()" style="background:white;color:black;padding:10px">❓ AIDE</button>
 <div id="aide" style="display:none;background:white;padding:15px;border-radius:15px;text-align:left;font-size:15px;margin-top:10px;line-height:1.8">
-<b>COMMENT JOUER :</b><br>1. Crée ton compte, il reste enregistré<br>2. Choisis ta mise : 300 à 20000<br>3. Paie sur MTN MoMo au <b id="numAide">+242 TON NOUVEAU NUMERO</b><br>4. Fais capture et envoie-la<br>5. Reçois TON code sur WhatsApp<br>6. Tape TON code et joue ! <b>1 code = 1 partie !</b><br>7. Saute 8 obstacles = 1 niveau<br>8. ⚠️ 1 VIE ❤️ pour TOUT le jeu !<br>9. 💰 RETRAIT Niveau 2, 3, 4 et 5, à partir de <b>1050 FCFA</b> max <b>75000 FCFA</b> !<br>10. 🪙 Pièces = juste des POINTS !<br>11. Vitesse 1-2 = 7,5 ! 3-4-5 = 8 !<br>12. 💾 SOLDE SAUVEGARDÉ DANS TON COMPTE !<br>13. À partir du Niveau 3, TU CHOISIS ta somme !<br>14. 🦘 DOUBLE SAUT ! Appuie 2 fois vite pour sauter 2 fois en l'air !
+<b>COMMENT JOUER :</b><br>1. Crée ton compte, il reste enregistré<br>2. Choisis ta mise : 300 à 20000<br>3. Paie sur MTN MoMo au <b id="numAide">+242 TON NOUVEAU NUMERO</b><br>4. Fais capture et envoie-la<br>5. Reçois TON code sur WhatsApp<br>6. Tape TON code et joue ! <b>1 code = 1 partie !</b><br>7. Saute 8 obstacles = 1 niveau<br>8. ⚠️ 1 VIE ❤️ - SIMPLE TOUCHER = TU PERDS ! Ne touche même pas un peu !<br>9. 💰 RETRAIT Niveau 2, 3, 4 et 5, à partir de <b>1050 FCFA</b> max <b>75000 FCFA</b> !<br>10. 🪙 Pièces = juste des POINTS !<br>11. Vitesse 1-2 = 9 ! 3-4-5 = 9,5 ! Plus vite !<br>12. 💾 SOLDE SAUVEGARDÉ DANS TON COMPTE !<br>13. À partir du Niveau 3, TU CHOISIS ta somme !<br>14. 🦘 DOUBLE SAUT ! Appuie 2 fois vite !
 </div><br><br>
 <div id="inscription" style="background:white;padding:20px;border-radius:15px;margin-bottom:10px">
 <h3>📝 CRÉE TON COMPTE MY RUN</h3>
@@ -108,7 +108,7 @@
 <br>
 <button onclick="jump()" style="background:#25D366;color:white;padding:15px 30px;font-size:20px">🦘 SAUTER ⬆️</button>
 <button onclick="jump()" style="background:#FFCC00;color:black;padding:15px 20px;font-size:18px">🦘🦘 DOUBLE SAUT</button>
-<p style="font-size:13px">👆 Appuie 2 fois vite pour DOUBLE SAUT !</p>
+<p style="font-size:13px">👆 Appuie 2 fois vite pour DOUBLE SAUT ! ⚠️ Simple toucher = TU PERDS !</p>
 <div id="retrait" style="display:none;background:#25D366;color:white;padding:20px;border-radius:15px;margin-top:10px">
 <h3>🎉 RETRAIT DISPONIBLE !</h3><p id="gainFinal"></p>
 <p style="font-size:13px">Retrait de 1050 FCFA à 75000 FCFA - Niveau 2, 3, 4 et 5 - À partir du Niveau 3, TU CHOISIS ta somme !</p>
@@ -159,22 +159,14 @@ body{text-align:center;font-family:Arial;background:#87CEEB;margin:0;padding:10p
 .titre{font-size:38px}
 #game{width:100%;height:300px;background:linear-gradient(#87CEEB 0%,#87CEEB 30%,#FDE68A 30%,#FDE68A 55%,#333 55%,#333 100%);position:relative;overflow:hidden}
 .plage-decor{position:absolute;bottom:150px;left:0;width:100%;font-size:24px;white-space:nowrap}
-/* NUAGES - en CSS seulement, ne cale pas */
 .nuage{position:absolute;font-size:38px;z-index:3;will-change:transform;animation:nuageMove linear infinite}
 .n1{top:5px;animation-duration:22s}
 .n2{top:20px;animation-duration:30s;font-size:30px}
 .n3{top:0px;animation-duration:38s;font-size:45px}
 @keyframes nuageMove{from{transform:translateX(110vw)}to{transform:translateX(-90px)}}
-/* JOUEUR QUI COURT */
 #player{position:absolute;bottom:70px;left:20px;font-size:55px;z-index:10;transform:scaleX(-1);width:60px;height:65px;will-change:transform}
 #playerBody{position:absolute;top:0;left:0;width:100%;text-align:center;animation:cours 0.32s infinite}
-@keyframes cours{
-  0%{transform:translateY(0) rotate(-4deg) scale(1)}
-  25%{transform:translateY(-8px) rotate(2deg) scale(1.03)}
-  50%{transform:translateY(0) rotate(-2deg) scale(1)}
-  75%{transform:translateY(-8px) rotate(4deg) scale(1.03)}
-  100%{transform:translateY(0) rotate(-4deg) scale(1)}
-}
+@keyframes cours{0%{transform:translateY(0) rotate(-4deg) scale(1)}25%{transform:translateY(-8px) rotate(2deg) scale(1.03)}50%{transform:translateY(0) rotate(-2deg) scale(1)}75%{transform:translateY(-8px) rotate(4deg) scale(1.03)}100%{transform:translateY(0) rotate(-4deg) scale(1)}}
 #player.enlair #playerBody{animation:sautAir 0.5s ease-out forwards}
 @keyframes sautAir{0%{transform:translateY(0) rotate(-8deg) scale(1.05)}50%{transform:translateY(-10px) rotate(6deg) scale(1.1)}100%{transform:translateY(0) rotate(0deg)}}
 #player.double #playerBody{animation:doubleSaut 0.4s ease-out}
@@ -230,7 +222,8 @@ function rejouerAvecSolde(){ if(soldeMyRun >= 300){ mise = soldeMyRun >= 500 ? 5
 function retirerSolde(){ let total=soldeMyRun+gain; let montant=montantRetraitSolde||1050; if(total < 1050){ document.getElementById('msgSolde').innerHTML='❌ Il faut 1050 FCFA minimum. Tu as '+total+' FCFA.'; return; } if(montant < 1050){ document.getElementById('msgSolde').innerHTML='❌ Choisis au moins 1050 FCFA'; return; } if(montant > total){ document.getElementById('msgSolde').innerHTML='❌ Tu as seulement '+total+' FCFA.'; return; } if(montant > 75000) montant=75000; let reste=total-montant; let msg="Bonjour MY RUN, je veux retirer "+montant+" FCFA. Total: "+total+" FCFA. Il me restera "+reste+" FCFA. Mon numéro: "+document.getElementById('num').value; window.open("https://wa.me/"+NUMERO_BUSINESS+"?text="+encodeURIComponent(msg),"_blank"); document.getElementById('msgSolde').innerHTML='✅ Retrait '+montant+' FCFA envoyé ! Il te restera '+reste+' FCFA sauvegardé.'; if(gain>=montant){ gain-=montant; } else { let r=montant-gain; gain=0; soldeMyRun-=r; if(soldeMyRun<0) soldeMyRun=0; } majSoldeAffiche(); sauvegarderMaintenant(); }
 function unlockDirect(){ document.getElementById('loading').style.display='block'; let pp=0; let load=setInterval(()=>{pp+=20;document.getElementById('fill').style.width=pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},80); }
 function afficherZoneCode(){document.getElementById('attenteVerif').style.display='none';document.getElementById('zoneCode').style.display='block';document.getElementById('zoneCode').scrollIntoView({behavior:'smooth'});}
-function vitesseNiveau(niv){ if(niv<=2) return {vit:7.5, ecart:780}; return {vit:8, ecart:780}; }
+// --- VITESSE +1,5 : 1-2 = 9 / 3-4-5 = 9,5 ---
+function vitesseNiveau(niv){ if(niv<=2) return {vit:9, ecart:780}; return {vit:9.5, ecart:780}; }
 function obstaclesDuNiveau(niv){
   if(niv===1) return [{emoji:'🪨',type:'obstacle'},{emoji:'🕳️',type:'trou'},{emoji:'🪨',type:'obstacle'},{emoji:'🕳️',type:'trou'},{emoji:'🕳️',type:'trou'}];
   if(niv===2) return [{emoji:'🪨'},{emoji:'🦀'},{emoji:'⛱️'},{emoji:'🕳️',type:'trou'},{emoji:'🕳️',type:'trou'}];
@@ -270,9 +263,8 @@ function hashCode(str){let h=0;for(let i=0;i<str.length;i++){h=((h<<5)-h)+str.ch
 function genererHashValides(){ let vraisCodes=["MYRUN-7569","MYRUN-1234","MYRUN-2026","MYRUN-8811","MYRUN-4502","MYRUN-9910","MYRUN-3314","MYRUN-7701","MYRUN-6623","MYRUN-1089","MYRUN-2145","MYRUN-8730","MYRUN-5098","MYRUN-6421","MYRUN-1976","MYRUN-3840","MYRUN-9215","MYRUN-4567","MYRUN-7890","MYRUN-1357","MYRUN-2468","MYRUN-3690","MYRUN-5821","MYRUN-9143","MYRUN-6702","MYRUN-3189","MYRUN-7054","MYRUN-8420","MYRUN-1593","MYRUN-2764","MYRUN-4930","MYRUN-6187","MYRUN-7305","MYRUN-8412","MYRUN-9026","MYRUN-1748","MYRUN-2951","MYRUN-4637","MYRUN-5289","MYRUN-6934","MYRUN-8120","MYRUN-3476","MYRUN-5291","MYRUN-6840","MYRUN-9172","MYRUN-2039","MYRUN-4681","MYRUN-5913","MYRUN-7268","MYRUN-8345","MYRUN-1590","MYRUN-2749","MYRUN-3861","MYRUN-4932","MYRUN-6174","MYRUN-7083","MYRUN-8256","MYRUN-9417","MYRUN-1623","MYRUN-2789","MYRUN-3904","MYRUN-4167","MYRUN-5372","MYRUN-6498","MYRUN-7510","MYRUN-8624","MYRUN-9735","MYRUN-1846","MYRUN-2957","MYRUN-3072","MYRUN-4183","MYRUN-5294","MYRUN-6305","MYRUN-7416","MYRUN-8527","MYRUN-9638","MYRUN-1759","MYRUN-2860","MYRUN-3971","MYRUN-4082","MYRUN-5193","MYRUN-6204","MYRUN-7315","MYRUN-8426","MYRUN-9537","MYRUN-1648","MYRUN-2759","MYRUN-3860","MYRUN-4971","MYRUN-5082","MYRUN-6193","MYRUN-7204","MYRUN-8315","MYRUN-9426","MYRUN-1537","MYRUN-2648","MYRUN-3759","MYRUN-4860","MYRUN-5971","MYRUN-6082"]; let map={};vraisCodes.forEach(c=>{map[hashCode(c)]=true;});return map; }
 const CODES_VALIDES = genererHashValides();
 async function verifierCode(){ let codeBrut=document.getElementById('codeAcces').value.trim(); let num=document.getElementById('num').value; if(!codeBrut){document.getElementById('msgCode').innerHTML="❌ Mets ton code d’abord";return;} let code=codeBrut.toUpperCase(); if(code==="ADMIN-1980"){document.getElementById('msgCode').innerHTML="✅ Code ADMIN !";document.getElementById('zoneCode').style.display='none';unlock();return;} if(/^\d{4}$/.test(code)){ code="MYRUN-"+code; } if(codeDejaUtilise(code)){document.getElementById('msgCode').innerHTML="❌ Ce code a déjà été utilisé !";return;} try{ let r=await fetch(API+'/verifier-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:num,code})}); let d=await r.json(); if(d.ok){marquerCodeUtilise(code);document.getElementById('msgCode').innerHTML="✅ Code bon !";document.getElementById('zoneCode').style.display='none';unlock();return;} }catch(e){} if(CODES_VALIDES[hashCode(code)]){marquerCodeUtilise(code);document.getElementById('msgCode').innerHTML="✅ Code bon !";document.getElementById('zoneCode').style.display='none';unlock();return;} document.getElementById('msgCode').innerHTML="❌ Code invalide !"; }
-function unlock(){document.getElementById('paywall').style.display='none';document.getElementById('popupDepot').style.display='none';document.getElementById('aide').style.display='none';document.getElementById('loading').style.display='block';document.getElementById('score').style.display='block';document.getElementById('game').style.display='block';document.getElementById('levelMsg').style.display='block';document.getElementById('levelMsg').innerHTML='💰 Dépôt '+mise+' FCFA reçu ! Niveau 1 ! Saute 8 obstacles ! 1 VIE ! Vitesse 7,5 ! Double saut ON !';updateScore();majSoldeAffiche(false);let pp=0;let load=setInterval(()=>{pp+=20;document.getElementById('fill').style.width=pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},80);}
+function unlock(){document.getElementById('paywall').style.display='none';document.getElementById('popupDepot').style.display='none';document.getElementById('aide').style.display='none';document.getElementById('loading').style.display='block';document.getElementById('score').style.display='block';document.getElementById('game').style.display='block';document.getElementById('levelMsg').style.display='block';document.getElementById('levelMsg').innerHTML='💰 Dépôt '+mise+' FCFA reçu ! Niveau 1 ! Saute 8 obstacles ! 1 VIE ! Vitesse 9 ! Double saut ON ! Simple toucher = TU PERDS !';updateScore();majSoldeAffiche(false);let pp=0;let load=setInterval(()=>{pp+=20;document.getElementById('fill').style.width=pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},80);}
 function startCount(){let n=3;let cd=document.getElementById('count');cd.style.display='block';cd.innerHTML=n;let iv=setInterval(()=>{n--;if(n>0){cd.innerHTML=n}else if(n==0){cd.innerHTML='GO !';}else{clearInterval(iv);cd.style.display='none';started=true;obstaclesSautes=0;creerObstacles();let a=document.getElementById('musiqueFond');let v=document.getElementById('vagues');if(musiqueOn){a.play().catch(()=>{});if(v){v.volume=0.2;v.play().catch(()=>{})}}}},900);}
-// --- JOUEUR QUI COURT + DOUBLE SAUT - physique fluide ---
 let playerY=0, playerV=0, sautsUtilises=0, enAir=false;
 let gravity=0.9, jumpForce=-15, doubleJumpForce=-13;
 function jump(){
@@ -280,30 +272,14 @@ function jump(){
   if(sautsUtilises>=2) return;
   sonSaut();
   let pl=document.getElementById('player');
-  if(sautsUtilises===0){
-    // 1er saut
-    playerV=jumpForce; enAir=true; jumping=true; sautsUtilises=1;
-    pl.classList.add('enlair'); pl.classList.remove('double');
-    document.getElementById('playerBody').textContent='🦘';
-  } else if(sautsUtilises===1){
-    // 2ème saut - DOUBLE SAUT !
-    playerV=doubleJumpForce; sautsUtilises=2;
-    pl.classList.add('double');
-    document.getElementById('playerBody').textContent='🦘✨';
-    notifAnim('🦘🦘 DOUBLE SAUT !','#FFCC00');
-    setTimeout(()=>{ pl.classList.remove('double'); },400);
-  }
+  if(sautsUtilises===0){ playerV=jumpForce; enAir=true; jumping=true; sautsUtilises=1; pl.classList.add('enlair'); pl.classList.remove('double'); document.getElementById('playerBody').textContent='🦘'; }
+  else if(sautsUtilises===1){ playerV=doubleJumpForce; sautsUtilises=2; pl.classList.add('double'); document.getElementById('playerBody').textContent='🦘✨'; notifAnim('🦘🦘 DOUBLE SAUT !','#FFCC00'); setTimeout(()=>{ pl.classList.remove('double'); },400); }
 }
 function majJoueur(dt){
   if(!enAir) return;
   playerV+=gravity*dt;
   playerY+=playerV*dt;
-  if(playerY>=0){
-    playerY=0; playerV=0; enAir=false; jumping=false; sautsUtilises=0;
-    let pl=document.getElementById('player');
-    pl.classList.remove('enlair'); pl.classList.remove('double');
-    document.getElementById('playerBody').textContent='🏃🏿‍♂️';
-  }
+  if(playerY>=0){ playerY=0; playerV=0; enAir=false; jumping=false; sautsUtilises=0; let pl=document.getElementById('player'); pl.classList.remove('enlair'); pl.classList.remove('double'); document.getElementById('playerBody').textContent='🏃🏿‍♂️'; }
   let pl=document.getElementById('player');
   if(pl) pl.style.bottom=(70 - playerY)+'px';
   let ombre=document.getElementById('ombre');
@@ -348,11 +324,25 @@ function boucleJeu(t){
     p.el.style.left=p.x+'px';
     if(p.x<70 && p.x>10){ if(p.risquee) coins+=5; else coins+=1; p.x=800+Math.random()*500; }
   }
+  // --- SIMPLE TOUCHER = TU PERDS ---
+  // Zone de toucher élargie : 5 à 85 (au lieu de 0 à 70)
+  // Il faut être VRAIMENT haut : playerY < -95 sinon tu touches
   for(let i=0;i<obstaclesActifs.length;i++){
     let o=obstaclesActifs[i];
     o.x-=vit; o.el.style.left=o.x+'px';
-    if(o.x<70 && o.x>0 && enAir && !o.dejaSaute){ o.dejaSaute=true; obstaclesSautes++; if(obstaclesSautes>=8){ niveauSuivant(); } }
-    if(o.x<70 && o.x>0 && !enAir && !o.dejaSaute){ o.dejaSaute=true; hit(); }
+    let toucheZone = (o.x < 85 && o.x > 5);
+    let assezHaut = (playerY < -95);
+    if(toucheZone && !o.dejaSaute){
+      if(assezHaut){
+        o.dejaSaute=true; obstaclesSautes++;
+        if(obstaclesSautes>=8){ niveauSuivant(); }
+      } else {
+        o.dejaSaute=true;
+        if(o.type==='trou'){ notifAnim('🕳️ TOMBÉ !','#ff3333'); }
+        else { notifAnim('💥 TOUCHÉ ! TU PERDS !','#ff3333'); }
+        hit();
+      }
+    }
     if(o.x<-80){ o.x=1400+Math.random()*600; o.dejaSaute=false; }
   }
   updateScore();
