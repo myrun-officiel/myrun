@@ -40,7 +40,7 @@ function getCodes(){try{return JSON.parse(localStorage.getItem('myrun_codes')||"
 function saveCodes(c){localStorage.setItem('myrun_codes',JSON.stringify(c))}
 function voirPreuves(){
   let preuves=JSON.parse(localStorage.getItem('myrun_preuves')||"[]");
-  if(preuves.length==0){document.getElementById('preuves').innerHTML="<p>Aucune capture pour le moment. Les captures arrivent aussi sur ton serveur.</p>";return;}
+  if(preuves.length==0){document.getElementById('preuves').innerHTML="<p>Aucune capture pour le moment.</p>";return;}
   let h="";preuves.forEach(p=>{h+='<div class="carte">📱 '+p.num+' | Mise '+p.mise+' FCFA<br><small>'+p.date+'</small><br><img src="'+p.photo+'" style="width:100%;border-radius:10px;margin-top:8px"><br><button class="ok" onclick="remplir(\''+p.num+'\',\''+p.mise+'\')">✅ Créer code pour lui</button></div>'});
   document.getElementById('preuves').innerHTML=h;
 }
@@ -50,7 +50,7 @@ try{
 let r=await fetch(API+'/joueurs');let d=await r.json();
 if(!d||d.length==0){document.getElementById('joueurs').innerHTML="<p>Aucun joueur pour le moment.</p>";return;}
 let h="<p><b>Joueurs :</b></p>";d.forEach(j=>{h+='<div class="carte">📱 '+ (j.numero||j.num||'?') +' | Mise '+(j.mise||'?')+' FCFA<br><small>'+(j.nom||'')+'</small><br><button class="ok" onclick="remplir(\''+(j.numero||j.num)+'\',\''+(j.mise||300)+'\')">✅ Créer code pour lui</button></div>'});document.getElementById('joueurs').innerHTML=h;
-}catch(e){document.getElementById('joueurs').innerHTML="<p>⚠️ Serveur pas joignable. Essaie Actualiser.</p>";}
+}catch(e){document.getElementById('joueurs').innerHTML="<p>⚠️ Serveur pas joignable.</p>";}
 try{let r2=await fetch(API+'/winners');let w=await r2.json();if(w&&w.length>0){let hw="";w.forEach(x=>{hw+='<div class="carte">🏆 '+(x.nom||'')+' - '+(x.numero||'')+' - Total '+(x.total||'')+' FCFA</div>'});document.getElementById('winners').innerHTML=hw;}}catch(e){}
 }
 function actualiser(){voirJoueurs();afficher();voirPreuves();}
@@ -60,7 +60,6 @@ let num=document.getElementById('num').value;let mise=document.getElementById('m
 if(num.length<9){alert("Mets le numéro");return;}
 let codesDeja = getCodes();
 let idx=getIndex();
-// On saute les codes déjà utilisés pour ne jamais donner 2 fois le même
 while(idx<listeCodesAdmin.length && codesDeja.find(c=>c.code===listeCodesAdmin[idx])){ idx++; }
 if(idx>=listeCodesAdmin.length){alert("Plus de codes !");return;}
 let code=listeCodesAdmin[idx];setIndex(idx+1);
@@ -72,6 +71,6 @@ afficher();
 }
 function copier(code){navigator.clipboard.writeText(code);alert("Code copié : "+code)}
 function afficher(){let codes=getCodes();let h="";if(codes.length==0)h="<p>Aucun code pour le moment.</p>";codes.forEach(c=>{let wa=formatWA(c.num);h+='<div class="carte">📱 '+c.num+' | Mise '+c.mise+' FCFA<br>Code : <b>'+c.code+'</b><br><small>'+c.date+'</small><br><button onclick="copier(\''+c.code+'\')">📋 Copier</button> <a href="https://wa.me/'+wa+'?text='+encodeURIComponent("Bonjour, voici ton code MY RUN : "+c.code+" Mets-le dans le jeu pour jouer !")+'" target="_blank"><button class="ok">📲 Envoyer sur WhatsApp</button></a></div>'});document.getElementById('liste').innerHTML=h;}
-function effacer(){if(confirm("Effacer tous les codes ? ATTENTION : si tu effaces, tu risques de redonner les mêmes codes. Tu es sûr ?")){saveCodes([]);afficher();}}
+function effacer(){if(confirm("Effacer tous les codes ? ATTENTION : tu risques de redonner les mêmes codes. Tu es sûr ?")){saveCodes([]);afficher();}}
 </script>
 </body></html>
