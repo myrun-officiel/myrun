@@ -26,7 +26,7 @@
   <button onclick="toggleAide()" class="btnGhost">❓ AIDE</button>
 </div>
 <div id="aide" style="display:none" class="card aideCard">
-<b>COMMENT JOUER :</b> 1. Crée ton compte 2. Mets ton code 3. Dépôt 300-20000 4. Paie MTN MoMo <b id="numAide">+242 TON NOUVEAU NUMERO</b> 5. Reçois ton code 6. Tape ton code = Solde 7. Choisis ta mise, clique JOUER = Solde diminue 8. Saute 8 obstacles = 1 niveau = <b>+200 FCFA</b> 9. Retrait 1050-75000
+<b>COMMENT JOUER :</b> 1. Crée ton compte 2. Mets ton code 3. Dépôt 300-20000 4. Paie MoMoPay <b>059127</b> 5. Reçois ton code 6. Tape ton code = Solde 7. Choisis ta mise, clique JOUER = Solde diminue 8. Saute 8 obstacles = 1 niveau = <b>+200 FCFA</b> 9. Retrait 1050-75000
 </div>
 <div id="bloqueCompte" class="card cardGreen" style="display:none;text-align:center;padding:8px">
 <h3 style="margin:0;font-size:15px">🔒 Mettre le code de votre compte</h3>
@@ -71,7 +71,7 @@
 <div id="pageDepot" class="page pageGrid" style="display:none">
 <div class="colGauche">
 <div id="paywall" class="card cardYellow">
-<h3 class="cardTitle">💳 DÉPÔT MTN MoMo</h3>
+<h3 class="cardTitle">💳 DÉPÔT MoMoPay</h3>
 <input id="num" placeholder="Ton numéro MTN MoMo" class="input">
 <button onclick="ouvrirMises()" class="btnDark">💸 PAYER À MY RUN</button>
 <div id="zoneMises" style="display:none" class="card innerWhite">
@@ -113,17 +113,18 @@
 </div>
 </div>
 </div>
-<!-- POPUP DEPOT CAPTURE - PLEIN ECRAN, TOUT SE VOIT -->
 <div id="popupDepot" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,27,45,0.92);z-index:300;overflow-y:auto;padding:12px">
 <div class="card" style="max-width:520px;margin:10px auto;border:3px solid #FFCC00;padding:14px">
-<h3 style="margin:0">💳 DÉPÔT MTN MoMo</h3><p id="depotDetail" style="margin:6px 0"></p>
-<p style="margin:4px 0">MTN : <b id="mtnSolde">- - -</b> → MY RUN : <b id="myrunSolde">0 FCFA</b></p>
-<p style="margin:8px 0;font-size:14px;line-height:1.6"><b>1. Paie au : <span class="numBusiness">+242 TON NOUVEAU NUMERO</span></b><br><b>2. Fais capture d'écran de ton paiement</b><br><b>3. Choisis ta capture ici :</b></p>
-<label style="display:block;background:#FFCC00;padding:16px;border-radius:12px;text-align:center;font-weight:800;font-size:16px;cursor:pointer">📸 CHOISIR MA CAPTURE<input type="file" id="captureInput" accept="image/*" class="input" style="display:none"></label>
+<h3 style="margin:0">💳 DÉPÔT MoMoPay</h3><p id="depotDetail" style="margin:6px 0"></p>
+<p style="margin:4px 0">MoMoPay MY RUN : <b style="font-size:18px">059127</b></p>
+<p style="margin:8px 0;font-size:14px;line-height:1.7;background:#FFF8DC;padding:10px;border-radius:10px"><b>1. Tape *105#</b><br><b>2. MoMoPay → 1) Payer</b><br><b>3. Identifiant marchand : 059127</b><br><b>4. Mets le montant exact</b><br><b>5. Valide avec ton PIN MoMo</b><br><b>6. Copie ton ID transaction ici 👇</b></p>
+<input id="idTransaction" placeholder="ID transaction MoMo ex: 121323..." class="input" style="border:2px solid #25D366;font-weight:bold">
+<label style="display:block;background:#FFCC00;padding:16px;border-radius:12px;text-align:center;font-weight:800;font-size:16px;cursor:pointer">📸 + CAPTURE (obligatoire)<input type="file" id="captureInput" accept="image/*" class="input" style="display:none"></label>
 <img id="previewCapture" style="max-width:100%;width:100%;border-radius:10px;margin-top:10px;display:none;border:2px solid #25D366">
-<button onclick="envoyerCapture()" class="btnPrimary" style="padding:16px;font-size:16px;margin-top:10px">📸 ENVOYER MA CAPTURE</button>
+<button onclick="envoyerCapture()" class="btnPrimary" style="padding:16px;font-size:16px;margin-top:10px">✅ J'AI PAYÉ - ENVOYER POUR VÉRIFICATION</button>
 <button onclick="fermerDepot()" class="btnGhost" style="padding:12px;margin-top:8px">❌ Annuler</button>
 <p id="depotMsg" style="margin:8px 0 0;text-align:center"></p>
+<p style="font-size:11px;color:#666;text-align:center;margin:6px 0 0">Vérification par MY RUN. Pour le 100% automatique, il faut l'API MTN Collection sur ton serveur.</p>
 </div>
 </div>
 <div id="pageJeu" class="page pageGrid" style="display:none">
@@ -369,6 +370,7 @@ function installerPWA(){ if(deferredPrompt){ deferredPrompt.prompt(); deferredPr
 if('serviceWorker' in navigator){ window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
 const NUMERO_BUSINESS = "242XXXXXXXXX";
 const NUMERO_AFFICHE = "+242 06 XX XX XX XX";
+const MARCHAND_ID = "059127";
 const LIEN_JEU = "https://myrun-officiel.github.io/myrun/jeu.html";
 document.querySelectorAll('.numBusiness').forEach(e=>e.innerText=NUMERO_AFFICHE);
 document.getElementById('numAide').innerText=NUMERO_AFFICHE;
@@ -449,14 +451,14 @@ function ouvrirMises(){ if(!verifierAccesCompte()) return; let n=document.getEle
 function taperMise(){let v=parseInt(document.getElementById('inputMise').value)||300;if(v<300)v=300;if(v>20000)v=20000;document.getElementById('inputMise').value=v;document.getElementById('sliderMise').value=v;mise=v; miseDejaAjoutee=false; document.getElementById('miseChoisie').innerHTML='<b>Tu vas déposer : '+v+' FCFA</b>';document.getElementById('btnMiseTexte').innerHTML=v;}
 function sliderMise(){let v=parseInt(document.getElementById('sliderMise').value);document.getElementById('inputMise').value=v;mise=v; miseDejaAjoutee=false; document.getElementById('miseChoisie').innerHTML='<b>Tu vas déposer : '+v+' FCFA</b>';document.getElementById('btnMiseTexte').innerHTML=v;}
 function changerMise(d){let v=(mise||300)+d;if(v<300)v=300;if(v>20000)v=20000;mise=v; miseDejaAjoutee=false; document.getElementById('inputMise').value=v;document.getElementById('sliderMise').value=v;document.getElementById('miseChoisie').innerHTML='<b>Tu vas déposer : '+v+' FCFA</b>';document.getElementById('btnMiseTexte').innerHTML=v;}
-function ouvrirDepot(){ if(!verifierAccesCompte()) return; document.getElementById('popupDepot').style.display='block';document.getElementById('depotDetail').innerHTML='Tu mets <b>'+mise+' FCFA</b> de MTN vers MY RUN<br>Ce montant va augmenter ton solde !';document.getElementById('mtnSolde').innerHTML=mise+' FCFA';document.getElementById('myrunSolde').innerHTML='0 FCFA';}
+function ouvrirDepot(){ if(!verifierAccesCompte()) return; document.getElementById('popupDepot').style.display='block';document.getElementById('depotDetail').innerHTML='Tu mets <b>'+mise+' FCFA</b> via MoMoPay <b>059127</b><br>Ce montant va augmenter ton solde !';document.getElementById('mtnSolde').innerHTML=mise+' FCFA';document.getElementById('myrunSolde').innerHTML='0 FCFA';}
 function fermerDepot(){document.getElementById('popupDepot').style.display='none';}
 let captureBase64=""; let capInput=document.getElementById('captureInput');
 if(capInput){capInput.addEventListener('change',function(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){captureBase64=ev.target.result;let img=document.getElementById('previewCapture');img.src=captureBase64;img.style.display='block';};r.readAsDataURL(f);});}
-async function envoyerCapture(){ if(!verifierAccesCompte()) return; let num=document.getElementById('num').value; if(!captureBase64){document.getElementById('depotMsg').innerHTML='❌ Choisis d’abord ta capture';return;} document.getElementById('depotMsg').innerHTML='⏳ Envoi...'; let preuves=JSON.parse(localStorage.getItem('myrun_preuves')||"[]"); preuves.unshift({num:num,mise:mise,photo:captureBase64,date:new Date().toLocaleString()}); localStorage.setItem('myrun_preuves',JSON.stringify(preuves)); try{await fetch(API+'/preuve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:num,mise:mise,photo:captureBase64})});}catch(e){} try{await fetch(API+'/demande-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:num,nom:document.getElementById('nomJoueur').value||"Joueur",mise:mise})});}catch(e){} document.getElementById('depotMsg').innerHTML='✅ Capture envoyée ! Attends ton code, ton Solde va augmenter de '+mise+' FCFA !'; setTimeout(()=>{lancerAttente5min()},800); }
+async function envoyerCapture(){ if(!verifierAccesCompte()) return; let num=document.getElementById('num').value; let idTx=document.getElementById('idTransaction') ? document.getElementById('idTransaction').value.trim() : ""; if(!idTx){document.getElementById('depotMsg').innerHTML='❌ Mets ton ID transaction MoMo';return;} if(!captureBase64){document.getElementById('depotMsg').innerHTML='❌ Choisis d’abord ta capture';return;} document.getElementById('depotMsg').innerHTML='⏳ Envoi...'; let preuves=JSON.parse(localStorage.getItem('myrun_preuves')||"[]"); preuves.unshift({num:num,mise:mise,photo:captureBase64,idTransaction:idTx,marchand:MARCHAND_ID,date:new Date().toLocaleString()}); localStorage.setItem('myrun_preuves',JSON.stringify(preuves)); try{await fetch(API+'/preuve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:num,mise:mise,photo:captureBase64,idTransaction:idTx,marchand:MARCHAND_ID})});}catch(e){} try{await fetch(API+'/demande-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:num,nom:document.getElementById('nomJoueur').value||"Joueur",mise:mise,idTransaction:idTx})});}catch(e){} document.getElementById('depotMsg').innerHTML='✅ Envoyé ! ID '+idTx+' - Attends ton code, ton Solde va augmenter de '+mise+' FCFA !'; setTimeout(()=>{lancerAttente5min()},800); }
 function confirmerDepot(){envoyerCapture();}
 function ajouterMiseAuSolde(){ if(miseDejaAjoutee) return; let avant=soldeMyRun; soldeMyRun+=mise; miseDejaAjoutee=true; soldeAvantPartie=soldeMyRun; majSoldeAffiche(); sauvegarderMaintenant(); notifAnim('💰 +'+mise+' FCFA dépôt ! Solde : '+soldeMyRun+' FCFA','#25D366'); let el=document.getElementById('msgSoldeCode'); if(el) el.innerHTML='💰 Solde : '+avant+' + '+mise+' = <b>'+soldeMyRun+' FCFA</b> ✅'; }
-async function demanderCodeWhatsApp(){ if(!verifierAccesCompte()) return; let numJoueur=document.getElementById('num').value;let nomJ=document.getElementById('nomJoueur').value||"Joueur";let miseJoueur=mise||300; if(numJoueur.length<9){alert("Mets ton numéro d’abord");return;} try{await fetch(API+'/demande-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:numJoueur,nom:nomJ,mise:miseJoueur})});}catch(e){} let message="Bonjour MY RUN ! Je veux mon code.%0A%0AMon numéro : "+numJoueur+"%0AMa mise : "+miseJoueur+" FCFA%0AJ'ai payé, envoyez-moi mon code SVP 🙏"; window.open("https://wa.me/"+NUMERO_BUSINESS+"?text="+message,"_blank"); lancerAttente5min(); }
+async function demanderCodeWhatsApp(){ if(!verifierAccesCompte()) return; let numJoueur=document.getElementById('num').value;let nomJ=document.getElementById('nomJoueur').value||"Joueur";let miseJoueur=mise||300; if(numJoueur.length<9){alert("Mets ton numéro d’abord");return;} try{await fetch(API+'/demande-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:numJoueur,nom:nomJ,mise:miseJoueur})});}catch(e){} let message="Bonjour MY RUN ! Je veux mon code.%0A%0AMon numéro : "+numJoueur+"%0AMa mise : "+miseJoueur+" FCFA%0AMarchand MoMoPay : 059127%0AJ'ai payé, envoyez-moi mon code SVP 🙏"; window.open("https://wa.me/"+NUMERO_BUSINESS+"?text="+message,"_blank"); lancerAttente5min(); }
 function lancerAttente5min(){document.getElementById('popupDepot').style.display='none';document.getElementById('attenteVerif').style.display='block';document.getElementById('zoneCode').style.display='none';let temps=300;let timer=setInterval(()=>{temps--;let m=Math.floor(temps/60);let s=temps%60;if(s<10)s="0"+s;if(m<10)m="0"+m;document.getElementById('timerVerif').innerHTML=m+":"+s;document.getElementById('barVerif').style.width=(temps/300*100)+"%";if(temps<=0){clearInterval(timer);document.getElementById('attenteVerif').style.display='none';document.getElementById('zoneCode').style.display='block';}},1000);}
 function codeDejaUtilise(code){try{let liste=JSON.parse(localStorage.getItem('myrun_codes_utilises')||'[]');return liste.includes(code);}catch(e){return false}}
 function marquerCodeUtilise(code){try{let liste=JSON.parse(localStorage.getItem('myrun_codes_utilises')||'[]');if(!liste.includes(code)){liste.push(code);localStorage.setItem('myrun_codes_utilises',JSON.stringify(liste));}}catch(e){}}
