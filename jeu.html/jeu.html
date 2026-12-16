@@ -101,9 +101,12 @@ button:active{transform:scale(.97)}
 @media(max-width:700px){.wrap{max-width:520px;padding:6px 10px}.pageGrid{grid-template-columns:1fr}.colDroite{display:none}#pageJeu .colDroite{display:flex}#pageSolde .colDroite{display:flex}#pageRetrait .colDroite{display:flex}#pageDepot .colDroite{display:flex}#pageAccueil .colDroite{display:flex}#pageDepot{overflow-y:auto !important}}
 @media(min-width:701px) and (max-width:1024px){.wrap{max-width:920px}#game{height:280px}}
 @media(min-width:1025px){.wrap{max-width:1240px}#game{height:320px}.heroMario{width:70px;height:78px}}
-/* FIX BOUTON SAUTER - TOUJOURS VISIBLE */
+/* FIX BOUTON SAUTER - PETIT, EN DESSOUS, NE CACHE RIEN */
 #pageJeu{overflow-y:auto !important;padding-bottom:10px !important}
-.btnJump{display:block !important;position:sticky !important;bottom:70px !important;z-index:60 !important;background:#E52521 !important;color:white !important;font-size:20px !important;padding:16px !important;margin-top:10px !important;box-shadow:0 6px 16px rgba(0,0,0,0.35) !important}
+#game{height:190px !important;min-height:170px !important}
+.btnJump{display:block !important;position:relative !important;bottom:auto !important;z-index:1 !important;background:#E52521 !important;color:white !important;font-size:16px !important;padding:10px !important;margin-top:6px !important;width:100% !important;box-shadow:none !important}
+@media(min-width:701px){#game{height:260px !important}}
+@media(min-width:1025px){#game{height:300px !important}}
 </style>
 <script>
 const GAIN_PAR_NIVEAU=200;let deferredPrompt=null;window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBanner').style.display='block';});function installerPWA(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('installBanner').style.display='none';});}else{alert("Sur Android : Menu ⋮ > Ajouter à l'écran d'accueil.\nSur iPhone : Partager ⬆️ > Sur l'écran d'accueil.");}}if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
