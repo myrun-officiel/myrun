@@ -26,7 +26,7 @@
   <button onclick="toggleAide()" class="btnGhost">❓ AIDE</button>
 </div>
 <div id="aide" style="display:none" class="card aideCard">
-<b>COMMENT JOUER :</b> 1. Crée ton compte 2. Mets ton code 3. Dépôt 300-20000 4. Paie MTN MoMo <b id="numAide">+242 TON NOUVEAU NUMERO</b> 5. Reçois ton code 6. Tape ton code = Solde 7. Choisis ta mise, clique MISER = Solde diminue 8. Saute 8 obstacles = 1 niveau = <b>+200 FCFA</b> 9. Retrait 1050-75000
+<b>COMMENT JOUER :</b> 1. Crée ton compte 2. Mets ton code 3. Dépôt 300-20000 4. Paie MTN MoMo <b id="numAide">+242 TON NOUVEAU NUMERO</b> 5. Reçois ton code 6. Tape ton code = Solde 7. Choisis ta mise, clique JOUER = Solde diminue 8. Saute 8 obstacles = 1 niveau = <b>+200 FCFA</b> 9. Retrait 1050-75000
 </div>
 <div id="bloqueCompte" class="card cardGreen" style="display:none;text-align:center;padding:8px">
 <h3 style="margin:0;font-size:15px">🔒 Mettre le code de votre compte</h3>
@@ -123,28 +123,33 @@
 </div>
 </div>
 </div>
-<!-- PAGE JEU - AVIATOR -->
-<div id="pageJeu" class="page pageJeuAviator" style="display:none">
-<div class="aviatorBar">
-  <div class="aviatorSolde">💰 <b id="soldeJeu">0 FCFA</b><small>Solde Général</small></div>
-  <div class="aviatorMise">
-    <label>Miser</label>
-    <div class="aviatorInputRow">
-      <button onclick="changerMiseAviator(-100)" class="aviMinus">−</button>
-      <input id="inputRejouerJeu" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouerJeu()" class="aviInput">
-      <button onclick="changerMiseAviator(100)" class="aviPlus">+</button>
-    </div>
-    <small id="rejouerJeuChoisi">Gain 200 / niveau</small>
-  </div>
-  <button onclick="rejouerAvecSolde()" class="aviBtnJouer">▶️ MISER</button>
-  <button id="btnQuitterPleinEcran" onclick="sortirPleinEcranJeu()" style="display:none" class="aviQuit">❌</button>
+<div id="pageJeu" class="page pageGrid" style="display:none">
+<div class="colGauche">
+<div id="jouerSoldeJeu" class="card" style="border:2px solid #FFCC00">
+<h3 style="margin:0 0 6px">🔁 JOUER AVEC MON SOLDE</h3>
+<p style="font-size:12px;margin:0;color:#666">Solde : <b id="soldeJeu">0 FCFA</b> | Choisis et joue direct !</p>
+<div class="stepper">
+<button onclick="changerRejouerJeu(-500)" class="btnRed">-500</button>
+<button onclick="changerRejouerJeu(-100)" class="btnLight">-100</button>
+<input id="inputRejouerJeu" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouerJeu()" class="inputMise">
+<button onclick="changerRejouerJeu(100)" class="btnGreen">+100</button>
+<button onclick="changerRejouerJeu(500)" class="btnGreen">+500</button>
 </div>
-<div style="display:none"><input id="sliderRejouerJeu" type="range" min="300" max="20000" step="100" value="300" oninput="sliderRejouerJeu()"><div id="jouerSoldeJeu"></div></div>
+<input id="sliderRejouerJeu" type="range" min="300" max="20000" step="100" value="300" oninput="sliderRejouerJeu()" style="width:100%">
+<div class="rowBtns">
+<button onclick="choisirToutRejouer()" class="btnYellow">💰 TOUT</button>
+<button onclick="choisirMoitiéRejouer()" class="btnGhost">½ MOITIÉ</button>
+</div>
+<p id="rejouerJeuChoisi" class="pillYellow">Tu vas jouer : 300 FCFA - Gain 200 / niveau ! Reste : 0 FCFA</p>
+<button onclick="rejouerAvecSolde()" class="btnYellow" style="width:100%">🔁 JOUER - 2 VIES ❤️❤️</button>
+</div>
 <div id="loading" style="display:none">Chargement... 0%<div id="bar"><div id="fill"></div></div></div>
 <div id="count">3</div>
-<div id="score" class="scoreAviator" style="display:none">💰 Pièces: 0 | ❤️❤️ Vies: 2 | ⭐ Niveau: 1 | 🎁 Gain: 0</div>
+<div id="score" class="card" style="display:none;padding:8px;margin-bottom:6px">💰 Pièces: 0 | ❤️❤️ Vies: 2 | ⭐ Niveau: 1 | 🎁 Gain: 0</div>
 <div id="levelMsg" class="card cardGreen" style="display:none;padding:8px"></div>
-<div id="game">
+</div>
+<div class="colDroite">
+<div id="game" style="display:none">
 <div class="nuage n1">☁️</div><div class="nuage n2">☁️</div><div class="nuage n3">☁️</div>
 <div class="mario-decor">🧱 ❓ 🧱 ❓ 🧱 🏰 🧱 ❓ 🧱</div>
 <div class="mario-sol">🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫</div>
@@ -156,10 +161,16 @@
 <div id="pauseNiveau" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(37,211,102,0.95);color:white;text-align:center;padding-top:20px;z-index:20"><h2>🎉 BRAVO !</h2><p id="texteNiveau"></p><button onclick="passerNiveau()" style="background:white;color:#25D366;padding:12px;font-size:16px">➡️ NIVEAU SUIVANT</button><br><br><button onclick="ouvrirRetraitDepuisNiveau()" style="background:#FFCC00;color:black;padding:12px;font-size:16px;display:none" id="btnRetraitNiveau">💰 RETIRER MAINTENANT</button></div>
 <div id="perduTout" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(255,0,0,0.9);color:white;text-align:center;padding-top:20px;z-index:30"><h2>😢 TU AS PERDU TES 2 VIES !</h2><p id="textePerdu"></p>
 <div style="background:white;color:black;padding:10px;border-radius:12px;margin:8px;text-align:center">
-<p style="margin:0 0 6px"><b>🔁 REJOUER - Petite case Aviator :</b></p>
-<div class="aviatorBar" style="background:white;box-shadow:none"><div class="aviatorMise" style="color:black"><label style="color:#666">Miser</label><div class="aviatorInputRow" style="background:#eee"><button onclick="changerRejouerMort(-100)" class="aviMinus">−</button><input id="inputRejouerMort" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouerMort()" class="aviInput" style="color:black"><button onclick="changerRejouerMort(100)" class="aviPlus">+</button></div></div><button onclick="rejouerAvecSolde()" style="background:#25D366;color:white;padding:12px;font-size:15px;width:90%;border-radius:10px">🔁 REJOUER</button></div>
-<input id="sliderRejouerMort" type="range" min="300" max="20000" step="100" value="300" oninput="sliderRejouerMort()" style="width:90%;margin-top:6px;display:none">
+<p style="margin:0 0 6px"><b>🔁 REJOUER AVEC TON SOLDE :</b></p>
+<button onclick="changerRejouerMort(-500)" style="background:#ff3333;color:white;padding:8px">-500</button>
+<button onclick="changerRejouerMort(-100)" style="background:#ff9999;color:black;padding:8px">-100</button>
+<input id="inputRejouerMort" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouerMort()" style="padding:8px;width:80px;border-radius:10px;border:2px solid #FFCC00;text-align:center;font-size:16px;font-weight:bold">
+<button onclick="changerRejouerMort(100)" style="background:#25D366;color:white;padding:8px">+100</button>
+<button onclick="changerRejouerMort(500)" style="background:#25D366;color:white;padding:8px">+500</button>
+<br>
+<input id="sliderRejouerMort" type="range" min="300" max="20000" step="100" value="300" oninput="sliderRejouerMort()" style="width:90%;margin-top:6px">
 <p id="rejouerMortChoisi" style="background:#FFCC00;padding:6px;border-radius:10px;font-weight:bold;font-size:13px">Tu vas rejouer : 300 FCFA - Gain 200 / niveau !</p>
+<button onclick="rejouerAvecSolde()" style="background:#25D366;color:white;padding:12px;font-size:15px;width:90%">🔁 REJOUER - 2 VIES ❤️❤️</button>
 </div>
 <p style="background:white;color:black;padding:8px;border-radius:10px;margin:8px">💾 Ton solde restant est sauvegardé !</p><button onclick="recommencerJeu()" style="background:white;color:red;padding:12px;font-size:15px">🔄 REJOUER / RECHARGER</button><br><button onclick="allerSolde()" style="background:#FFCC00;color:black;padding:10px;font-size:14px">💰 VOIR MON SOLDE</button><br><button onclick="allerPage('depot')" style="background:#25D366;color:white;padding:10px;font-size:14px">💳 NOUVEAU DÉPÔT</button></div>
 <div id="popupPartage" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.92);color:white;text-align:center;padding-top:16px;z-index:40">
@@ -168,15 +179,20 @@
 <button onclick="partagerPourVie()" style="background:#25D366;color:white;padding:12px;font-size:15px;width:85%">📲 PARTAGER + GAGNER 1 VIE</button>
 <br><button onclick="abandonnerPartage()" style="background:white;color:red;padding:10px;font-size:14px">❌ NON, J'ABANDONNE</button>
 <div style="background:white;color:black;padding:10px;border-radius:12px;margin:8px;text-align:center">
-<p style="margin:0 0 6px"><b>🔁 OU REJOUER :</b></p>
-<div class="aviatorBar" style="background:white;box-shadow:none"><div class="aviatorMise"><label style="color:#666">Miser</label><div class="aviatorInputRow" style="background:#eee"><button onclick="changerRejouerMort(-100)" class="aviMinus">−</button><input id="inputRejouerMort2" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouerMort2()" class="aviInput" style="color:black"><button onclick="changerRejouerMort(100)" class="aviPlus">+</button></div></div></div>
+<p style="margin:0 0 6px"><b>🔁 OU REJOUER AVEC TON SOLDE :</b></p>
+<button onclick="changerRejouerMort(-500)" style="background:#ff3333;color:white;padding:8px">-500</button>
+<button onclick="changerRejouerMort(-100)" style="background:#ff9999;color:black;padding:8px">-100</button>
+<input id="inputRejouerMort2" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouerMort2()" style="padding:8px;width:80px;border-radius:10px;border:2px solid #FFCC00;text-align:center;font-size:16px;font-weight:bold">
+<button onclick="changerRejouerMort(100)" style="background:#25D366;color:white;padding:8px">+100</button>
+<button onclick="changerRejouerMort(500)" style="background:#25D366;color:white;padding:8px">+500</button>
 <p id="rejouerMortChoisi2" style="background:#FFCC00;padding:6px;border-radius:10px;font-weight:bold;font-size:13px">Tu vas rejouer : 300 FCFA</p>
-<button onclick="rejouerAvecSolde()" style="background:#FFCC00;color:black;padding:12px;font-size:15px;width:90%">🔁 REJOUER (2 VIES)</button>
+<button onclick="rejouerAvecSolde()" style="background:#FFCC00;color:black;padding:12px;font-size:15px;width:90%">🔁 REJOUER AVEC MON SOLDE (2 VIES)</button>
 </div>
 <p id="msgPartage" style="font-size:13px;color:#FFCC00"></p>
 </div>
 </div>
-<button onclick="jump()" class="btnJumpSmall" id="btnSauterJeu">🍄 SAUTER</button>
+<button onclick="jump()" class="btnJump">🍄 SAUTER ⬆️</button>
+</div>
 </div>
 <div id="pageSolde" class="page pageGrid" style="display:none">
 <div class="colGauche">
@@ -186,9 +202,17 @@
 <p class="pillGreen" style="margin:6px 0">🔁 <b>SOLDE BOUGE EN LIVE</b> - Mise = - , Gain = +200 / niveau 💰</p>
 <div id="blocRejouer" style="display:none" class="card innerWhite">
 <p style="margin:0 0 6px"><b>😢 TU ES MORT - 🔁 REJOUER :</b></p>
-<div class="aviatorBar" style="background:#F7F8FA;box-shadow:none;color:black"><div class="aviatorMise"><label style="color:#666">Miser</label><div class="aviatorInputRow" style="background:#eee"><button onclick="changerRejouer(-100)" class="aviMinus">−</button><input id="inputRejouer" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouer()" class="aviInput" style="color:black"><button onclick="changerRejouer(100)" class="aviPlus">+</button></div></div><button onclick="rejouerAvecSolde()" class="aviBtnJouer">▶️ MISER</button></div>
-<input id="sliderRejouer" type="range" min="300" max="20000" step="100" value="300" oninput="sliderRejouer()" style="width:100%;display:none">
+<div class="stepper">
+<button onclick="changerRejouer(-500)" class="btnRed">-500</button>
+<button onclick="changerRejouer(-100)" class="btnLight">-100</button>
+<input id="inputRejouer" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouer()" class="inputMise">
+<button onclick="changerRejouer(100)" class="btnGreen">+100</button>
+<button onclick="changerRejouer(500)" class="btnGreen">+500</button>
+</div>
+<input id="sliderRejouer" type="range" min="300" max="20000" step="100" value="300" oninput="sliderRejouer()" style="width:100%">
+<div class="rowBtns"><button onclick="choisirToutRejouer()" class="btnYellow">💰 TOUT</button><button onclick="choisirMoitiéRejouer()" class="btnGhost">½ MOITIÉ</button></div>
 <p id="rejouerChoisi" class="pillYellow">Tu vas rejouer : 300 FCFA - Gain 200 / niveau !</p>
+<button onclick="rejouerAvecSolde()" class="btnYellow" style="width:100%">🔁 REJOUER - 2 VIES ❤️❤️</button>
 </div>
 <p id="msgMortSolde" style="display:none" class="pillRed">😢 Tu es mort, choisis ton montant pour rejouer !</p>
 <button onclick="allerPage('depot')" class="btnDark">💳 NOUVEAU DÉPÔT →</button>
@@ -243,7 +267,7 @@
 </div>
 </div>
 </div>
-<!-- BARRE DU BAS VRAI JEU : 5 ICONES CLASSEES -->
+<!-- BARRE DU BAS VRAI JEU -->
 <nav id="navApp">
 <button onclick="retourPage()" class="navBack">⬅️</button>
 <button onclick="allerPage('accueil')" id="btnNavAccueil" class="navItem"><span class="navIcon">🏠</span><span>Accueil</span></button>
@@ -287,18 +311,8 @@ button:active{transform:scale(.97)}
 .pillYellow{background:#FFCC00;padding:6px;border-radius:10px;font-weight:bold;font-size:12px;text-align:center}.pillGreen{background:#E8F5E9;padding:6px;border-radius:10px;font-size:12px}.pillRed{background:#FFE0E0;padding:6px;border-radius:10px;font-size:12px}
 .soldeTop{display:flex;justify-content:space-between;align-items:center;background:#0F1B2D;color:white;padding:10px;border-radius:10px}.soldeTop b{font-size:18px}
 .soldeGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.soldeGrid>div{background:#F7F8FA;padding:8px;border-radius:10px}.soldeGrid small{display:block;color:#6B7A90}.soldeGrid b{font-size:14px}
-.aviatorBar{background:#111;color:white;border-radius:14px;padding:8px 10px;display:flex;align-items:center;gap:10px;width:100%;flex:0 0 auto;box-shadow:0 4px 12px rgba(0,0,0,.2)}
-.aviatorSolde{display:flex;flex-direction:column;line-height:1;min-width:110px}.aviatorSolde b{font-size:15px;color:#FFCC00}.aviatorSolde small{font-size:10px;color:#aaa}
-.aviatorMise{display:flex;flex-direction:column;gap:2px;flex:1}.aviatorMise label{font-size:11px;color:#aaa}.aviatorMise small{font-size:10px;color:#FFCC00}
-.aviatorInputRow{display:flex;align-items:center;gap:4px;background:#222;border-radius:10px;padding:3px}
-.aviInput{flex:1;min-width:0;background:transparent;border:none;color:white;text-align:center;font-size:18px;font-weight:800;outline:none}
-.aviMinus,.aviPlus{background:#333;color:white;width:30px;height:30px;border-radius:8px;font-size:18px;padding:0;flex:0 0 auto}
-.aviBtnJouer{background:#25D366;color:white;padding:12px 18px;font-size:14px;border-radius:12px;flex:0 0 auto}
-.aviQuit{background:#333;color:white;padding:8px 10px;border-radius:10px}
-.scoreAviator{background:rgba(0,0,0,.75);color:white;padding:6px 10px;border-radius:10px;font-size:12px;font-weight:700;text-align:center;margin:0;flex:0 0 auto}
-.pageJeuAviator{display:flex !important;flex-direction:column !important;gap:8px !important}
-#game{width:100%;max-width:100%;height:300px;background:linear-gradient(#5C94FC 0%,#5C94FC 55%,#C84C0C 55%,#C84C0C 65%,#8B4513 65%,#8B4513 100%);position:relative;overflow:hidden;border-radius:14px;flex:1 1 auto;min-height:260px}
-.btnJumpSmall{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#E52521;color:white;padding:10px 18px;font-size:14px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.35);z-index:30;width:auto;min-width:130px}
+.btnJump{background:#E52521;color:white;padding:12px;font-size:18px;width:100%;border-radius:12px;margin-top:6px;flex:0 0 auto}
+#game{width:100%;max-width:100%;height:210px;background:linear-gradient(#5C94FC 0%,#5C94FC 55%,#C84C0C 55%,#C84C0C 65%,#8B4513 65%,#8B4513 100%);position:relative;overflow:hidden;border-radius:12px;flex:1 1 auto;min-height:180px}
 .mario-decor{position:absolute;top:45px;left:0;width:100%;font-size:22px;white-space:nowrap;z-index:2}
 .mario-sol{position:absolute;bottom:40px;left:0;width:100%;font-size:14px;white-space:nowrap;z-index:1}
 .nuage{position:absolute;font-size:28px;z-index:3;will-change:transform;animation:nuageMove linear infinite}
@@ -315,7 +329,6 @@ button:active{transform:scale(.97)}
 .obstacle{position:absolute;bottom:45px;font-size:36px;z-index:5;will-change:transform}
 .obstacle.tuyau{font-size:44px;bottom:42px}.obstacle.goomba{font-size:34px}.obstacle.koopa{font-size:34px}.obstacle.piranha{font-size:38px}.obstacle.bowser{font-size:44px}.obstacle.feu{font-size:34px}
 .piece{position:absolute;bottom:60px;font-size:22px;z-index:5;will-change:transform}.piece.risquee{font-size:26px}
-/* BARRE DU BAS VRAI JEU */
 #navApp{position:fixed;bottom:0;left:0;width:100%;max-width:100%;height:64px;background:#0F1B2D;display:flex;justify-content:space-around;align-items:flex-end;padding:0 6px 6px;z-index:100;border-top:1px solid #1B2F4A;overflow:visible}
 .navItem{background:none;color:#8A9AB0;font-size:18px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;flex:1;padding:4px;position:relative}
 .navItem span{font-size:10px;font-weight:700}
@@ -332,17 +345,16 @@ button:active{transform:scale(.97)}
 .colGauche,.colDroite{display:flex;flex-direction:column;gap:8px;min-width:0}
 .colGauche>* , .colDroite>*{flex:1 1 auto}
 #listeJoueurs{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
-body.jeu-plein-ecran .topbar, body.jeu-plein-ecran #navApp, body.jeu-plein-ecran #pageInfo, body.jeu-plein-ecran .hero, body.jeu-plein-ecran .rowBtns, body.jeu-plein-ecran #aide, body.jeu-plein-ecran #bloqueCompte, body.jeu-plein-ecran #installBanner{display:none !important}
-body.jeu-plein-ecran .wrap{max-width:100% !important;width:100% !important;height:100vh !important;padding:0 !important;gap:0 !important}
-body.jeu-plein-ecran #pageJeu{height:100vh !important;padding:0 !important;gap:0 !important}
-body.jeu-plein-ecran .aviatorBar{border-radius:0 !important}
-body.jeu-plein-ecran #game{border-radius:0 !important;flex:1 1 auto}
-body.jeu-plein-ecran #player{bottom:70px !important;font-size:72px !important;width:80px !important;height:85px !important}
-body.jeu-plein-ecran .mario-decor{top:70px !important;font-size:34px !important}
-body.jeu-plein-ecran .mario-sol{bottom:55px !important;font-size:24px !important}
-body.jeu-plein-ecran .obstacle{bottom:60px !important;font-size:58px !important}
-body.jeu-plein-ecran .obstacle.tuyau{font-size:72px !important}
-@media(max-width:700px){ .wrap{max-width:520px;padding:6px 10px} .pageGrid{grid-template-columns:1fr} .aviatorSolde{min-width:90px} }
+@media(max-width:700px){
+  .wrap{max-width:520px;padding:6px 10px}
+  .pageGrid{grid-template-columns:1fr}
+  .colDroite{display:none}
+  #pageJeu .colDroite{display:flex}
+  #pageSolde .colDroite{display:flex}
+  #pageRetrait .colDroite{display:flex}
+  #pageDepot .colDroite{display:flex}
+  #pageAccueil .colDroite{display:flex}
+}
 </style>
 <script>
 const GAIN_PAR_NIVEAU = 200;
@@ -356,18 +368,13 @@ const LIEN_JEU = "https://myrun-officiel.github.io/myrun/jeu.html";
 document.querySelectorAll('.numBusiness').forEach(e=>e.innerText=NUMERO_AFFICHE);
 document.getElementById('numAide').innerText=NUMERO_AFFICHE;
 const API="https://myrun-g9ex.onrender.com";
-function changerMiseAviator(d){ montantRejouerChoisi+=d; majRejouerJeuAffichage(); majRejouerAffichage(); majRejouerMortAffichage(); }
-function entrerPleinEcranJeu(){ document.body.classList.add('jeu-plein-ecran'); let b=document.getElementById('btnQuitterPleinEcran'); if(b) b.style.display='block'; try{ if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{}); }catch(e){} }
-function sortirPleinEcranJeu(){ document.body.classList.remove('jeu-plein-ecran'); let b=document.getElementById('btnQuitterPleinEcran'); if(b) b.style.display='none'; try{ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }catch(e){} allerPage('jeu'); }
-document.addEventListener('fullscreenchange', ()=>{ if(!document.fullscreenElement){ document.body.classList.remove('jeu-plein-ecran'); let b=document.getElementById('btnQuitterPleinEcran'); if(b) b.style.display='none'; } });
 let compteDebloque=false;
 function majBloqueCompte(){ let b=document.getElementById('bloqueCompte'); if(b) b.style.display = compteDebloque ? 'none' : 'block'; }
 function majSoldeTop(){ let t=document.getElementById('soldeTop'); if(t) t.textContent = compteDebloque ? (soldeMyRun+gain)+' FCFA' : '🔒 Bloqué'; }
 function verifierAccesCompte(){ if(compteDebloque) return true; majBloqueCompte(); let box=document.getElementById('boxLogin'); if(box && box.style.display!=='none'){ document.getElementById('msgLogin').innerHTML='🔒 Mettre le code de votre compte'; } else { notifAnim('🔒 Mettre le code de votre compte','#ff3333'); } allerPageForceAccueil(); return false; }
-function allerPageForceAccueil(){ sortirPleinEcranJeuSansNav(); pageActuelle='accueil'; document.getElementById('pageAccueil').style.display='grid'; document.getElementById('pageJeu').style.display='none'; document.getElementById('pageSolde').style.display='none'; document.getElementById('pageDepot').style.display='none'; document.getElementById('pageRetrait').style.display='none'; let info=document.getElementById('nomPageActuelle'); if(info) info.textContent='Accueil 🏠'; window.scrollTo({top:0}); }
-function sortirPleinEcranJeuSansNav(){ document.body.classList.remove('jeu-plein-ecran'); let b=document.getElementById('btnQuitterPleinEcran'); if(b) b.style.display='none'; try{ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }catch(e){} }
+function allerPageForceAccueil(){ pageActuelle='accueil'; ['accueil','jeu','solde','depot','retrait'].forEach(p=>{ let el=document.getElementById('page'+p.charAt(0).toUpperCase()+p.slice(1)); if(el) el.style.display = (p==='accueil') ? 'grid' : 'none'; }); let info=document.getElementById('nomPageActuelle'); if(info) info.textContent='Accueil 🏠'; window.scrollTo({top:0}); }
 let pageActuelle='accueil'; let historiquePages=['accueil']; let nomsPages={accueil:'Accueil 🏠', jeu:'Jeu 🎮', solde:'Solde 💰', depot:'Dépôt 💳', retrait:'Retrait 💸'};
-function allerPage(nom, sansHistorique){ if(!nomsPages[nom]) nom='accueil'; if(nom!=='accueil' && !compteDebloque){ verifierAccesCompte(); return; } if(nom!=='jeu'){ sortirPleinEcranJeuSansNav(); } if(!sansHistorique && nom!==pageActuelle){ historiquePages.push(nom); if(historiquePages.length>20) historiquePages.shift(); } pageActuelle=nom; document.getElementById('pageAccueil').style.display = (nom==='accueil') ? 'grid' : 'none'; document.getElementById('pageJeu').style.display = (nom==='jeu') ? 'flex' : 'none'; document.getElementById('pageSolde').style.display = (nom==='solde') ? 'grid' : 'none'; document.getElementById('pageDepot').style.display = (nom==='depot') ? 'grid' : 'none'; document.getElementById('pageRetrait').style.display = (nom==='retrait') ? 'grid' : 'none'; ['Accueil','Jeu','Solde','Depot','Retrait'].forEach(b=>{ let btn=document.getElementById('btnNav'+b); if(btn) btn.classList.toggle('actif', b.toLowerCase()===nom); }); let info=document.getElementById('nomPageActuelle'); if(info) info.textContent=nomsPages[nom]; window.scrollTo({top:0}); }
+function allerPage(nom, sansHistorique){ if(!nomsPages[nom]) nom='accueil'; if(nom!=='accueil' && !compteDebloque){ verifierAccesCompte(); return; } if(!sansHistorique && nom!==pageActuelle){ historiquePages.push(nom); if(historiquePages.length>20) historiquePages.shift(); } pageActuelle=nom; ['accueil','jeu','solde','depot','retrait'].forEach(p=>{ let el=document.getElementById('page'+p.charAt(0).toUpperCase()+p.slice(1)); if(el) el.style.display = (p===nom) ? 'grid' : 'none'; }); ['Accueil','Jeu','Solde','Depot','Retrait'].forEach(b=>{ let btn=document.getElementById('btnNav'+b); if(btn) btn.classList.toggle('actif', b.toLowerCase()===nom); }); let info=document.getElementById('nomPageActuelle'); if(info) info.textContent=nomsPages[nom]; window.scrollTo({top:0}); }
 function retourPage(){ if(historiquePages.length>1){ historiquePages.pop(); let prev=historiquePages[historiquePages.length-1]; allerPage(prev, true); notifAnim('⬅️ Retour : '+nomsPages[prev],'#111'); } else { notifAnim('⬅️ Tu es déjà sur Accueil','#111'); } }
 function allerSolde(){ if(!verifierAccesCompte()) return; allerPage('solde'); }
 let VIES_MAX=2; let joueurMort=false; let coins=0,lives=2,level=1,gain=0,mise=300,soldeMyRun=0,jumping=false,over=false,started=false,pauseJeu=false,musiqueOn=true,argentPerdu=0;
@@ -388,7 +395,7 @@ function fermerTousLesPopups(){ let ids=['popupPartage','perduTout','pauseNiveau
 function afficherRejouerSiMort(){ joueurMort=true; let bloc=document.getElementById('blocRejouer'); if(bloc) bloc.style.display='block'; let msgMort=document.getElementById('msgMortSolde'); if(msgMort) msgMort.style.display='block'; majRejouerMortAffichage(); majRejouerAffichage(); }
 function cacherRejouer(){ joueurMort=false; let bloc=document.getElementById('blocRejouer'); if(bloc) bloc.style.display='none'; let msgMort=document.getElementById('msgMortSolde'); if(msgMort) msgMort.style.display='none'; }
 function majRejouerMortAffichage(){ let total=soldeMyRun+gain; let maxR=Math.min(total,20000); if(maxR<300) maxR=300; if(montantRejouerChoisi>maxR) montantRejouerChoisi=maxR; if(montantRejouerChoisi<300) montantRejouerChoisi=300; let inp=document.getElementById('inputRejouerMort'); if(inp) inp.value=montantRejouerChoisi; let inp2=document.getElementById('inputRejouerMort2'); if(inp2) inp2.value=montantRejouerChoisi; let sld=document.getElementById('sliderRejouerMort'); if(sld){ sld.max=maxR; sld.value=montantRejouerChoisi; } let reste=total-montantRejouerChoisi; if(reste<0) reste=0; let a1=document.getElementById('rejouerMortChoisi'); if(a1) a1.innerHTML='Tu vas rejouer : <b>'+montantRejouerChoisi+' FCFA</b> - Gain '+GAIN_PAR_NIVEAU+' / niveau ! Reste : <b>'+reste+' FCFA</b>'; let a2=document.getElementById('rejouerMortChoisi2'); if(a2) a2.innerHTML='Tu vas rejouer : <b>'+montantRejouerChoisi+' FCFA</b> - Solde : <b>'+total+' FCFA</b>'; }
-function majRejouerJeuAffichage(){ let total=soldeMyRun+gain; let maxR=Math.min(total,20000); if(maxR<300) maxR=300; if(montantRejouerChoisi>maxR) montantRejouerChoisi=maxR; if(montantRejouerChoisi<300) montantRejouerChoisi=300; let inp=document.getElementById('inputRejouerJeu'); if(inp) inp.value=montantRejouerChoisi; let sld=document.getElementById('sliderRejouerJeu'); if(sld){ sld.max=maxR; sld.value=montantRejouerChoisi; } let reste=total-montantRejouerChoisi; if(reste<0) reste=0; let sj=document.getElementById('soldeJeu'); if(sj) sj.textContent=(soldeMyRun+gain)+' FCFA'; let aff=document.getElementById('rejouerJeuChoisi'); if(aff) aff.innerHTML='Gain '+GAIN_PAR_NIVEAU+' / niveau - Reste : '+reste+' FCFA'; }
+function majRejouerJeuAffichage(){ let total=soldeMyRun+gain; let maxR=Math.min(total,20000); if(maxR<300) maxR=300; if(montantRejouerChoisi>maxR) montantRejouerChoisi=maxR; if(montantRejouerChoisi<300) montantRejouerChoisi=300; let inp=document.getElementById('inputRejouerJeu'); if(inp) inp.value=montantRejouerChoisi; let sld=document.getElementById('sliderRejouerJeu'); if(sld){ sld.max=maxR; sld.value=montantRejouerChoisi; } let reste=total-montantRejouerChoisi; if(reste<0) reste=0; let sj=document.getElementById('soldeJeu'); if(sj) sj.textContent=(soldeMyRun+gain)+' FCFA'; let aff=document.getElementById('rejouerJeuChoisi'); if(aff) aff.innerHTML='Tu vas jouer : <b>'+montantRejouerChoisi+' FCFA</b> - Gain '+GAIN_PAR_NIVEAU+' / niveau ! Reste : <b>'+reste+' FCFA</b>'; }
 function taperRejouerJeu(){ montantRejouerChoisi=parseInt(document.getElementById('inputRejouerJeu').value)||300; majRejouerJeuAffichage(); majRejouerAffichage(); majRejouerMortAffichage(); }
 function sliderRejouerJeu(){ montantRejouerChoisi=parseInt(document.getElementById('sliderRejouerJeu').value); majRejouerJeuAffichage(); majRejouerAffichage(); majRejouerMortAffichage(); }
 function changerRejouerJeu(d){ montantRejouerChoisi+=d; majRejouerJeuAffichage(); majRejouerAffichage(); majRejouerMortAffichage(); }
@@ -417,8 +424,8 @@ function choisirToutRetrait(){ montantRetraitChoisi=Math.min(soldeMyRun+gain,750
 function choisirMoitiéRetrait(){ montantRetraitChoisi=Math.floor(Math.min(soldeMyRun+gain,75000)/2); if(montantRetraitChoisi<1050) montantRetraitChoisi=1050; majAffichageRetrait(); }
 function taperRetraitSolde(){ montantRetraitSolde=parseInt(document.getElementById('inputRetraitSolde').value)||1050; let total=soldeMyRun+gain; let reste=total-montantRetraitSolde; if(reste<0) reste=0; document.getElementById('retraitSoldeChoisi').innerHTML='Tu vas retirer <b>'+montantRetraitSolde+' FCFA</b> - Reste <b>'+reste+' FCFA</b>'; }
 function changerRetraitSolde(d){ montantRetraitSolde+=d; document.getElementById('inputRetraitSolde').value=montantRetraitSolde; taperRetraitSolde(); }
-// === CORRECTION SOLDE : MISE RETIREE TOUT DE SUITE ===
-function rejouerAvecSolde(){ if(!verifierAccesCompte()) return; fermerTousLesPopups(); fusionAuto(); let totalGeneral=soldeMyRun; if(totalGeneral < 300){ document.getElementById('msgSolde').innerHTML='❌ Pas assez. Solde '+totalGeneral+' FCFA. Il faut 300 min. Va sur Dépôt !'; allerPage('depot'); return; } let montantChoisi=montantRejouerChoisi||300; if(montantChoisi<300) montantChoisi=300; if(montantChoisi>totalGeneral){ document.getElementById('msgSolde').innerHTML='❌ Tu as seulement '+totalGeneral+' FCFA. Choisis moins.'; allerPage('solde'); return; } if(montantChoisi>20000) montantChoisi=20000; soldeAvantPartie=soldeMyRun; mise=montantChoisi; miseEnCours=montantChoisi; miseDejaAjoutee=true; soldeMyRun -= mise; if(soldeMyRun<0) soldeMyRun=0; notifAnim('💸 -'+mise+' FCFA misé ! Solde : '+soldeMyRun+' FCFA','#ff3333'); cacherRejouer(); coins=0;lives=VIES_MAX;level=1;gain=0;over=false;started=false;pauseJeu=false;obstaclesSautes=0; aDejaPartage=false; playerY=0; playerV=0; enAir=false; jumping=false; let pl=document.getElementById('player'); if(pl){ pl.classList.remove('enlair'); pl.style.bottom='50px'; document.getElementById('playerBody').textContent='👨‍🔧'; } allerPage('jeu'); document.getElementById('retrait').style.display='none'; document.getElementById('paywall').style.display='none'; document.getElementById('game').style.display='block'; document.getElementById('score').style.display='block'; document.getElementById('levelMsg').style.display='block'; document.getElementById('levelMsg').innerHTML='💸 Tu as misé '+mise+' FCFA - Solde restant '+soldeMyRun+' FCFA - ❤️❤️ 2 VIES ! Gagne +'+GAIN_PAR_NIVEAU+' FCFA par niveau !'; majSoldeAffiche(); sauvegarderMaintenant(); entrerPleinEcranJeu(); unlockDirect(); }
+// === CORRECTION SOLDE VRAI JEU ===
+function rejouerAvecSolde(){ if(!verifierAccesCompte()) return; fermerTousLesPopups(); fusionAuto(); let totalGeneral=soldeMyRun; if(totalGeneral < 300){ document.getElementById('msgSolde').innerHTML='❌ Pas assez. Solde '+totalGeneral+' FCFA. Il faut 300 min. Va sur Dépôt !'; allerPage('depot'); return; } let montantChoisi=montantRejouerChoisi||300; if(montantChoisi<300) montantChoisi=300; if(montantChoisi>totalGeneral){ document.getElementById('msgSolde').innerHTML='❌ Tu as seulement '+totalGeneral+' FCFA. Choisis moins.'; allerPage('solde'); return; } if(montantChoisi>20000) montantChoisi=20000; soldeAvantPartie=soldeMyRun; mise=montantChoisi; miseEnCours=montantChoisi; miseDejaAjoutee=true; soldeMyRun -= mise; if(soldeMyRun<0) soldeMyRun=0; notifAnim('💸 -'+mise+' FCFA misé ! Solde : '+soldeMyRun+' FCFA','#ff3333'); cacherRejouer(); coins=0;lives=VIES_MAX;level=1;gain=0;over=false;started=false;pauseJeu=false;obstaclesSautes=0; aDejaPartage=false; playerY=0; playerV=0; enAir=false; jumping=false; let pl=document.getElementById('player'); if(pl){ pl.classList.remove('enlair'); pl.style.bottom='50px'; document.getElementById('playerBody').textContent='👨‍🔧'; } allerPage('jeu'); document.getElementById('retrait').style.display='none'; document.getElementById('paywall').style.display='none'; document.getElementById('game').style.display='block'; document.getElementById('score').style.display='block'; document.getElementById('levelMsg').style.display='block'; document.getElementById('levelMsg').innerHTML='💸 Tu as misé '+mise+' FCFA - Solde restant '+soldeMyRun+' FCFA - ❤️❤️ 2 VIES ! Gagne +'+GAIN_PAR_NIVEAU+' FCFA par niveau !'; majSoldeAffiche(); sauvegarderMaintenant(); unlockDirect(); }
 function retirerSolde(){ if(!verifierAccesCompte()) return; allerPage('retrait'); let total=soldeMyRun+gain; let montant=montantRetraitSolde||1050; if(total < 1050){ document.getElementById('msgSolde').innerHTML='❌ Il faut 1050 min. Tu as '+total+' FCFA.'; return; } if(montant < 1050){ document.getElementById('msgSolde').innerHTML='❌ Choisis au moins 1050 FCFA'; return; } if(montant > total){ document.getElementById('msgSolde').innerHTML='❌ Tu as seulement '+total+' FCFA.'; return; } if(montant > 75000) montant=75000; let reste=total-montant; let msg="Bonjour MY RUN, je veux retirer "+montant+" FCFA. Total: "+total+" FCFA. Il me restera "+reste+" FCFA. Mon numéro: "+document.getElementById('num').value; window.open("https://wa.me/"+NUMERO_BUSINESS+"?text="+encodeURIComponent(msg),"_blank"); document.getElementById('msgSolde').innerHTML='✅ Retrait '+montant+' FCFA envoyé ! Reste '+reste+' FCFA.'; fusionAuto(); if(montant>soldeMyRun) montant=soldeMyRun; soldeMyRun-=montant; gain=0; majSoldeAffiche(); sauvegarderMaintenant(); }
 function unlockDirect(){ document.getElementById('loading').style.display='block'; let pp=0; let load=setInterval(()=>{pp+=20;document.getElementById('fill').style.width=pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},80); }
 function afficherZoneCode(){document.getElementById('attenteVerif').style.display='none';document.getElementById('zoneCode').style.display='block';}
@@ -453,7 +460,7 @@ function hashCode(str){let h=0;for(let i=0;i<str.length;i++){h=((h<<5)-h)+str.ch
 function genererHashValides(){ let vraisCodes=["MYRUN-7569","MYRUN-1234","MYRUN-2026","MYRUN-8811","MYRUN-4502","MYRUN-9910","MYRUN-3314","MYRUN-7701","MYRUN-6623","MYRUN-1089","MYRUN-2145","MYRUN-8730","MYRUN-5098","MYRUN-6421","MYRUN-1976","MYRUN-3840","MYRUN-9215","MYRUN-4567","MYRUN-7890","MYRUN-1357","MYRUN-2468","MYRUN-3690","MYRUN-5821","MYRUN-9143","MYRUN-6702","MYRUN-3189","MYRUN-7054","MYRUN-8420","MYRUN-1593","MYRUN-2764","MYRUN-4930","MYRUN-6187","MYRUN-7305","MYRUN-8412","MYRUN-9026","MYRUN-1748","MYRUN-2951","MYRUN-4637","MYRUN-5289","MYRUN-6934","MYRUN-8120","MYRUN-3476","MYRUN-5291","MYRUN-6840","MYRUN-9172","MYRUN-2039","MYRUN-4681","MYRUN-5913","MYRUN-7268","MYRUN-8345","MYRUN-1590","MYRUN-2749","MYRUN-3861","MYRUN-4932","MYRUN-6174","MYRUN-7083","MYRUN-8256","MYRUN-9417","MYRUN-1623","MYRUN-2789","MYRUN-3904","MYRUN-4167","MYRUN-5372","MYRUN-6498","MYRUN-7510","MYRUN-8624","MYRUN-9735","MYRUN-1846","MYRUN-2957","MYRUN-3072","MYRUN-4183","MYRUN-5294","MYRUN-6305","MYRUN-7416","MYRUN-8527","MYRUN-9638","MYRUN-1759","MYRUN-2860","MYRUN-3971","MYRUN-4082","MYRUN-5193","MYRUN-6204","MYRUN-7315","MYRUN-8426","MYRUN-9537","MYRUN-1648","MYRUN-2759","MYRUN-3860","MYRUN-4971","MYRUN-5082","MYRUN-6193","MYRUN-7204","MYRUN-8315","MYRUN-9426","MYRUN-1537","MYRUN-2648","MYRUN-3759","MYRUN-4860","MYRUN-5971","MYRUN-6082"]; let map={};vraisCodes.forEach(c=>{map[hashCode(c)]=true;});return map; }
 const CODES_VALIDES = genererHashValides();
 async function verifierCode(){ if(!verifierAccesCompte()) return; let codeBrut=document.getElementById('codeAcces').value.trim(); let num=document.getElementById('num').value; if(!codeBrut){document.getElementById('msgCode').innerHTML="❌ Mets ton code d’abord";return;} let code=codeBrut.toUpperCase(); if(code==="ADMIN-1980"){document.getElementById('msgCode').innerHTML="✅ Code ADMIN !";document.getElementById('zoneCode').style.display='none'; ajouterMiseAuSolde(); unlock(); return;} if(/^\d{4}$/.test(code)){ code="MYRUN-"+code; } if(codeDejaUtilise(code)){document.getElementById('msgCode').innerHTML="❌ Ce code a déjà été utilisé !";return;} try{ let r=await fetch(API+'/verifier-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:num,code})}); let d=await r.json(); if(d.ok){marquerCodeUtilise(code);document.getElementById('msgCode').innerHTML="✅ Code bon !";document.getElementById('zoneCode').style.display='none'; ajouterMiseAuSolde(); unlock(); return;} }catch(e){} if(CODES_VALIDES[hashCode(code)]){marquerCodeUtilise(code);document.getElementById('msgCode').innerHTML="✅ Code bon !";document.getElementById('zoneCode').style.display='none'; ajouterMiseAuSolde(); unlock(); return;} document.getElementById('msgCode').innerHTML="❌ Code invalide !"; }
-function unlock(){ if(!verifierAccesCompte()) return; soldeAvantPartie=soldeMyRun; lives=VIES_MAX; miseEnCours=0; cacherRejouer(); allerPage('jeu'); document.getElementById('paywall').style.display='none';document.getElementById('popupDepot').style.display='none';document.getElementById('aide').style.display='none';document.getElementById('loading').style.display='block';document.getElementById('score').style.display='block';document.getElementById('game').style.display='block';document.getElementById('levelMsg').style.display='block';document.getElementById('levelMsg').innerHTML='🍄 Code validé ! Solde '+soldeMyRun+' FCFA ! Choisis ta mise en haut et clique MISER ! ❤️❤️ 2 VIES ! +'+GAIN_PAR_NIVEAU+' / niveau';updateScore();majSoldeAffiche(false);let pp=0;let load=setInterval(()=>{pp+=20;document.getElementById('fill').style.width=pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';}},80); }
+function unlock(){ if(!verifierAccesCompte()) return; soldeAvantPartie=soldeMyRun; lives=VIES_MAX; miseEnCours=0; cacherRejouer(); allerPage('jeu'); document.getElementById('paywall').style.display='none';document.getElementById('popupDepot').style.display='none';document.getElementById('aide').style.display='none';document.getElementById('loading').style.display='block';document.getElementById('score').style.display='block';document.getElementById('game').style.display='block';document.getElementById('levelMsg').style.display='block';document.getElementById('levelMsg').innerHTML='🍄 Code validé ! Solde '+soldeMyRun+' FCFA ! Choisis ta mise et clique JOUER, ton solde va diminuer de ta mise ! ❤️❤️ 2 VIES ! +'+GAIN_PAR_NIVEAU+' / niveau';updateScore();majSoldeAffiche(false);let pp=0;let load=setInterval(()=>{pp+=20;document.getElementById('fill').style.width=pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';}},80); }
 function startCount(){let n=3;let cd=document.getElementById('count');cd.style.display='block';cd.innerHTML=n;let iv=setInterval(()=>{n--;if(n>0){cd.innerHTML=n}else if(n==0){cd.innerHTML='GO !';}else{clearInterval(iv);cd.style.display='none';started=true;obstaclesSautes=0;creerObstacles();let a=document.getElementById('musiqueFond');let v=document.getElementById('vagues');if(musiqueOn){a.play().catch(()=>{});if(v){v.volume=0.2;v.play().catch(()=>{})}}}},900);}
 let playerY=0, playerV=0, enAir=false; let gravity=0.85, jumpForce=-18.5;
 function jump(){ if(!verifierAccesCompte()) return; if(over||!started||pauseJeu) return; if(enAir) return; sonSaut(); let pl=document.getElementById('player'); playerV=jumpForce; enAir=true; jumping=true; pl.classList.add('enlair'); document.getElementById('playerBody').textContent='🍄'; }
@@ -468,7 +475,7 @@ function hit(){ lives--; updateScore(); if(lives<=0){ sonHit();document.getEleme
 function partagerPourVie(){ let texte="🔥 Viens jouer à MY RUN MARIO 🍄🏃 Mise 300 FCFA, saute Goomba, Tuyau, Koopa, gagne jusqu'à 75000 FCFA ! Joue ici : "+LIEN_JEU; window.open("https://wa.me/?text="+encodeURIComponent(texte),"_blank"); document.getElementById('msgPartage').innerHTML="✅ Merci ! +1 VIE ! ❤️"; setTimeout(()=>{ document.getElementById('popupPartage').style.display='none'; lives=1; over=false; pauseJeu=false; aDejaPartage=true; cacherRejouer(); updateScore(); creerObstacles(); document.getElementById('musiqueFond').play().catch(()=>{}); notifAnim('❤️ +1 VIE ! Continue !','#25D366'); },1000); }
 function enregistrerPerte(){ fusionAuto(); let misePerdue=miseEnCours||mise||0; let soldeRestant=soldeMyRun; argentPerdu=misePerdue; miseEnCours=0; gain=0; coins=0; sauvegarderMaintenant(); updateScore(); majSoldeAffiche(false); return {perdue:misePerdue, reste:soldeRestant}; }
 function abandonnerPartage(){ document.getElementById('popupPartage').style.display='none'; over=true; let res=enregistrerPerte(); afficherRejouerSiMort(); document.getElementById('perduTout').style.display='block'; document.getElementById('textePerdu').innerHTML='Tu étais au Niveau '+level+'<br>Mise perdue : <b>'+res.perdue+' FCFA</b> (déjà retirée au moment de miser)<br>💾 <b>Reste : '+res.reste+' FCFA sauvegardé !</b>'; }
-function recommencerJeu(){ fermerTousLesPopups(); sortirPleinEcranJeuSansNav(); allerPage('accueil'); document.getElementById('retrait').style.display='none';document.getElementById('game').style.display='none';document.getElementById('score').style.display='none';document.getElementById('levelMsg').style.display='none'; coins=0;lives=VIES_MAX;level=1;gain=0;mise=300;miseDejaAjoutee=false;miseEnCours=0;over=false;started=false;pauseJeu=false;obstaclesSautes=0;aDejaPartage=false;playerY=0;playerV=0;enAir=false;jumping=false;lastScoreText=""; majSoldeAffiche(false); majRejouerAffichage(); sauvegarderMaintenant(); notifAnim('💾 Ton solde '+soldeMyRun+' FCFA est toujours là !','#25D366'); }
+function recommencerJeu(){ fermerTousLesPopups(); allerPage('accueil'); document.getElementById('retrait').style.display='none';document.getElementById('game').style.display='none';document.getElementById('score').style.display='none';document.getElementById('levelMsg').style.display='none'; coins=0;lives=VIES_MAX;level=1;gain=0;mise=300;miseDejaAjoutee=false;miseEnCours=0;over=false;started=false;pauseJeu=false;obstaclesSautes=0;aDejaPartage=false;playerY=0;playerV=0;enAir=false;jumping=false;lastScoreText=""; majSoldeAffiche(false); majRejouerAffichage(); sauvegarderMaintenant(); notifAnim('💾 Ton solde '+soldeMyRun+' FCFA est toujours là !','#25D366'); }
 function passerNiveau(){document.getElementById('pauseNiveau').style.display='none';pauseJeu=false;obstaclesSautes=0;creerObstacles();updateScore();}
 function niveauSuivant(){ let g=GAIN_PAR_NIVEAU; gain=g; soldeMyRun+=gain; gain=0; notifAnim('✅ +'+g+' FCFA gagné ! Solde : '+soldeMyRun+' FCFA','#25D366'); let niveauFini=level; if(niveauFini===2 || niveauFini===3 || niveauFini===4 || niveauFini===5){ pauseJeu=true; if(niveauFini===5){over=true;} else{level++;} document.getElementById('pauseNiveau').style.display='block'; let texteChoix = niveauFini>=3 ? '<br><br>💰 <b>NIVEAU 3, TU CHOISIS TA SOMME !</b>' : ''; document.getElementById('texteNiveau').innerHTML='Tu as fini le niveau '+niveauFini+' !<br>Tu as sauté <b>8 obstacles</b> !<br>Tu as gagné <b>'+g+' FCFA</b> !<br>Solde : <b>'+soldeMyRun+' FCFA</b> ✅<br>Reste <b>'+lives+' vie(s) ❤️❤️</b><br><br>💰 <b>RETRAIT DISPONIBLE !</b>'+texteChoix; document.getElementById('btnRetraitNiveau').style.display='inline-block'; updateScore(); majRejouerAffichage(); sauvegarderMaintenant(); if(niveauFini===5){ let total=soldeMyRun; allerPage('retrait'); document.getElementById('retrait').style.display='block'; document.getElementById('gainFinal').innerHTML='Mise : '+mise+' FCFA | Gagné : '+g+' FCFA | Total : '+total+' FCFA'; } return; } if(level<5){level++;pauseJeu=true;document.getElementById('pauseNiveau').style.display='block';document.getElementById('btnRetraitNiveau').style.display='none';document.getElementById('texteNiveau').innerHTML='Tu as fini le niveau '+(level-1)+' !<br>Tu as sauté <b>8 obstacles</b> !<br>Tu as gagné <b>'+g+' FCFA</b> !<br>Solde : <b>'+soldeMyRun+' FCFA</b> ✅';updateScore(); majRejouerAffichage(); sauvegarderMaintenant();} }
 let lastTick=0; let facteurVitesseImprevisible=1;
