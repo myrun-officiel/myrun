@@ -37,8 +37,9 @@
 <h3 style="margin:0;font-size:15px">🔒 Mettre le code de votre compte</h3>
 </div>
 
-<!-- PAGE ACCUEIL - TOUT PLAQUÉ, PAS DE SCROLL -->
-<div id="pageAccueil" class="page">
+<!-- PAGE ACCUEIL - UTILISE TOUTE LA LARGEUR, 2 COLONNES SUR PC -->
+<div id="pageAccueil" class="page pageGrid">
+<div class="colGauche">
 <div id="inscription" class="card">
 <h3 class="cardTitle">📝 CRÉE TON COMPTE</h3>
 <input id="nomJoueur" placeholder="Ton nom" class="input">
@@ -65,15 +66,19 @@
 <button onclick="seDeconnecter()" class="btnWhite">🚪 Se déconnecter</button>
 <button onclick="allerPage('depot')" class="btnPrimary">💳 FAIRE UN DÉPÔT →</button>
 </div>
-<div class="card cardDark" style="margin-bottom:0">
+</div>
+<div class="colDroite">
+<div class="card cardDark spacerCard">
 <h3 style="text-align:center;color:#FFCC00;margin:0 0 6px;font-size:14px">🔴 EN DIRECT</h3>
 <div id="listeJoueurs"></div>
-<p style="text-align:center;font-size:11px;color:#aaa;margin:4px 0 0">👥 <span id="nbJoueurs">247</span> en ligne</p>
+<p style="text-align:center;font-size:11px;color:#aaa;margin:6px 0 0">👥 <span id="nbJoueurs">247</span> en ligne</p>
+</div>
 </div>
 </div>
 
-<!-- PAGE DEPOT - TOUT PLAQUÉ -->
-<div id="pageDepot" class="page" style="display:none">
+<!-- PAGE DEPOT - 2 COLONNES SUR PC -->
+<div id="pageDepot" class="page pageGrid" style="display:none">
+<div class="colGauche">
 <div id="paywall" class="card cardYellow">
 <h3 class="cardTitle">💳 DÉPÔT MTN MoMo</h3>
 <input id="num" placeholder="Ton numéro MTN MoMo" class="input">
@@ -118,15 +123,19 @@
 <br><br><button onclick="verifierCode()" class="btnWhite">✅ VALIDER MON CODE</button><p id="msgCode" style="margin:4px 0 0"></p>
 <p id="msgSoldeCode" style="font-size:13px;color:#FFCC00;margin:4px 0 0"></p>
 </div>
-<div class="card" style="margin-bottom:0">
+</div>
+<div class="colDroite">
+<div class="card spacerCard">
 <p style="margin:0">Solde Général : <b id="soldeDepot">0 FCFA</b></p>
 <button onclick="allerPage('solde')" class="btnYellow">💰 VOIR MON SOLDE →</button>
 <button onclick="allerPage('jeu')" class="btnPrimary">🎮 ALLER JOUER →</button>
 </div>
 </div>
+</div>
 
-<!-- PAGE JEU - TOUT PLAQUÉ -->
-<div id="pageJeu" class="page" style="display:none">
+<!-- PAGE JEU - 2 COLONNES SUR PC -->
+<div id="pageJeu" class="page pageGrid" style="display:none">
+<div class="colGauche">
 <div id="jouerSoldeJeu" class="card" style="border:2px solid #FFCC00">
 <h3 style="margin:0 0 6px">🔁 JOUER AVEC MON SOLDE</h3>
 <p style="font-size:12px;margin:0;color:#666">Solde : <b id="soldeJeu">0 FCFA</b> | Choisis et joue direct !</p>
@@ -149,6 +158,8 @@
 <div id="count">3</div>
 <div id="score" class="card" style="display:none;padding:8px;margin-bottom:6px">💰 Pièces: 0 | ❤️❤️ Vies: 2 | ⭐ Niveau: 1 | 🎁 Gain: 0</div>
 <div id="levelMsg" class="card cardGreen" style="display:none;padding:8px"></div>
+</div>
+<div class="colDroite">
 <div id="game" style="display:none">
 <div class="nuage n1">☁️</div><div class="nuage n2">☁️</div><div class="nuage n3">☁️</div>
 <div class="mario-decor">🧱 ❓ 🧱 ❓ 🧱 🏰 🧱 ❓ 🧱</div>
@@ -193,10 +204,12 @@
 </div>
 <button onclick="jump()" class="btnJump">🍄 SAUTER ⬆️</button>
 </div>
+</div>
 
-<!-- PAGE SOLDE - TOUT PLAQUÉ -->
-<div id="pageSolde" class="page" style="display:none">
-<div id="zoneSolde" class="card" style="margin-bottom:0">
+<!-- PAGE SOLDE - 2 COLONNES SUR PC -->
+<div id="pageSolde" class="page pageGrid" style="display:none">
+<div class="colGauche">
+<div id="zoneSolde" class="card spacerCard">
 <div class="soldeTop"><span>Solde Général</span><b id="soldeAffiche">0 FCFA</b></div>
 <div class="soldeGrid"><div><small>Gain niveau</small><b id="gainAffiche">0 FCFA</b></div><div><small>Total</small><b id="totalAffiche">0 FCFA</b></div></div>
 <p class="pillGreen" style="margin:6px 0">🔁 <b>FUSION AUTO</b> - Gain → Solde Général ! 💰 <b>CODE = SOLDE + MISE</b></p>
@@ -217,7 +230,10 @@
 <p id="msgMortSolde" style="display:none" class="pillRed">😢 Tu es mort, choisis ton montant pour rejouer !</p>
 <button onclick="allerPage('depot')" class="btnDark">💳 NOUVEAU DÉPÔT →</button>
 <button onclick="retirerSolde()" class="btnPrimary">💰 RETIRER (Min 1050)</button>
-<div class="card innerWhite" style="margin:8px 0 0">
+</div>
+</div>
+<div class="colDroite">
+<div class="card spacerCard">
 <p style="margin:0 0 6px"><b>💰 Retrait libre :</b></p>
 <div class="stepper">
 <input id="inputRetraitSolde" type="number" value="1050" min="1050" step="50" oninput="taperRetraitSolde()" class="inputMise">
@@ -225,18 +241,23 @@
 <button onclick="changerRetraitSolde(500)" class="btnGreen">+500</button>
 </div>
 <p id="retraitSoldeChoisi" style="font-size:12px;margin:0"></p>
-</div>
 <p id="msgSolde" style="font-size:13px;margin:6px 0 0"></p>
+<button onclick="allerPage('jeu')" class="btnPrimary">🎮 ALLER JOUER →</button>
+</div>
 </div>
 </div>
 
-<!-- PAGE RETRAIT - TOUT PLAQUÉ -->
-<div id="pageRetrait" class="page" style="display:none">
-<div id="retrait" class="card cardGreen" style="margin-bottom:0">
+<!-- PAGE RETRAIT - 2 COLONNES SUR PC -->
+<div id="pageRetrait" class="page pageGrid" style="display:none">
+<div class="colGauche">
+<div id="retrait" class="card cardGreen spacerCard">
 <h3 style="margin:0">🎉 RETRAIT DISPONIBLE !</h3><p id="gainFinal" style="margin:4px 0"></p>
 <p style="font-size:12px;margin:4px 0">Retrait 1050 à 75000 - Niveau 2 à 5 - Niveau 3, TU CHOISIS !</p>
 <button onclick="ouvrirRetrait()" class="btnWhite">💰 RETIRER</button>
-<div id="popupRetrait" style="display:none" class="card innerWhite">
+</div>
+</div>
+<div class="colDroite">
+<div id="popupRetrait" class="card innerWhite" style="display:none">
 <p id="retraitDetail" style="margin:0 0 6px"></p>
 <div class="card innerWhite" style="background:#FFF8DC">
 <p style="margin:0 0 6px"><b>💰 Combien retirer ?</b></p>
@@ -256,8 +277,9 @@
 <input id="pinRetrait" type="password" placeholder="Ton code" class="inputCode">
 </div>
 <br><button onclick="confirmerRetrait()" class="btnPrimary">✅ CONFIRMER MON RETRAIT</button><p id="retraitMsg" style="margin:4px 0 0"></p>
-</div></div>
+</div>
 <button onclick="allerPage('solde')" class="btnYellow">⬅️ RETOUR AU SOLDE</button>
+</div>
 </div>
 </div><!-- /wrap -->
 
@@ -281,18 +303,20 @@ body::after{content:"";position:fixed;top:0;left:0;width:100%;height:100%;z-inde
 .topbar{position:sticky;top:0;z-index:50;background:#0F1B2D;color:white;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;width:100%;height:46px}
 .logo{font-size:16px}.logo span{color:#FFCC00;font-size:12px}
 .topSolde{background:#1B2F4A;padding:5px 10px;border-radius:10px;line-height:1;flex-shrink:0}.topSolde b{font-size:14px}
-.wrap{width:100%;max-width:520px;margin:0 auto;padding:6px 10px;overflow:hidden;height:calc(100vh - 46px - 68px);display:flex;flex-direction:column}
-.hero{background:linear-gradient(135deg,#FFCC00,#FF9A00);border-radius:12px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;color:#111;overflow:hidden;width:100%;flex-shrink:0}
+/* CORRECTION : UTILISE TOUTE LA LARGEUR, PAS JUSTE 520px AU MILIEU */
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:8px 14px;overflow:hidden;height:calc(100vh - 46px - 68px);display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.hero{background:linear-gradient(135deg,#FFCC00,#FF9A00);border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;color:#111;overflow:hidden;width:100%;flex:0 0 auto}
 .hero h2{margin:0;font-size:15px;line-height:1.2}.hero p{margin:2px 0 0;font-size:11px;opacity:.8}
 .heroMario{width:52px;height:58px;object-fit:contain;flex-shrink:0}
-.rowBtns{display:flex;gap:5px;margin:6px 0;width:100%;flex-shrink:0}.rowBtns>*{flex:1;min-width:0}
-.card{background:white;border-radius:12px;padding:10px;margin-bottom:8px;box-shadow:0 4px 12px rgba(15,27,45,.07);width:100%;overflow:hidden}
+.rowBtns{display:flex;gap:6px;margin:0;width:100%;flex:0 0 auto}.rowBtns>*{flex:1;min-width:0}
+.card{background:white;border-radius:12px;padding:12px;box-shadow:0 4px 12px rgba(15,27,45,.07);width:100%;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.spacerCard{flex:1 1 auto !important;justify-content:space-evenly !important}
 .cardTitle{margin:0 0 6px;font-size:15px}.cardSub{margin:0 0 8px;color:#6B7A90;font-size:12px}
 .cardGreen{background:#25D366;color:white}.cardYellow{background:#FFCC00;color:#111}.cardDark{background:#111;color:white}
 .innerWhite{background:#F7F8FA;border:1px solid #E6EAF0}.innerCode{background:#25D366;color:white;border-radius:10px;padding:8px;width:100%}
 .aideCard{line-height:1.5;font-size:12px;word-wrap:break-word}
 .input{width:100%;padding:8px;border:1.5px solid #E2E8F0;border-radius:10px;text-align:center;font-size:14px;margin-bottom:6px;background:#F8FAFC}
-.inputCode{width:100%;max-width:220px;padding:8px;border:none;border-radius:8px;text-align:center;font-size:18px;font-weight:bold}
+.inputCode{width:100%;max-width:260px;padding:8px;border:none;border-radius:8px;text-align:center;font-size:18px;font-weight:bold}
 .inputMise{width:64px;min-width:0;padding:8px 2px;border:2px solid #FFCC00;border-radius:8px;text-align:center;font-size:15px;font-weight:bold}
 button{border:none;border-radius:10px;padding:9px 6px;font-size:13px;font-weight:700;cursor:pointer;max-width:100%}
 button:active{transform:scale(.97)}
@@ -303,8 +327,8 @@ button:active{transform:scale(.97)}
 .pillYellow{background:#FFCC00;padding:6px;border-radius:10px;font-weight:bold;font-size:12px;text-align:center}.pillGreen{background:#E8F5E9;padding:6px;border-radius:10px;font-size:12px}.pillRed{background:#FFE0E0;padding:6px;border-radius:10px;font-size:12px}
 .soldeTop{display:flex;justify-content:space-between;align-items:center;background:#0F1B2D;color:white;padding:10px;border-radius:10px}.soldeTop b{font-size:18px}
 .soldeGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.soldeGrid>div{background:#F7F8FA;padding:8px;border-radius:10px}.soldeGrid small{display:block;color:#6B7A90}.soldeGrid b{font-size:14px}
-.btnJump{background:#E52521;color:white;padding:12px;font-size:18px;width:100%;border-radius:12px;margin-top:6px}
-#game{width:100%;max-width:100%;height:210px;background:linear-gradient(#5C94FC 0%,#5C94FC 55%,#C84C0C 55%,#C84C0C 65%,#8B4513 65%,#8B4513 100%);position:relative;overflow:hidden;border-radius:12px;flex-shrink:0}
+.btnJump{background:#E52521;color:white;padding:12px;font-size:18px;width:100%;border-radius:12px;margin-top:6px;flex:0 0 auto}
+#game{width:100%;max-width:100%;height:210px;background:linear-gradient(#5C94FC 0%,#5C94FC 55%,#C84C0C 55%,#C84C0C 65%,#8B4513 65%,#8B4513 100%);position:relative;overflow:hidden;border-radius:12px;flex:1 1 auto;min-height:180px}
 .mario-decor{position:absolute;top:45px;left:0;width:100%;font-size:22px;white-space:nowrap;z-index:2}
 .mario-sol{position:absolute;bottom:40px;left:0;width:100%;font-size:14px;white-space:nowrap;z-index:1}
 .nuage{position:absolute;font-size:28px;z-index:3;will-change:transform;animation:nuageMove linear infinite}
@@ -325,8 +349,23 @@ button:active{transform:scale(.97)}
 .navItem{background:none;color:#6B7A90;font-size:18px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;flex:1;padding:4px}.navItem span{font-size:10px}
 .navItem.actif{color:#25D366}.navBack{background:#FFCC00;color:#111;width:38px;height:38px;border-radius:50%;font-size:16px;flex-shrink:0;padding:0}
 #pageInfo{position:fixed;bottom:58px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.7);color:white;padding:2px 10px;border-radius:12px;font-size:11px;z-index:99;white-space:nowrap}
-.page{width:100%;flex:1;overflow:hidden;display:flex;flex-direction:column}
-#listeJoueurs{max-height:90px;overflow:hidden}
+/* RÉPARTITION UNIFORME : 2 COLONNES */
+.page{width:100%;flex:1 1 auto;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:0}
+.pageGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+.colGauche,.colDroite{display:flex;flex-direction:column;gap:8px;min-width:0}
+.colGauche>* , .colDroite>*{flex:1 1 auto}
+#listeJoueurs{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+/* SUR TÉLÉPHONE : 1 COLONNE, TOUJOURS PLAQUÉ */
+@media(max-width:700px){
+  .wrap{max-width:520px;padding:6px 10px}
+  .pageGrid{grid-template-columns:1fr}
+  .colDroite{display:none}
+  #pageJeu .colDroite{display:flex}
+  #pageSolde .colDroite{display:flex}
+  #pageRetrait .colDroite{display:flex}
+  #pageDepot .colDroite{display:flex}
+  #pageAccueil .colDroite{display:flex}
+}
 </style>
 <script>
 let deferredPrompt=null;
@@ -361,7 +400,7 @@ function allerPageForceAccueil(){
   pageActuelle='accueil';
   ['accueil','jeu','solde','depot','retrait'].forEach(p=>{
     let el=document.getElementById('page'+p.charAt(0).toUpperCase()+p.slice(1));
-    if(el) el.style.display = (p==='accueil') ? 'block' : 'none';
+    if(el) el.style.display = (p==='accueil') ? 'grid' : 'none';
   });
   let info=document.getElementById('nomPageActuelle'); if(info) info.textContent='Accueil 🏠';
   window.scrollTo({top:0});
@@ -379,14 +418,14 @@ function allerPage(nom, sansHistorique){
   pageActuelle=nom;
   ['accueil','jeu','solde','depot','retrait'].forEach(p=>{
     let el=document.getElementById('page'+p.charAt(0).toUpperCase()+p.slice(1));
-    if(el) el.style.display = (p===nom) ? 'block' : 'none';
+    if(el) el.style.display = (p===nom) ? 'grid' : 'none';
   });
   ['Accueil','Jeu','Solde','Depot'].forEach(b=>{
     let btn=document.getElementById('btnNav'+b);
     if(btn) btn.classList.toggle('actif', b.toLowerCase()===nom);
   });
   let info=document.getElementById('nomPageActuelle'); if(info) info.textContent=nomsPages[nom];
-  window.scrollTo({top:0, behavior:'smooth'});
+  window.scrollTo({top:0});
 }
 function retourPage(){
   if(historiquePages.length>1){
