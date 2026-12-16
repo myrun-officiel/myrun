@@ -98,10 +98,12 @@ button:active{transform:scale(.97)}
 #listeJoueurs{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
 #pageDepot{overflow-y:auto !important}
 #popupDepot{overflow-y:auto !important}
-/* SEUL AJOUT - ADAPTATION ECRAN, NE TOUCHE PAS AU DEPOT */
 @media(max-width:700px){.wrap{max-width:520px;padding:6px 10px}.pageGrid{grid-template-columns:1fr}.colDroite{display:none}#pageJeu .colDroite{display:flex}#pageSolde .colDroite{display:flex}#pageRetrait .colDroite{display:flex}#pageDepot .colDroite{display:flex}#pageAccueil .colDroite{display:flex}#pageDepot{overflow-y:auto !important}}
 @media(min-width:701px) and (max-width:1024px){.wrap{max-width:920px}#game{height:280px}}
 @media(min-width:1025px){.wrap{max-width:1240px}#game{height:320px}.heroMario{width:70px;height:78px}}
+/* FIX BOUTON SAUTER - TOUJOURS VISIBLE */
+#pageJeu{overflow-y:auto !important;padding-bottom:10px !important}
+.btnJump{display:block !important;position:sticky !important;bottom:70px !important;z-index:60 !important;background:#E52521 !important;color:white !important;font-size:20px !important;padding:16px !important;margin-top:10px !important;box-shadow:0 6px 16px rgba(0,0,0,0.35) !important}
 </style>
 <script>
 const GAIN_PAR_NIVEAU=200;let deferredPrompt=null;window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBanner').style.display='block';});function installerPWA(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('installBanner').style.display='none';});}else{alert("Sur Android : Menu ⋮ > Ajouter à l'écran d'accueil.\nSur iPhone : Partager ⬆️ > Sur l'écran d'accueil.");}}if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
