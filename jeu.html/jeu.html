@@ -374,7 +374,7 @@ let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt', (e)=>{ e.preventDefault(); deferredPrompt=e; document.getElementById('installBanner').style.display='block'; });
 function installerPWA(){ if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; document.getElementById('installBanner').style.display='none'; }); } else { alert("Sur Android : Menu ⋮ > Ajouter à l'écran d'accueil.\nSur iPhone : Partager ⬆️ > Sur l'écran d'accueil."); } }
 if('serviceWorker' in navigator){ window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
-const NUMERO_BUSINESS = "24261842756";
+const NUMERO_BUSINESS = "242061842756";
 const NUMERO_AFFICHE = "+242 06 18 42 756";
 const MARCHAND_ID = "059127";
 const LIEN_JEU = "https://myrun-officiel.github.io/myrun/jeu.html";
@@ -383,7 +383,7 @@ try{var _na=document.getElementById('numAide'); if(_na) _na.innerText=NUMERO_AFF
 const API="https://myrun-g9ex.onrender.com";
 let compteDebloque=false;
 let compteActuel=null;
-function enregistrerMYRUN(){ try{ let vcard="BEGIN:VCARD\nVERSION:3.0\nFN:MY RUN\nORG:MY RUN\nTEL;TYPE=CELL:+24261842756\nURL:https://myrun-officiel.github.io/myrun/jeu.html\nNOTE:MY RUN MARIO - Depot MoMoPay 059127 - WhatsApp 061842756\nEND:VCARD"; let blob=new Blob([vcard],{type:'text/vcard'}); let url=URL.createObjectURL(blob); let a=document.createElement('a'); a.href=url; a.download="MY-RUN.vcf"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),2000); alert("✅ Fichier MY RUN téléchargé ! Clique sur OUI / AJOUTER pour enregistrer MY RUN dans tes contacts !"); }catch(e){ window.open("https://wa.me/"+NUMERO_BUSINESS+"?text="+encodeURIComponent("Bonjour MY RUN, enregistrez-moi !"),"_blank"); } }
+function enregistrerMYRUN(){ try{ let vcard="BEGIN:VCARD\nVERSION:3.0\nFN:MY RUN\nORG:MY RUN\nTEL;TYPE=CELL:+242061842756\nURL:https://myrun-officiel.github.io/myrun/jeu.html\nNOTE:MY RUN MARIO - Depot MoMoPay 059127 - WhatsApp 061842756\nEND:VCARD"; let blob=new Blob([vcard],{type:'text/vcard'}); let url=URL.createObjectURL(blob); let a=document.createElement('a'); a.href=url; a.download="MY-RUN.vcf"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),2000); alert("✅ Fichier MY RUN téléchargé ! Clique sur OUI / AJOUTER pour enregistrer MY RUN dans tes contacts !"); }catch(e){ window.open("https://wa.me/"+NUMERO_BUSINESS+"?text="+encodeURIComponent("Bonjour MY RUN, enregistrez-moi !"),"_blank"); } }
 function majBloqueCompte(){ let b=document.getElementById('bloqueCompte'); if(b) b.style.display = compteDebloque ? 'none' : 'block'; }
 function majSoldeTop(){ let t=document.getElementById('soldeTop'); if(t) t.textContent = compteDebloque ? (soldeMyRun+gain)+' FCFA' : '🔒 Bloqué'; }
 function verifierAccesCompte(){ if(compteDebloque) return true; majBloqueCompte(); let box=document.getElementById('boxLogin'); if(box && box.style.display!=='none'){ document.getElementById('msgLogin').innerHTML='🔒 Mettre le code de votre compte'; } else { notifAnim('🔒 Mettre le code de votre compte','#ff3333'); } allerPageForceAccueil(); return false; }
