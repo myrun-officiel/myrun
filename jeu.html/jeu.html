@@ -37,7 +37,7 @@
 <h3 style="margin:0;font-size:15px">🔒 Mettre le code de votre compte</h3>
 </div>
 
-<!-- PAGE ACCUEIL -->
+<!-- PAGE ACCUEIL - TOUTE LA LARGEUR, 2 COLONNES SUR PC -->
 <div id="pageAccueil" class="page pageGrid">
 <div class="colGauche">
 <div id="inscription" class="card">
@@ -133,33 +133,36 @@
 </div>
 </div>
 
-<!-- PAGE JEU - STYLE AVIATOR : PETITE CASE MISER, JEU PREND TOUTE LA PLACE, SAUTER RÉDUIT -->
-<div id="pageJeu" class="page pageJeuAviator" style="display:none">
-<!-- PETITE CASE AVIATOR -->
-<div class="aviatorBar">
-  <div class="aviatorSolde">💰 <b id="soldeJeu">0 FCFA</b><small>Solde Général</small></div>
-  <div class="aviatorMise">
-    <label>Miser</label>
-    <div class="aviatorInputRow">
-      <button onclick="changerMiseAviator(-100)" class="aviMinus">−</button>
-      <input id="inputRejouerJeu" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouerJeu()" class="aviInput">
-      <button onclick="changerMiseAviator(100)" class="aviPlus">+</button>
-    </div>
-    <small id="rejouerJeuChoisi">Gain 150 / niveau</small>
-  </div>
-  <button onclick="rejouerAvecSolde()" class="aviBtnJouer">▶️ MISER</button>
-  <button id="btnQuitterPleinEcran" onclick="sortirPleinEcranJeu()" style="display:none" class="aviQuit">❌</button>
+<!-- PAGE JEU - PLEIN ÉCRAN QUAND ON CLIQUE JOUER -->
+<div id="pageJeu" class="page pageGrid" style="display:none">
+<div class="colGauche" id="colJeuGauche">
+<div id="jouerSoldeJeu" class="card" style="border:2px solid #FFCC00">
+<h3 style="margin:0 0 6px">🔁 JOUER AVEC MON SOLDE</h3>
+<p style="font-size:12px;margin:0;color:#666">Solde : <b id="soldeJeu">0 FCFA</b> | Choisis et joue direct !</p>
+<div class="stepper">
+<button onclick="changerRejouerJeu(-500)" class="btnRed">-500</button>
+<button onclick="changerRejouerJeu(-100)" class="btnLight">-100</button>
+<input id="inputRejouerJeu" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouerJeu()" class="inputMise">
+<button onclick="changerRejouerJeu(100)" class="btnGreen">+100</button>
+<button onclick="changerRejouerJeu(500)" class="btnGreen">+500</button>
 </div>
-<!-- CACHÉ MAIS GARDÉ POUR LE CODE : anciens champs -->
-<div style="display:none">
-  <input id="sliderRejouerJeu" type="range" min="300" max="20000" step="100" value="300" oninput="sliderRejouerJeu()">
-  <div id="jouerSoldeJeu"></div>
+<input id="sliderRejouerJeu" type="range" min="300" max="20000" step="100" value="300" oninput="sliderRejouerJeu()" style="width:100%">
+<div class="rowBtns">
+<button onclick="choisirToutRejouer()" class="btnYellow">💰 TOUT</button>
+<button onclick="choisirMoitiéRejouer()" class="btnGhost">½ MOITIÉ</button>
+</div>
+<p id="rejouerJeuChoisi" class="pillYellow">Tu vas jouer : 300 FCFA - Gain 150 / niveau !</p>
+<button onclick="rejouerAvecSolde()" class="btnYellow" style="width:100%">🔁 JOUER - 2 VIES ❤️❤️</button>
 </div>
 <div id="loading" style="display:none">Chargement... 0%<div id="bar"><div id="fill"></div></div></div>
 <div id="count">3</div>
-<div id="score" class="scoreAviator" style="display:none">💰 Pièces: 0 | ❤️❤️ Vies: 2 | ⭐ Niveau: 1 | 🎁 Gain: 0</div>
+<div id="score" class="card" style="display:none;padding:8px;margin-bottom:6px">💰 Pièces: 0 | ❤️❤️ Vies: 2 | ⭐ Niveau: 1 | 🎁 Gain: 0</div>
 <div id="levelMsg" class="card cardGreen" style="display:none;padding:8px"></div>
-<div id="game">
+</div>
+<div class="colDroite" id="colJeuDroite">
+<!-- BOUTON PLEIN ÉCRAN - VISIBLE SEULEMENT QUAND LE JEU EST PLEIN ÉCRAN -->
+<button id="btnQuitterPleinEcran" onclick="sortirPleinEcranJeu()" style="display:none;background:#111;color:white;padding:10px;font-size:13px">❌ QUITTER PLEIN ÉCRAN - VOIR SOLDE / DÉPÔT</button>
+<div id="game" style="display:none">
 <div class="nuage n1">☁️</div><div class="nuage n2">☁️</div><div class="nuage n3">☁️</div>
 <div class="mario-decor">🧱 ❓ 🧱 ❓ 🧱 🏰 🧱 ❓ 🧱</div>
 <div class="mario-sol">🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫</div>
@@ -172,12 +175,15 @@
 <div id="perduTout" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(255,0,0,0.9);color:white;text-align:center;padding-top:20px;z-index:30"><h2>😢 TU AS PERDU TES 2 VIES !</h2><p id="textePerdu"></p>
 <div style="background:white;color:black;padding:10px;border-radius:12px;margin:8px;text-align:center">
 <p style="margin:0 0 6px"><b>🔁 REJOUER AVEC TON SOLDE :</b></p>
-<div class="aviatorBar" style="background:white;box-shadow:none">
-  <div class="aviatorMise"><label>Miser</label><div class="aviatorInputRow"><button onclick="changerRejouerMort(-100)" class="aviMinus">−</button><input id="inputRejouerMort" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouerMort()" class="aviInput"><button onclick="changerRejouerMort(100)" class="aviPlus">+</button></div></div>
-  <button onclick="rejouerAvecSolde()" style="background:#25D366;color:white;padding:12px;font-size:15px;width:90%;border-radius:10px">🔁 REJOUER - 2 VIES ❤️❤️</button>
-</div>
-<input id="sliderRejouerMort" type="range" min="300" max="20000" step="100" value="300" oninput="sliderRejouerMort()" style="width:90%;margin-top:6px;display:none">
+<button onclick="changerRejouerMort(-500)" style="background:#ff3333;color:white;padding:8px">-500</button>
+<button onclick="changerRejouerMort(-100)" style="background:#ff9999;color:black;padding:8px">-100</button>
+<input id="inputRejouerMort" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouerMort()" style="padding:8px;width:80px;border-radius:10px;border:2px solid #FFCC00;text-align:center;font-size:16px;font-weight:bold">
+<button onclick="changerRejouerMort(100)" style="background:#25D366;color:white;padding:8px">+100</button>
+<button onclick="changerRejouerMort(500)" style="background:#25D366;color:white;padding:8px">+500</button>
+<br>
+<input id="sliderRejouerMort" type="range" min="300" max="20000" step="100" value="300" oninput="sliderRejouerMort()" style="width:90%;margin-top:6px">
 <p id="rejouerMortChoisi" style="background:#FFCC00;padding:6px;border-radius:10px;font-weight:bold;font-size:13px">Tu vas rejouer : 300 FCFA - Gain 150 / niveau !</p>
+<button onclick="rejouerAvecSolde()" style="background:#25D366;color:white;padding:12px;font-size:15px;width:90%">🔁 REJOUER - 2 VIES ❤️❤️</button>
 </div>
 <p style="background:white;color:black;padding:8px;border-radius:10px;margin:8px">💾 Ton solde restant est sauvegardé !</p><button onclick="recommencerJeu()" style="background:white;color:red;padding:12px;font-size:15px">🔄 REJOUER / RECHARGER</button><br><button onclick="allerSolde()" style="background:#FFCC00;color:black;padding:10px;font-size:14px">💰 VOIR MON SOLDE</button><br><button onclick="allerPage('depot')" style="background:#25D366;color:white;padding:10px;font-size:14px">💳 NOUVEAU DÉPÔT</button></div>
 <div id="popupPartage" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.92);color:white;text-align:center;padding-top:16px;z-index:40">
@@ -187,15 +193,19 @@
 <br><button onclick="abandonnerPartage()" style="background:white;color:red;padding:10px;font-size:14px">❌ NON, J'ABANDONNE</button>
 <div style="background:white;color:black;padding:10px;border-radius:12px;margin:8px;text-align:center">
 <p style="margin:0 0 6px"><b>🔁 OU REJOUER AVEC TON SOLDE :</b></p>
-<div class="aviatorBar" style="background:white;box-shadow:none"><div class="aviatorMise"><label>Miser</label><div class="aviatorInputRow"><button onclick="changerRejouerMort(-100)" class="aviMinus">−</button><input id="inputRejouerMort2" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouerMort2()" class="aviInput"><button onclick="changerRejouerMort(100)" class="aviPlus">+</button></div></div></div>
+<button onclick="changerRejouerMort(-500)" style="background:#ff3333;color:white;padding:8px">-500</button>
+<button onclick="changerRejouerMort(-100)" style="background:#ff9999;color:black;padding:8px">-100</button>
+<input id="inputRejouerMort2" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouerMort2()" style="padding:8px;width:80px;border-radius:10px;border:2px solid #FFCC00;text-align:center;font-size:16px;font-weight:bold">
+<button onclick="changerRejouerMort(100)" style="background:#25D366;color:white;padding:8px">+100</button>
+<button onclick="changerRejouerMort(500)" style="background:#25D366;color:white;padding:8px">+500</button>
 <p id="rejouerMortChoisi2" style="background:#FFCC00;padding:6px;border-radius:10px;font-weight:bold;font-size:13px">Tu vas rejouer : 300 FCFA</p>
 <button onclick="rejouerAvecSolde()" style="background:#FFCC00;color:black;padding:12px;font-size:15px;width:90%">🔁 REJOUER AVEC MON SOLDE (2 VIES)</button>
 </div>
 <p id="msgPartage" style="font-size:13px;color:#FFCC00"></p>
 </div>
 </div>
-<!-- SAUTER RÉDUIT - PETIT BOUTON ROND, PAS GROS BOUTON PLEIN ÉCRAN -->
-<button onclick="jump()" class="btnJumpSmall" id="btnSauterJeu">🍄 SAUTER</button>
+<button onclick="jump()" class="btnJump" id="btnSauterJeu">🍄 SAUTER ⬆️</button>
+</div>
 </div>
 
 <!-- PAGE SOLDE -->
@@ -318,22 +328,8 @@ button:active{transform:scale(.97)}
 .pillYellow{background:#FFCC00;padding:6px;border-radius:10px;font-weight:bold;font-size:12px;text-align:center}.pillGreen{background:#E8F5E9;padding:6px;border-radius:10px;font-size:12px}.pillRed{background:#FFE0E0;padding:6px;border-radius:10px;font-size:12px}
 .soldeTop{display:flex;justify-content:space-between;align-items:center;background:#0F1B2D;color:white;padding:10px;border-radius:10px}.soldeTop b{font-size:18px}
 .soldeGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.soldeGrid>div{background:#F7F8FA;padding:8px;border-radius:10px}.soldeGrid small{display:block;color:#6B7A90}.soldeGrid b{font-size:14px}
-/* === AVIATOR : PETITE CASE MISER === */
-.aviatorBar{background:#111;color:white;border-radius:14px;padding:8px 10px;display:flex;align-items:center;gap:10px;width:100%;flex:0 0 auto;box-shadow:0 4px 12px rgba(0,0,0,.2)}
-.aviatorSolde{display:flex;flex-direction:column;line-height:1;min-width:110px}.aviatorSolde b{font-size:15px;color:#FFCC00}.aviatorSolde small{font-size:10px;color:#aaa}
-.aviatorMise{display:flex;flex-direction:column;gap:2px;flex:1}.aviatorMise label{font-size:11px;color:#aaa}.aviatorMise small{font-size:10px;color:#FFCC00}
-.aviatorInputRow{display:flex;align-items:center;gap:4px;background:#222;border-radius:10px;padding:3px}
-.aviInput{flex:1;min-width:0;background:transparent;border:none;color:white;text-align:center;font-size:18px;font-weight:800;outline:none}
-.aviMinus,.aviPlus{background:#333;color:white;width:30px;height:30px;border-radius:8px;font-size:18px;padding:0;flex:0 0 auto}
-.aviBtnJouer{background:#25D366;color:white;padding:12px 18px;font-size:14px;border-radius:12px;flex:0 0 auto}
-.aviQuit{background:#333;color:white;padding:8px 10px;border-radius:10px}
-.scoreAviator{background:rgba(0,0,0,.75);color:white;padding:6px 10px;border-radius:10px;font-size:12px;font-weight:700;text-align:center;margin:0;flex:0 0 auto}
-/* === JEU PREND TOUTE LA PLACE === */
-.pageJeuAviator{display:flex !important;flex-direction:column !important;gap:8px !important}
-#game{width:100%;max-width:100%;height:300px;background:linear-gradient(#5C94FC 0%,#5C94FC 55%,#C84C0C 55%,#C84C0C 65%,#8B4513 65%,#8B4513 100%);position:relative;overflow:hidden;border-radius:14px;flex:1 1 auto;min-height:260px}
-/* === SAUTER RÉDUIT === */
-.btnJumpSmall{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#E52521;color:white;padding:10px 18px;font-size:14px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.35);z-index:30;width:auto;min-width:130px}
 .btnJump{background:#E52521;color:white;padding:12px;font-size:18px;width:100%;border-radius:12px;margin-top:6px;flex:0 0 auto}
+#game{width:100%;max-width:100%;height:210px;background:linear-gradient(#5C94FC 0%,#5C94FC 55%,#C84C0C 55%,#C84C0C 65%,#8B4513 65%,#8B4513 100%);position:relative;overflow:hidden;border-radius:12px;flex:1 1 auto;min-height:180px}
 .mario-decor{position:absolute;top:45px;left:0;width:100%;font-size:22px;white-space:nowrap;z-index:2}
 .mario-sol{position:absolute;bottom:40px;left:0;width:100%;font-size:14px;white-space:nowrap;z-index:1}
 .nuage{position:absolute;font-size:28px;z-index:3;will-change:transform;animation:nuageMove linear infinite}
@@ -362,18 +358,22 @@ button:active{transform:scale(.97)}
 /* === JEU PLEIN ÉCRAN === */
 body.jeu-plein-ecran .topbar, body.jeu-plein-ecran #navApp, body.jeu-plein-ecran #pageInfo, body.jeu-plein-ecran .hero, body.jeu-plein-ecran .rowBtns, body.jeu-plein-ecran #aide, body.jeu-plein-ecran #bloqueCompte, body.jeu-plein-ecran #installBanner{display:none !important}
 body.jeu-plein-ecran .wrap{max-width:100% !important;width:100% !important;height:100vh !important;padding:0 !important;gap:0 !important}
-body.jeu-plein-ecran #pageJeu{height:100vh !important;padding:0 !important;gap:0 !important}
-body.jeu-plein-ecran .aviatorBar{border-radius:0 !important}
-body.jeu-plein-ecran #game{border-radius:0 !important;flex:1 1 auto}
+body.jeu-plein-ecran #pageJeu{grid-template-columns:1fr !important;gap:0 !important;height:100vh !important;padding:0 !important}
+body.jeu-plein-ecran #colJeuGauche{display:none !important}
+body.jeu-plein-ecran #colJeuDroite{gap:0 !important;height:100vh !important}
+body.jeu-plein-ecran #btnQuitterPleinEcran{display:block !important;position:absolute;top:8px;left:8px;z-index:100;width:auto}
+body.jeu-plein-ecran #game{height:calc(100vh - 62px) !important;min-height:0 !important;border-radius:0 !important;flex:1 1 auto}
 body.jeu-plein-ecran #player{bottom:70px !important;font-size:72px !important;width:80px !important;height:85px !important}
 body.jeu-plein-ecran .mario-decor{top:70px !important;font-size:34px !important}
 body.jeu-plein-ecran .mario-sol{bottom:55px !important;font-size:24px !important}
 body.jeu-plein-ecran .obstacle{bottom:60px !important;font-size:58px !important}
 body.jeu-plein-ecran .obstacle.tuyau{font-size:72px !important}
+body.jeu-plein-ecran #btnSauterJeu{border-radius:0 !important;margin-top:0 !important;height:62px !important;font-size:22px !important}
+body.jeu-plein-ecran #score{position:absolute;top:8px;right:8px;z-index:90;width:auto !important;max-width:80%;margin:0 !important;font-size:12px}
 @media(max-width:700px){
   .wrap{max-width:520px;padding:6px 10px}
   .pageGrid{grid-template-columns:1fr}
-  .aviatorSolde{min-width:90px}
+  #pageJeu{grid-template-columns:1fr}
 }
 </style>
 <script>
@@ -387,7 +387,7 @@ const LIEN_JEU = "https://myrun-officiel.github.io/myrun/jeu.html";
 document.querySelectorAll('.numBusiness').forEach(e=>e.innerText=NUMERO_AFFICHE);
 document.getElementById('numAide').innerText=NUMERO_AFFICHE;
 const API="https://myrun-g9ex.onrender.com";
-function changerMiseAviator(d){ montantRejouerChoisi+=d; majRejouerJeuAffichage(); majRejouerAffichage(); majRejouerMortAffichage(); }
+// === PLEIN ÉCRAN JEU ===
 function entrerPleinEcranJeu(){
   document.body.classList.add('jeu-plein-ecran');
   let b=document.getElementById('btnQuitterPleinEcran'); if(b) b.style.display='block';
@@ -426,14 +426,7 @@ function allerPageForceAccueil(){
   ['accueil','jeu','solde','depot','retrait'].forEach(p=>{
     let el=document.getElementById('page'+p.charAt(0).toUpperCase()+p.slice(1));
     if(el) el.style.display = (p==='accueil') ? 'grid' : 'none';
-    if(p==='jeu' && el) el.style.display = (p==='accueil') ? 'none' : el.style.display;
   });
-  // Fix jeu display
-  document.getElementById('pageAccueil').style.display='grid';
-  document.getElementById('pageJeu').style.display='none';
-  document.getElementById('pageSolde').style.display='none';
-  document.getElementById('pageDepot').style.display='none';
-  document.getElementById('pageRetrait').style.display='none';
   let info=document.getElementById('nomPageActuelle'); if(info) info.textContent='Accueil 🏠';
   window.scrollTo({top:0});
 }
@@ -454,11 +447,10 @@ function allerPage(nom, sansHistorique){
   if(nom!=='jeu'){ sortirPleinEcranJeuSansNav(); }
   if(!sansHistorique && nom!==pageActuelle){ historiquePages.push(nom); if(historiquePages.length>20) historiquePages.shift(); }
   pageActuelle=nom;
-  document.getElementById('pageAccueil').style.display = (nom==='accueil') ? 'grid' : 'none';
-  document.getElementById('pageJeu').style.display = (nom==='jeu') ? 'flex' : 'none';
-  document.getElementById('pageSolde').style.display = (nom==='solde') ? 'grid' : 'none';
-  document.getElementById('pageDepot').style.display = (nom==='depot') ? 'grid' : 'none';
-  document.getElementById('pageRetrait').style.display = (nom==='retrait') ? 'grid' : 'none';
+  ['accueil','jeu','solde','depot','retrait'].forEach(p=>{
+    let el=document.getElementById('page'+p.charAt(0).toUpperCase()+p.slice(1));
+    if(el) el.style.display = (p===nom) ? 'grid' : 'none';
+  });
   ['Accueil','Jeu','Solde','Depot'].forEach(b=>{
     let btn=document.getElementById('btnNav'+b);
     if(btn) btn.classList.toggle('actif', b.toLowerCase()===nom);
@@ -546,7 +538,7 @@ function majRejouerJeuAffichage(){
   let sld=document.getElementById('sliderRejouerJeu'); if(sld){ sld.max=maxR; sld.value=montantRejouerChoisi; }
   let reste=total-montantRejouerChoisi; if(reste<0) reste=0;
   let sj=document.getElementById('soldeJeu'); if(sj) sj.textContent=(soldeMyRun+gain)+' FCFA';
-  let aff=document.getElementById('rejouerJeuChoisi'); if(aff) aff.innerHTML='Gain '+(montantRejouerChoisi/2)+' / niveau - Reste : '+reste+' FCFA';
+  let aff=document.getElementById('rejouerJeuChoisi'); if(aff) aff.innerHTML='Tu vas jouer : <b>'+montantRejouerChoisi+' FCFA</b> - Gain '+(montantRejouerChoisi/2)+' / niveau ! Reste : <b>'+reste+' FCFA</b>';
 }
 function taperRejouerJeu(){ montantRejouerChoisi=parseInt(document.getElementById('inputRejouerJeu').value)||300; majRejouerJeuAffichage(); majRejouerAffichage(); majRejouerMortAffichage(); }
 function sliderRejouerJeu(){ montantRejouerChoisi=parseInt(document.getElementById('sliderRejouerJeu').value); majRejouerJeuAffichage(); majRejouerAffichage(); majRejouerMortAffichage(); }
@@ -645,7 +637,7 @@ function rejouerAvecSolde(){
   document.getElementById('game').style.display='block';
   document.getElementById('score').style.display='block';
   document.getElementById('levelMsg').style.display='block';
-  document.getElementById('levelMsg').innerHTML='🍄 Tu rejoues ! Mise '+mise+' FCFA - Solde '+soldeMyRun+' FCFA - ❤️❤️ 2 VIES !';
+  document.getElementById('levelMsg').innerHTML='🍄 Tu rejoues ! Mise '+mise+' FCFA - Solde '+soldeMyRun+' FCFA - ❤️❤️ 2 VIES ! Si tu perds, tu perds seulement ta mise !';
   majSoldeAffiche(); sauvegarderMaintenant();
   entrerPleinEcranJeu();
   unlockDirect();
