@@ -26,7 +26,7 @@
   <button onclick="toggleAide()" class="btnGhost" type="button">❓ AIDE</button>
 </div>
 <div id="aide" style="display:none" class="card aideCard">
-<b>COMMENT JOUER :</b> 1. Crée ton compte 2. Mets ton code 3. Dépôt 300-20000 4. Paie MoMoPay <b>059127</b> 5. Reçois ton code 6. Tape ton code = Solde 7. Choisis ta mise, clique JOUER = Solde diminue 8. Saute 8 obstacles = 1 niveau = <b>+200 FCFA</b> 9. Retrait 1050-75000
+<b>COMMENT JOUER :</b> 1. Crée ton compte 2. Mets ton code 3. Dépôt 300-20000 4. Paie MoMoPay <b>059127</b> 5. Reçois ton code 6. Tape ton code = Solde 7. Choisis ta mise, clique JOUER = Solde diminue 8. Saute 8 obstacles = 1 niveau = <b>+200 FCFA</b> 9. Retrait 1050-75000<br>WhatsApp MY RUN : <b>+242 06 18 42 756</b>
 </div>
 <div id="bloqueCompte" class="card cardGreen" style="display:none;text-align:center;padding:8px">
 <h3 style="margin:0;font-size:15px">🔒 Mettre le code de votre compte</h3>
@@ -370,8 +370,8 @@ let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt', (e)=>{ e.preventDefault(); deferredPrompt=e; document.getElementById('installBanner').style.display='block'; });
 function installerPWA(){ if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; document.getElementById('installBanner').style.display='none'; }); } else { alert("Sur Android : Menu ⋮ > Ajouter à l'écran d'accueil.\nSur iPhone : Partager ⬆️ > Sur l'écran d'accueil."); } }
 if('serviceWorker' in navigator){ window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
-const NUMERO_BUSINESS = "242XXXXXXXXX";
-const NUMERO_AFFICHE = "+242 06 XX XX XX XX";
+const NUMERO_BUSINESS = "24261842756";
+const NUMERO_AFFICHE = "+242 06 18 42 756";
 const MARCHAND_ID = "059127";
 const LIEN_JEU = "https://myrun-officiel.github.io/myrun/jeu.html";
 try{document.querySelectorAll('.numBusiness').forEach(e=>e.innerText=NUMERO_AFFICHE);}catch(e){}
@@ -410,7 +410,7 @@ function cacherRejouer(){ joueurMort=false; let bloc=document.getElementById('bl
 function majRejouerMortAffichage(){ let total=soldeMyRun+gain; let maxR=Math.min(total,20000); if(maxR<300) maxR=300; if(montantRejouerChoisi>maxR) montantRejouerChoisi=maxR; if(montantRejouerChoisi<300) montantRejouerChoisi=300; let inp=document.getElementById('inputRejouerMort'); if(inp) inp.value=montantRejouerChoisi; let inp2=document.getElementById('inputRejouerMort2'); if(inp2) inp2.value=montantRejouerChoisi; let sld=document.getElementById('sliderRejouerMort'); if(sld){ sld.max=maxR; sld.value=montantRejouerChoisi; } let reste=total-montantRejouerChoisi; if(reste<0) reste=0; let a1=document.getElementById('rejouerMortChoisi'); if(a1) a1.innerHTML='Tu vas rejouer : <b>'+montantRejouerChoisi+' FCFA</b> - Gain '+GAIN_PAR_NIVEAU+' / niveau ! Reste : <b>'+reste+' FCFA</b>'; let a2=document.getElementById('rejouerMortChoisi2'); if(a2) a2.innerHTML='Tu vas rejouer : <b>'+montantRejouerChoisi+' FCFA</b> - Solde : <b>'+total+' FCFA</b>'; }
 function majRejouerJeuAffichage(){ let total=soldeMyRun+gain; let maxR=Math.min(total,20000); if(maxR<300) maxR=300; if(montantRejouerChoisi>maxR) montantRejouerChoisi=maxR; if(montantRejouerChoisi<300) montantRejouerChoisi=300; let inp=document.getElementById('inputRejouerJeu'); if(inp) inp.value=montantRejouerChoisi; let sld=document.getElementById('sliderRejouerJeu'); if(sld){ sld.max=maxR; sld.value=montantRejouerChoisi; } let reste=total-montantRejouerChoisi; if(reste<0) reste=0; let sj=document.getElementById('soldeJeu'); if(sj) sj.textContent=(soldeMyRun+gain)+' FCFA'; let aff=document.getElementById('rejouerJeuChoisi'); if(aff) aff.innerHTML='Tu vas jouer : <b>'+montantRejouerChoisi+' FCFA</b> - Gain '+GAIN_PAR_NIVEAU+' / niveau ! Reste : <b>'+reste+' FCFA</b>'; }
 function taperRejouerJeu(){ montantRejouerChoisi=parseInt(document.getElementById('inputRejouerJeu').value)||300; majRejouerJeuAffichage(); majRejouerAffichage(); majRejouerMortAffichage(); }
-function sliderRejouerJeu(){ montantRejouerChoisi=parseInt(document.getElementById('sliderRejouerJeu').value); majRejouerJeuAffichage(); majRejouerAffichage(); majRejouerMortAffichage(); }
+function sliderRejouerJeu(){ montantRejouerJeu(); }
 function changerRejouerJeu(d){ montantRejouerChoisi+=d; majRejouerJeuAffichage(); majRejouerAffichage(); majRejouerMortAffichage(); }
 function taperRejouerMort(){ montantRejouerChoisi=parseInt(document.getElementById('inputRejouerMort').value)||300; majRejouerMortAffichage(); majRejouerAffichage(); majRejouerJeuAffichage(); }
 function taperRejouerMort2(){ montantRejouerChoisi=parseInt(document.getElementById('inputRejouerMort2').value)||300; majRejouerMortAffichage(); majRejouerAffichage(); majRejouerJeuAffichage(); }
