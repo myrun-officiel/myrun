@@ -26,7 +26,7 @@
   <button onclick="toggleAide()" class="btnGhost" type="button">❓ AIDE</button>
 </div>
 <div id="aide" style="display:none" class="card aideCard">
-<b>COMMENT JOUER :</b> 1. Crée ton compte 2. Mets ton code 3. Dépôt 300-20000 4. Paie MoMoPay <b>059127</b> 5. Reçois ton code 6. Tape ton code = Solde 7. Choisis ta mise, clique JOUER = Solde diminue 8. Saute 8 obstacles = 1 niveau = <b>+200 FCFA</b> 9. Retrait 1050-75000<br>WhatsApp MY RUN : <b>+242 06 18 42 756</b>
+<b>COMMENT JOUER :</b> 1. Crée ton compte 2. Mets ton code 3. Dépôt 300-20000 4. Paie MoMoPay <b>059127</b> ou WhatsApp <b id="numAide">+242 06 18 42 756</b> 5. Reçois ton code 6. Tape ton code = Solde 7. Choisis ta mise, clique JOUER = Solde diminue 8. Saute 8 obstacles = 1 niveau = <b>+200 FCFA</b> 9. Retrait 1050-75000
 </div>
 <div id="bloqueCompte" class="card cardGreen" style="display:none;text-align:center;padding:8px">
 <h3 style="margin:0;font-size:15px">🔒 Mettre le code de votre compte</h3>
@@ -43,6 +43,7 @@
 </div>
 <button onclick="inscrire()" class="btnPrimary" type="button">✅ S'INSCRIRE</button>
 <p id="msgInscription" style="margin:6px 0 0;font-weight:bold;text-align:center"></p>
+<button onclick="enregistrerMYRUN()" class="btnYellow" type="button" style="margin-top:6px">📲 ENREGISTRER MY RUN DANS MES CONTACTS</button>
 <button onclick="effacerAncienCompte()" class="btnGhost" type="button" style="margin-top:6px">🔄 Effacer ancien compte / Recommencer</button>
 </div>
 <div id="boxLogin" class="card cardGreen" style="display:none;text-align:center">
@@ -61,6 +62,7 @@
 <p id="infosCompte" style="font-size:12px;margin:4px 0;background:rgba(255,255,255,0.6);padding:6px;border-radius:8px"></p>
 <button onclick="seDeconnecter()" class="btnWhite" type="button">🚪 Se déconnecter</button>
 <button onclick="allerPage('depot')" class="btnPrimary" type="button">💳 FAIRE UN DÉPÔT →</button>
+<button onclick="enregistrerMYRUN()" class="btnYellow" type="button" style="margin-top:6px">📲 ENREGISTRER MY RUN</button>
 </div>
 </div>
 <div class="colDroite">
@@ -89,7 +91,8 @@
 <input id="sliderMise" type="range" min="300" max="20000" step="100" value="300" oninput="sliderMise()" style="width:100%">
 <p id="miseChoisie" class="pillYellow"><b>Tu vas déposer : 300 FCFA</b></p>
 <button onclick="ouvrirDepot()" class="btnDark" type="button">💸 DÉPÔT DE <span id="btnMiseTexte">300</span> FCFA</button>
-<button onclick="demanderCodeWhatsApp()" class="btnPrimary" type="button">📲 DEMANDE DE CODE WHATSAPP</button>
+<button onclick="demanderCodeWhatsApp()" class="btnPrimary" type="button">📲 DEMANDE DE CODE WHATSAPP - 061842756</button>
+<button onclick="enregistrerMYRUN()" class="btnYellow" type="button" style="margin-top:6px">📲 ENREGISTRER MY RUN DANS MES CONTACTS</button>
 <button onclick="afficherZoneCode()" class="btnGhost" type="button">🔑 J'AI DÉJÀ MON CODE</button>
 </div>
 <p id="msg" style="margin:4px 0 0"></p>
@@ -119,12 +122,13 @@
 <div id="popupDepot" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,27,45,0.92);z-index:300;overflow-y:auto;padding:12px">
 <div class="card" style="max-width:520px;margin:10px auto;border:3px solid #FFCC00;padding:14px">
 <h3 style="margin:0">💳 DÉPÔT MoMoPay</h3><p id="depotDetail" style="margin:6px 0"></p>
-<p style="margin:4px 0">MoMoPay MY RUN : <b style="font-size:18px">059127</b></p>
+<p style="margin:4px 0">MoMoPay MY RUN : <b style="font-size:18px">059127</b><br>WhatsApp Business : <b style="font-size:16px">061842756</b></p>
 <p style="margin:8px 0;font-size:14px;line-height:1.7;background:#FFF8DC;padding:10px;border-radius:10px"><b>1. Tape *105#</b><br><b>2. MoMoPay → 1) Payer</b><br><b>3. Identifiant marchand : 059127</b><br><b>4. Mets le montant exact</b><br><b>5. Valide avec ton PIN MoMo</b><br><b>6. Copie ton ID transaction ici 👇</b></p>
 <input id="idTransaction" placeholder="ID transaction MoMo ex: 121323..." class="input" style="border:2px solid #25D366;font-weight:bold">
 <label style="display:block;background:#FFCC00;padding:16px;border-radius:12px;text-align:center;font-weight:800;font-size:16px;cursor:pointer">📸 + CAPTURE (obligatoire)<input type="file" id="captureInput" accept="image/*" class="input" style="display:none"></label>
 <img id="previewCapture" style="max-width:100%;width:100%;border-radius:10px;margin-top:10px;display:none;border:2px solid #25D366">
 <button onclick="envoyerCapture()" class="btnPrimary" type="button" style="padding:16px;font-size:16px;margin-top:10px">✅ J'AI PAYÉ - ENVOYER POUR VÉRIFICATION</button>
+<button onclick="enregistrerMYRUN()" class="btnYellow" type="button" style="margin-top:8px">📲 ENREGISTRER MY RUN</button>
 <button onclick="fermerDepot()" class="btnGhost" type="button" style="padding:12px;margin-top:8px">❌ Annuler</button>
 <p id="depotMsg" style="margin:8px 0 0;text-align:center"></p>
 </div>
@@ -379,6 +383,7 @@ try{var _na=document.getElementById('numAide'); if(_na) _na.innerText=NUMERO_AFF
 const API="https://myrun-g9ex.onrender.com";
 let compteDebloque=false;
 let compteActuel=null;
+function enregistrerMYRUN(){ try{ let vcard="BEGIN:VCARD\nVERSION:3.0\nFN:MY RUN\nORG:MY RUN\nTEL;TYPE=CELL:+24261842756\nURL:https://myrun-officiel.github.io/myrun/jeu.html\nNOTE:MY RUN MARIO - Depot MoMoPay 059127 - WhatsApp 061842756\nEND:VCARD"; let blob=new Blob([vcard],{type:'text/vcard'}); let url=URL.createObjectURL(blob); let a=document.createElement('a'); a.href=url; a.download="MY-RUN.vcf"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),2000); alert("✅ Fichier MY RUN téléchargé ! Clique sur OUI / AJOUTER pour enregistrer MY RUN dans tes contacts !"); }catch(e){ window.open("https://wa.me/"+NUMERO_BUSINESS+"?text="+encodeURIComponent("Bonjour MY RUN, enregistrez-moi !"),"_blank"); } }
 function majBloqueCompte(){ let b=document.getElementById('bloqueCompte'); if(b) b.style.display = compteDebloque ? 'none' : 'block'; }
 function majSoldeTop(){ let t=document.getElementById('soldeTop'); if(t) t.textContent = compteDebloque ? (soldeMyRun+gain)+' FCFA' : '🔒 Bloqué'; }
 function verifierAccesCompte(){ if(compteDebloque) return true; majBloqueCompte(); let box=document.getElementById('boxLogin'); if(box && box.style.display!=='none'){ document.getElementById('msgLogin').innerHTML='🔒 Mettre le code de votre compte'; } else { notifAnim('🔒 Mettre le code de votre compte','#ff3333'); } allerPageForceAccueil(); return false; }
@@ -410,7 +415,7 @@ function cacherRejouer(){ joueurMort=false; let bloc=document.getElementById('bl
 function majRejouerMortAffichage(){ let total=soldeMyRun+gain; let maxR=Math.min(total,20000); if(maxR<300) maxR=300; if(montantRejouerChoisi>maxR) montantRejouerChoisi=maxR; if(montantRejouerChoisi<300) montantRejouerChoisi=300; let inp=document.getElementById('inputRejouerMort'); if(inp) inp.value=montantRejouerChoisi; let inp2=document.getElementById('inputRejouerMort2'); if(inp2) inp2.value=montantRejouerChoisi; let sld=document.getElementById('sliderRejouerMort'); if(sld){ sld.max=maxR; sld.value=montantRejouerChoisi; } let reste=total-montantRejouerChoisi; if(reste<0) reste=0; let a1=document.getElementById('rejouerMortChoisi'); if(a1) a1.innerHTML='Tu vas rejouer : <b>'+montantRejouerChoisi+' FCFA</b> - Gain '+GAIN_PAR_NIVEAU+' / niveau ! Reste : <b>'+reste+' FCFA</b>'; let a2=document.getElementById('rejouerMortChoisi2'); if(a2) a2.innerHTML='Tu vas rejouer : <b>'+montantRejouerChoisi+' FCFA</b> - Solde : <b>'+total+' FCFA</b>'; }
 function majRejouerJeuAffichage(){ let total=soldeMyRun+gain; let maxR=Math.min(total,20000); if(maxR<300) maxR=300; if(montantRejouerChoisi>maxR) montantRejouerChoisi=maxR; if(montantRejouerChoisi<300) montantRejouerChoisi=300; let inp=document.getElementById('inputRejouerJeu'); if(inp) inp.value=montantRejouerChoisi; let sld=document.getElementById('sliderRejouerJeu'); if(sld){ sld.max=maxR; sld.value=montantRejouerChoisi; } let reste=total-montantRejouerChoisi; if(reste<0) reste=0; let sj=document.getElementById('soldeJeu'); if(sj) sj.textContent=(soldeMyRun+gain)+' FCFA'; let aff=document.getElementById('rejouerJeuChoisi'); if(aff) aff.innerHTML='Tu vas jouer : <b>'+montantRejouerChoisi+' FCFA</b> - Gain '+GAIN_PAR_NIVEAU+' / niveau ! Reste : <b>'+reste+' FCFA</b>'; }
 function taperRejouerJeu(){ montantRejouerChoisi=parseInt(document.getElementById('inputRejouerJeu').value)||300; majRejouerJeuAffichage(); majRejouerAffichage(); majRejouerMortAffichage(); }
-function sliderRejouerJeu(){ montantRejouerJeu(); }
+function sliderRejouerJeu(){ montantRejouerChoisi=parseInt(document.getElementById('sliderRejouerJeu').value); majRejouerJeuAffichage(); majRejouerAffichage(); majRejouerMortAffichage(); }
 function changerRejouerJeu(d){ montantRejouerChoisi+=d; majRejouerJeuAffichage(); majRejouerAffichage(); majRejouerMortAffichage(); }
 function taperRejouerMort(){ montantRejouerChoisi=parseInt(document.getElementById('inputRejouerMort').value)||300; majRejouerMortAffichage(); majRejouerAffichage(); majRejouerJeuAffichage(); }
 function taperRejouerMort2(){ montantRejouerChoisi=parseInt(document.getElementById('inputRejouerMort2').value)||300; majRejouerMortAffichage(); majRejouerAffichage(); majRejouerJeuAffichage(); }
