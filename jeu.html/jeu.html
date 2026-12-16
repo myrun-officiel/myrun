@@ -91,16 +91,6 @@
 </div>
 <p id="msg" style="margin:4px 0 0"></p>
 </div>
-<div id="popupDepot" class="card" style="display:none;border:2px solid #FFCC00">
-<h3 style="margin:0">💳 DÉPÔT MTN MoMo</h3><p id="depotDetail" style="margin:6px 0"></p>
-<p style="margin:4px 0">MTN : <b id="mtnSolde">- - -</b> → MY RUN : <b id="myrunSolde">0 FCFA</b></p>
-<p style="margin:4px 0;font-size:13px"><b>1. Paie au : <span class="numBusiness">+242 TON NOUVEAU NUMERO</span></b><br><b>2. Fais capture</b><br><b>3. Envoie ici :</b></p>
-<input type="file" id="captureInput" accept="image/*" class="input">
-<img id="previewCapture" style="max-width:90%;border-radius:10px;margin-top:6px;display:none">
-<button onclick="envoyerCapture()" class="btnPrimary">📸 ENVOYER MA CAPTURE</button>
-<button onclick="fermerDepot()" class="btnGhost">❌ Annuler</button>
-<p id="depotMsg" style="margin:4px 0 0"></p>
-</div>
 <div id="attenteVerif" class="card" style="display:none;text-align:center">
 <h3 style="margin:0">⏳ VÉRIFICATION...</h3><p style="margin:4px 0;font-size:13px">Tu vas recevoir TON code sur WhatsApp.</p>
 <div style="font-size:36px;font-weight:bold;color:#FFCC00" id="timerVerif">05:00</div>
@@ -121,6 +111,19 @@
 <button onclick="allerPage('solde')" class="btnYellow">💰 VOIR MON SOLDE →</button>
 <button onclick="allerPage('jeu')" class="btnPrimary">🎮 ALLER JOUER →</button>
 </div>
+</div>
+</div>
+<!-- POPUP DEPOT CAPTURE - PLEIN ECRAN, TOUT SE VOIT -->
+<div id="popupDepot" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,27,45,0.92);z-index:300;overflow-y:auto;padding:12px">
+<div class="card" style="max-width:520px;margin:10px auto;border:3px solid #FFCC00;padding:14px">
+<h3 style="margin:0">💳 DÉPÔT MTN MoMo</h3><p id="depotDetail" style="margin:6px 0"></p>
+<p style="margin:4px 0">MTN : <b id="mtnSolde">- - -</b> → MY RUN : <b id="myrunSolde">0 FCFA</b></p>
+<p style="margin:8px 0;font-size:14px;line-height:1.6"><b>1. Paie au : <span class="numBusiness">+242 TON NOUVEAU NUMERO</span></b><br><b>2. Fais capture d'écran de ton paiement</b><br><b>3. Choisis ta capture ici :</b></p>
+<label style="display:block;background:#FFCC00;padding:16px;border-radius:12px;text-align:center;font-weight:800;font-size:16px;cursor:pointer">📸 CHOISIR MA CAPTURE<input type="file" id="captureInput" accept="image/*" class="input" style="display:none"></label>
+<img id="previewCapture" style="max-width:100%;width:100%;border-radius:10px;margin-top:10px;display:none;border:2px solid #25D366">
+<button onclick="envoyerCapture()" class="btnPrimary" style="padding:16px;font-size:16px;margin-top:10px">📸 ENVOYER MA CAPTURE</button>
+<button onclick="fermerDepot()" class="btnGhost" style="padding:12px;margin-top:8px">❌ Annuler</button>
+<p id="depotMsg" style="margin:8px 0 0;text-align:center"></p>
 </div>
 </div>
 <div id="pageJeu" class="page pageGrid" style="display:none">
@@ -344,6 +347,8 @@ button:active{transform:scale(.97)}
 .colGauche,.colDroite{display:flex;flex-direction:column;gap:8px;min-width:0}
 .colGauche>* , .colDroite>*{flex:1 1 auto}
 #listeJoueurs{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+#pageDepot{overflow-y:auto !important}
+#popupDepot{overflow-y:auto !important}
 @media(max-width:700px){
   .wrap{max-width:520px;padding:6px 10px}
   .pageGrid{grid-template-columns:1fr}
@@ -353,6 +358,7 @@ button:active{transform:scale(.97)}
   #pageRetrait .colDroite{display:flex}
   #pageDepot .colDroite{display:flex}
   #pageAccueil .colDroite{display:flex}
+  #pageDepot{overflow-y:auto !important}
 }
 </style>
 <script>
