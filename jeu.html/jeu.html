@@ -194,43 +194,39 @@
 <button onclick="jump()" class="btnJump">🍄 SAUTER ⬆️</button>
 </div>
 </div>
-<div id="pageSolde" class="page pageGrid" style="display:none">
-<div class="colGauche">
-<div id="zoneSolde" class="card spacerCard">
-<div class="soldeTop"><span>Solde Général</span><b id="soldeAffiche">0 FCFA</b></div>
-<div class="soldeGrid"><div><small>Gain niveau</small><b id="gainAffiche">0 FCFA</b></div><div><small>Total</small><b id="totalAffiche">0 FCFA</b></div></div>
-<p class="pillGreen" style="margin:6px 0">🔁 <b>SOLDE BOUGE EN LIVE</b> - Mise = - , Gain = +200 / niveau 💰</p>
-<div id="blocRejouer" style="display:none" class="card innerWhite">
-<p style="margin:0 0 6px"><b>😢 TU ES MORT - 🔁 REJOUER :</b></p>
-<div class="stepper">
-<button onclick="changerRejouer(-500)" class="btnRed">-500</button>
-<button onclick="changerRejouer(-100)" class="btnLight">-100</button>
-<input id="inputRejouer" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouer()" class="inputMise">
-<button onclick="changerRejouer(100)" class="btnGreen">+100</button>
-<button onclick="changerRejouer(500)" class="btnGreen">+500</button>
+<div id="pageSolde" class="page" style="display:none">
+<div class="card soldeBigCard">
+  <p style="margin:0;font-size:14px;color:#6B7A90;text-align:center">Solde Général</p>
+  <b id="soldeAffiche" style="display:block;text-align:center;font-size:42px;line-height:1.1">0 FCFA</b>
+  <span id="gainAffiche" style="display:none">0</span>
+  <span id="totalAffiche" style="display:none">0</span>
+  <div id="blocRejouer" style="display:none;margin-top:14px">
+    <p style="margin:0 0 10px;text-align:center;font-weight:800;font-size:17px">😢 TU ES MORT - 🔁 REJOUER :</p>
+    <div class="stepper" style="gap:8px">
+      <button onclick="changerRejouer(-500)" class="btnRed" style="padding:14px 2px;font-size:15px">-500</button>
+      <button onclick="changerRejouer(-100)" class="btnLight" style="padding:14px 2px;font-size:15px">-100</button>
+      <input id="inputRejouer" type="number" value="300" min="300" max="20000" step="100" oninput="taperRejouer()" class="inputMise" style="width:90px;padding:14px 2px;font-size:20px">
+      <button onclick="changerRejouer(100)" class="btnGreen" style="padding:14px 2px;font-size:15px">+100</button>
+      <button onclick="changerRejouer(500)" class="btnGreen" style="padding:14px 2px;font-size:15px">+500</button>
+    </div>
+    <input id="sliderRejouer" type="range" min="300" max="20000" step="100" value="300" oninput="sliderRejouer()" style="display:none">
+    <p id="rejouerChoisi" style="display:none"></p>
+    <button onclick="rejouerAvecSolde()" class="btnYellow" style="width:100%;padding:16px;font-size:17px;margin-top:10px">🔁 REJOUER - 2 VIES ❤️❤️</button>
+  </div>
+  <p id="msgMortSolde" style="display:none" class="pillRed">😢 Tu es mort, choisis ton montant pour rejouer !</p>
+  <button onclick="allerPage('depot')" class="btnDark" style="padding:14px;margin-top:14px">💳 NOUVEAU DÉPÔT →</button>
 </div>
-<input id="sliderRejouer" type="range" min="300" max="20000" step="100" value="300" oninput="sliderRejouer()" style="width:100%">
-<div class="rowBtns"><button onclick="choisirToutRejouer()" class="btnYellow">💰 TOUT</button><button onclick="choisirMoitiéRejouer()" class="btnGhost">½ MOITIÉ</button></div>
-<p id="rejouerChoisi" class="pillYellow">Tu vas rejouer : 300 FCFA - Gain 200 / niveau !</p>
-<button onclick="rejouerAvecSolde()" class="btnYellow" style="width:100%">🔁 REJOUER - 2 VIES ❤️❤️</button>
-</div>
-<p id="msgMortSolde" style="display:none" class="pillRed">😢 Tu es mort, choisis ton montant pour rejouer !</p>
-<button onclick="allerPage('depot')" class="btnDark">💳 NOUVEAU DÉPÔT →</button>
-<button onclick="retirerSolde()" class="btnPrimary">💰 RETIRER (Min 1050)</button>
-</div>
-</div>
-<div class="colDroite">
-<div class="card spacerCard">
-<p style="margin:0 0 6px"><b>💰 Retrait libre :</b></p>
-<div class="stepper">
-<input id="inputRetraitSolde" type="number" value="1050" min="1050" step="50" oninput="taperRetraitSolde()" class="inputMise">
-<button onclick="changerRetraitSolde(100)" class="btnGreen">+100</button>
-<button onclick="changerRetraitSolde(500)" class="btnGreen">+500</button>
-</div>
-<p id="retraitSoldeChoisi" style="font-size:12px;margin:0"></p>
-<p id="msgSolde" style="font-size:13px;margin:6px 0 0"></p>
-<button onclick="allerPage('jeu')" class="btnPrimary">🎮 ALLER JOUER →</button>
-</div>
+<div class="card" style="margin-top:10px">
+  <p style="margin:0 0 10px"><b style="font-size:16px">💰 Retrait libre :</b></p>
+  <div class="stepper" style="gap:8px">
+    <input id="inputRetraitSolde" type="number" value="1050" min="1050" step="50" oninput="taperRetraitSolde()" class="inputMise" style="width:90px;padding:14px 2px;font-size:20px">
+    <button onclick="changerRetraitSolde(100)" class="btnGreen" style="padding:14px 2px;font-size:15px">+100</button>
+    <button onclick="changerRetraitSolde(500)" class="btnGreen" style="padding:14px 2px;font-size:15px">+500</button>
+  </div>
+  <p id="retraitSoldeChoisi" style="font-size:13px;margin:8px 0 0;text-align:center"></p>
+  <p id="msgSolde" style="font-size:13px;margin:6px 0 0;text-align:center"></p>
+  <button onclick="retirerSolde()" class="btnPrimary" style="padding:16px;font-size:17px;margin-top:10px">💰 RETIRER</button>
+  <button onclick="allerPage('jeu')" class="btnGhost" style="margin-top:8px;padding:12px">🎮 ALLER JOUER →</button>
 </div>
 </div>
 <div id="pageRetrait" class="page pageGrid" style="display:none">
@@ -267,7 +263,6 @@
 </div>
 </div>
 </div>
-<!-- BARRE DU BAS VRAI JEU -->
 <nav id="navApp">
 <button onclick="retourPage()" class="navBack">⬅️</button>
 <button onclick="allerPage('accueil')" id="btnNavAccueil" class="navItem"><span class="navIcon">🏠</span><span>Accueil</span></button>
@@ -345,12 +340,13 @@ button:active{transform:scale(.97)}
 .colGauche,.colDroite{display:flex;flex-direction:column;gap:8px;min-width:0}
 .colGauche>* , .colDroite>*{flex:1 1 auto}
 #listeJoueurs{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+#pageSolde{display:flex !important;flex-direction:column !important;gap:10px !important}
+.soldeBigCard{padding:20px !important;flex:0 0 auto !important}
 @media(max-width:700px){
   .wrap{max-width:520px;padding:6px 10px}
   .pageGrid{grid-template-columns:1fr}
   .colDroite{display:none}
   #pageJeu .colDroite{display:flex}
-  #pageSolde .colDroite{display:flex}
   #pageRetrait .colDroite{display:flex}
   #pageDepot .colDroite{display:flex}
   #pageAccueil .colDroite{display:flex}
@@ -374,7 +370,7 @@ function majSoldeTop(){ let t=document.getElementById('soldeTop'); if(t) t.textC
 function verifierAccesCompte(){ if(compteDebloque) return true; majBloqueCompte(); let box=document.getElementById('boxLogin'); if(box && box.style.display!=='none'){ document.getElementById('msgLogin').innerHTML='🔒 Mettre le code de votre compte'; } else { notifAnim('🔒 Mettre le code de votre compte','#ff3333'); } allerPageForceAccueil(); return false; }
 function allerPageForceAccueil(){ pageActuelle='accueil'; ['accueil','jeu','solde','depot','retrait'].forEach(p=>{ let el=document.getElementById('page'+p.charAt(0).toUpperCase()+p.slice(1)); if(el) el.style.display = (p==='accueil') ? 'grid' : 'none'; }); let info=document.getElementById('nomPageActuelle'); if(info) info.textContent='Accueil 🏠'; window.scrollTo({top:0}); }
 let pageActuelle='accueil'; let historiquePages=['accueil']; let nomsPages={accueil:'Accueil 🏠', jeu:'Jeu 🎮', solde:'Solde 💰', depot:'Dépôt 💳', retrait:'Retrait 💸'};
-function allerPage(nom, sansHistorique){ if(!nomsPages[nom]) nom='accueil'; if(nom!=='accueil' && !compteDebloque){ verifierAccesCompte(); return; } if(!sansHistorique && nom!==pageActuelle){ historiquePages.push(nom); if(historiquePages.length>20) historiquePages.shift(); } pageActuelle=nom; ['accueil','jeu','solde','depot','retrait'].forEach(p=>{ let el=document.getElementById('page'+p.charAt(0).toUpperCase()+p.slice(1)); if(el) el.style.display = (p===nom) ? 'grid' : 'none'; }); ['Accueil','Jeu','Solde','Depot','Retrait'].forEach(b=>{ let btn=document.getElementById('btnNav'+b); if(btn) btn.classList.toggle('actif', b.toLowerCase()===nom); }); let info=document.getElementById('nomPageActuelle'); if(info) info.textContent=nomsPages[nom]; window.scrollTo({top:0}); }
+function allerPage(nom, sansHistorique){ if(!nomsPages[nom]) nom='accueil'; if(nom!=='accueil' && !compteDebloque){ verifierAccesCompte(); return; } if(!sansHistorique && nom!==pageActuelle){ historiquePages.push(nom); if(historiquePages.length>20) historiquePages.shift(); } pageActuelle=nom; ['accueil','jeu','solde','depot','retrait'].forEach(p=>{ let el=document.getElementById('page'+p.charAt(0).toUpperCase()+p.slice(1)); if(el) el.style.display = (p===nom) ? (p==='solde' ? 'flex' : 'grid') : 'none'; }); ['Accueil','Jeu','Solde','Depot','Retrait'].forEach(b=>{ let btn=document.getElementById('btnNav'+b); if(btn) btn.classList.toggle('actif', b.toLowerCase()===nom); }); let info=document.getElementById('nomPageActuelle'); if(info) info.textContent=nomsPages[nom]; window.scrollTo({top:0}); }
 function retourPage(){ if(historiquePages.length>1){ historiquePages.pop(); let prev=historiquePages[historiquePages.length-1]; allerPage(prev, true); notifAnim('⬅️ Retour : '+nomsPages[prev],'#111'); } else { notifAnim('⬅️ Tu es déjà sur Accueil','#111'); } }
 function allerSolde(){ if(!verifierAccesCompte()) return; allerPage('solde'); }
 let VIES_MAX=2; let joueurMort=false; let coins=0,lives=2,level=1,gain=0,mise=300,soldeMyRun=0,jumping=false,over=false,started=false,pauseJeu=false,musiqueOn=true,argentPerdu=0;
@@ -424,7 +420,6 @@ function choisirToutRetrait(){ montantRetraitChoisi=Math.min(soldeMyRun+gain,750
 function choisirMoitiéRetrait(){ montantRetraitChoisi=Math.floor(Math.min(soldeMyRun+gain,75000)/2); if(montantRetraitChoisi<1050) montantRetraitChoisi=1050; majAffichageRetrait(); }
 function taperRetraitSolde(){ montantRetraitSolde=parseInt(document.getElementById('inputRetraitSolde').value)||1050; let total=soldeMyRun+gain; let reste=total-montantRetraitSolde; if(reste<0) reste=0; document.getElementById('retraitSoldeChoisi').innerHTML='Tu vas retirer <b>'+montantRetraitSolde+' FCFA</b> - Reste <b>'+reste+' FCFA</b>'; }
 function changerRetraitSolde(d){ montantRetraitSolde+=d; document.getElementById('inputRetraitSolde').value=montantRetraitSolde; taperRetraitSolde(); }
-// === CORRECTION SOLDE VRAI JEU ===
 function rejouerAvecSolde(){ if(!verifierAccesCompte()) return; fermerTousLesPopups(); fusionAuto(); let totalGeneral=soldeMyRun; if(totalGeneral < 300){ document.getElementById('msgSolde').innerHTML='❌ Pas assez. Solde '+totalGeneral+' FCFA. Il faut 300 min. Va sur Dépôt !'; allerPage('depot'); return; } let montantChoisi=montantRejouerChoisi||300; if(montantChoisi<300) montantChoisi=300; if(montantChoisi>totalGeneral){ document.getElementById('msgSolde').innerHTML='❌ Tu as seulement '+totalGeneral+' FCFA. Choisis moins.'; allerPage('solde'); return; } if(montantChoisi>20000) montantChoisi=20000; soldeAvantPartie=soldeMyRun; mise=montantChoisi; miseEnCours=montantChoisi; miseDejaAjoutee=true; soldeMyRun -= mise; if(soldeMyRun<0) soldeMyRun=0; notifAnim('💸 -'+mise+' FCFA misé ! Solde : '+soldeMyRun+' FCFA','#ff3333'); cacherRejouer(); coins=0;lives=VIES_MAX;level=1;gain=0;over=false;started=false;pauseJeu=false;obstaclesSautes=0; aDejaPartage=false; playerY=0; playerV=0; enAir=false; jumping=false; let pl=document.getElementById('player'); if(pl){ pl.classList.remove('enlair'); pl.style.bottom='50px'; document.getElementById('playerBody').textContent='👨‍🔧'; } allerPage('jeu'); document.getElementById('retrait').style.display='none'; document.getElementById('paywall').style.display='none'; document.getElementById('game').style.display='block'; document.getElementById('score').style.display='block'; document.getElementById('levelMsg').style.display='block'; document.getElementById('levelMsg').innerHTML='💸 Tu as misé '+mise+' FCFA - Solde restant '+soldeMyRun+' FCFA - ❤️❤️ 2 VIES ! Gagne +'+GAIN_PAR_NIVEAU+' FCFA par niveau !'; majSoldeAffiche(); sauvegarderMaintenant(); unlockDirect(); }
 function retirerSolde(){ if(!verifierAccesCompte()) return; allerPage('retrait'); let total=soldeMyRun+gain; let montant=montantRetraitSolde||1050; if(total < 1050){ document.getElementById('msgSolde').innerHTML='❌ Il faut 1050 min. Tu as '+total+' FCFA.'; return; } if(montant < 1050){ document.getElementById('msgSolde').innerHTML='❌ Choisis au moins 1050 FCFA'; return; } if(montant > total){ document.getElementById('msgSolde').innerHTML='❌ Tu as seulement '+total+' FCFA.'; return; } if(montant > 75000) montant=75000; let reste=total-montant; let msg="Bonjour MY RUN, je veux retirer "+montant+" FCFA. Total: "+total+" FCFA. Il me restera "+reste+" FCFA. Mon numéro: "+document.getElementById('num').value; window.open("https://wa.me/"+NUMERO_BUSINESS+"?text="+encodeURIComponent(msg),"_blank"); document.getElementById('msgSolde').innerHTML='✅ Retrait '+montant+' FCFA envoyé ! Reste '+reste+' FCFA.'; fusionAuto(); if(montant>soldeMyRun) montant=soldeMyRun; soldeMyRun-=montant; gain=0; majSoldeAffiche(); sauvegarderMaintenant(); }
 function unlockDirect(){ document.getElementById('loading').style.display='block'; let pp=0; let load=setInterval(()=>{pp+=20;document.getElementById('fill').style.width=pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},80); }
