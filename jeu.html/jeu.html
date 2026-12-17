@@ -7,7 +7,7 @@
 <div class="wrap">
 <div class="hero"><div><h2>Joue comme Mario, gagne ! 💰</h2><p>❤️ 1 VIE • 🎲 IMPRÉVISIBLE • +200 / NIVEAU</p></div><img src="https://upload.wikimedia.org/wikipedia/en/a/a9/MarioNSMBUDeluxe.png" alt="Mario" class="heroMario" onerror="this.style.display='none'"></div>
 <div class="rowBtns"><button onclick="toggleMusique()" id="btnMusique" class="btnGhost" type="button">🎵 ON</button><button onclick="musiqueSuivante()" class="btnGhost" type="button">⏭️ MUSIQUE</button><button onclick="toggleAide()" class="btnGhost" type="button">❓ AIDE</button></div>
-<div id="aide" style="display:none" class="card aideCard"><b>COMMENT JOUER :</b> 1. Crée ton compte 2. Mets ton code 3. Dépôt 300-20000 4. Paie MoMoPay <b>059127</b> ou WhatsApp <b>+242 06 18 42 756</b> 5. Reçois ton code 6. Tape ton code = Solde 7. Choisis ta mise, clique JOUER = Solde diminue 8. Saute 8 obstacles = 1 niveau = <b>+200 FCFA</b> 9. Retrait 1050-75000<br><b>🕙 HEURES DU JEU : 22h00 à 02h00. En dehors, le jeu est fermé, tu vois le sablier. SAUF ADMIN. ❤️ 1 SEULE VIE - Tu dois gagner le niveau 1 pour débloquer le 2, gagner le 2 pour débloquer le 3, etc.</b></div>
+<div id="aide" style="display:none" class="card aideCard"><b>COMMENT JOUER :</b> 1. Crée ton compte 2. Mets ton code 3. Dépôt 300-20000 4. Paie MoMoPay <b>059127</b> ou WhatsApp <b>+242 06 18 42 756</b> 5. Reçois ton code 6. Tape ton code = Solde 7. Choisis ta mise, clique JOUER = Solde diminue 8. Saute 10 obstacles = 1 niveau = <b>+200 FCFA</b> 9. Retrait 1050-75000<br><b>🕙 HEURES DU JEU : 22h00 à 02h00. En dehors, le jeu est fermé, tu vois le sablier. SAUF ADMIN. ❤️ 1 SEULE VIE - Tu dois gagner le niveau 1 pour débloquer le 2, gagner le 2 pour débloquer le 3, etc.</b></div>
 <div id="bloqueCompte" class="card cardGreen" style="display:none;text-align:center;padding:8px"><h3 style="margin:0;font-size:15px">🔒 Mettre le code de votre compte</h3></div>
 <div id="pageAccueil" class="page pageGrid"><div class="colGauche">
 <div id="inscription" class="card"><h3 class="cardTitle">📝 CRÉE TON COMPTE</h3><input id="nomJoueur" placeholder="Ton prénom" class="input"><input id="numJoueur" placeholder="Ton numéro MTN" class="input"><div class="cardGreen innerCode"><p style="margin:0 0 6px 0;font-weight:bold;font-size:13px">Mettre le code de votre compte</p><input id="mdpJoueur" type="password" placeholder="Ton code - 4 chiffres min" class="inputCode"></div><button onclick="inscrire()" class="btnPrimary" type="button">✅ S'INSCRIRE</button><p id="msgInscription" style="margin:6px 0 0;font-weight:bold;text-align:center"></p><button onclick="enregistrerMYRUN()" class="btnYellow" type="button" style="margin-top:6px">📲 ENREGISTRER MY RUN DANS MES CONTACTS</button><button onclick="effacerAncienCompte()" class="btnGhost" type="button" style="margin-top:6px">🔄 Effacer ancien compte / Recommencer</button></div>
@@ -129,9 +129,10 @@ const MARCHAND_ID="059127";
 const LIEN_JEU="https://myrun-officiel.github.io/myrun/jeu.html";
 const API="https://myrun-g9ex.onrender.com";
 const CODE_ADMIN="1900";
+const OBSTACLES_POUR_GAGNER=10;
+const VITESSE_JEU=8;
 let isAdmin=false;
 let sablierDesactiveAdmin=true;
-// 🔒 NIVEAUX DÉBLOQUÉS - 1 au départ, tu gagnes pour débloquer le suivant
 let niveauDebloque=1;
 try{ niveauDebloque=parseInt(localStorage.getItem('myrun_niveauDebloque')||"1")||1; }catch(e){ niveauDebloque=1; }
 function majBoutonsNiveaux(){
@@ -234,7 +235,7 @@ function rejouerAvecSolde(){if(!estHeureJeu()){notifAnim('⏳ Jeu fermé ! Ouvre
 function retirerSolde(){if(!verifierAccesCompte())return;allerPage('retrait');let total=soldeMyRun+gain;let montant=montantRetraitSolde||1050;if(total<1050){document.getElementById('msgSolde').innerHTML='❌ Il faut 1050 min. Tu as '+total+' FCFA.';return;}if(montant<1050){document.getElementById('msgSolde').innerHTML='❌ Choisis au moins 1050 FCFA';return;}if(montant>total){document.getElementById('msgSolde').innerHTML='❌ Tu as seulement '+total+' FCFA.';return;}if(montant>75000)montant=75000;let reste=total-montant;let msg="Bonjour MY RUN, je veux retirer "+montant+" FCFA. Total: "+total+" FCFA. Il me restera "+reste+" FCFA. Mon numéro: "+document.getElementById('num').value;window.open("https://wa.me/"+NUMERO_BUSINESS+"?text="+encodeURIComponent(msg),"_blank");document.getElementById('msgSolde').innerHTML='✅ Retrait '+montant+' FCFA envoyé ! Reste '+reste+' FCFA.';fusionAuto();if(montant>soldeMyRun)montant=soldeMyRun;soldeMyRun-=montant;gain=0;majSoldeAffiche();sauvegarderMaintenant();}
 function unlockDirect(){document.getElementById('loading').style.display='block';let pp=0;let load=setInterval(()=>{pp+=20;document.getElementById('fill').style.width=pp+'%';if(pp>=100){clearInterval(load);document.getElementById('loading').style.display='none';startCount()}},80);}
 function afficherZoneCode(){document.getElementById('attenteVerif').style.display='none';document.getElementById('zoneCode').style.display='block';}
-function vitesseNiveau(niv){let v=7.5+(niv-1)*0.4+obstaclesSautes*0.08;if(v>11)v=11;return {vit:v,ecart:980};}
+function vitesseNiveau(niv){return {vit:VITESSE_JEU,ecart:980};}
 function melangerTableau(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));let tmp=a[i];a[i]=a[j];a[j]=tmp;}return a;}
 function obstacleAuHasard(niv){let pool=[];if(niv===1)pool=[{emoji:'🍄',nom:'Goomba',cls:'goomba'},{emoji:'🟩',nom:'Tuyau',cls:'tuyau'},{emoji:'🍄',nom:'Goomba',cls:'goomba'},{emoji:'🕳️',nom:'Trou',type:'trou'},{emoji:'🐢',nom:'Koopa',cls:'koopa'}];else if(niv===2)pool=[{emoji:'🍄',nom:'Goomba',cls:'goomba'},{emoji:'🐢',nom:'Koopa',cls:'koopa'},{emoji:'🟩',nom:'Tuyau',cls:'tuyau'},{emoji:'🕳️',nom:'Trou',type:'trou'},{emoji:'🧱',nom:'Brique',cls:'brique'},{emoji:'🪴',nom:'Piranha',cls:'piranha'}];else if(niv===3)pool=[{emoji:'🍄',nom:'Goomba',cls:'goomba'},{emoji:'🐢',nom:'Koopa',cls:'koopa'},{emoji:'🟩',nom:'Tuyau',cls:'tuyau'},{emoji:'🪴',nom:'Piranha',cls:'piranha'},{emoji:'🧱',nom:'Brique',cls:'brique'},{emoji:'🕳️',nom:'Trou',type:'trou'},{emoji:'❓',nom:'Bloc ?',cls:'bloc'}];else if(niv===4)pool=[{emoji:'🐢',nom:'Koopa',cls:'koopa'},{emoji:'🟩',nom:'Tuyau',cls:'tuyau'},{emoji:'🪴',nom:'Piranha',cls:'piranha'},{emoji:'🧱',nom:'Brique',cls:'brique'},{emoji:'❓',nom:'Bloc ?',cls:'bloc'},{emoji:'🔥',nom:'Feu',cls:'feu'},{emoji:'🕳️',nom:'Trou',type:'trou'},{emoji:'🍄',nom:'Goomba',cls:'goomba'}];else pool=[{emoji:'🐢',nom:'Koopa',cls:'koopa'},{emoji:'🟩',nom:'Tuyau',cls:'tuyau'},{emoji:'🪴',nom:'Piranha',cls:'piranha'},{emoji:'🧱',nom:'Brique',cls:'brique'},{emoji:'❓',nom:'Bloc ?',cls:'bloc'},{emoji:'🔥',nom:'Feu',cls:'feu'},{emoji:'🐲',nom:'Bowser',cls:'bowser'},{emoji:'🕳️',nom:'Trou',type:'trou'},{emoji:'🍄',nom:'Goomba',cls:'goomba'}];return pool[Math.floor(Math.random()*pool.length)];}
 function obstaclesDuNiveau(niv){let nb=6+Math.floor(Math.random()*4);let liste=[];for(let i=0;i<nb;i++){liste.push(obstacleAuHasard(niv));}return melangerTableau(liste);}
@@ -256,7 +257,7 @@ function verifierCode(){let code=(document.getElementById('codeAcces').value||""
 function envoyerCapture(){let idT=document.getElementById('idTransaction').value;if(!idT){document.getElementById('depotMsg').innerHTML='❌ Mets ton ID transaction';return;}let msg="Bonjour MY RUN, j'ai payé "+miseDepot+" FCFA. ID: "+idT+" Num: "+document.getElementById('num').value;window.open("https://wa.me/"+NUMERO_BUSINESS+"?text="+encodeURIComponent(msg),"_blank");document.getElementById('depotMsg').innerHTML='✅ Envoyé ! Attends ton code WhatsApp.';document.getElementById('attenteVerif').style.display='block';fermerDepot();}
 document.getElementById('captureInput')?.addEventListener('change',function(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){let img=document.getElementById('previewCapture');img.src=ev.target.result;img.style.display='block';};r.readAsDataURL(f);});
 let playerY=0,playerV=0,enAir=false,gameLoop=null,frameId=null;
-function updateScore(){let s=document.getElementById('score');if(s)s.innerHTML='💰 Pièces: '+coins+' | ❤️ Vies: '+lives+' | ⭐ Niveau: '+level+' / 5 | 🎁 Gain: '+gain+' | Sauts: '+obstaclesSautes+'/8';}
+function updateScore(){let s=document.getElementById('score');if(s)s.innerHTML='💰 Pièces: '+coins+' | ❤️ Vies: '+lives+' | ⭐ Niveau: '+level+' / 5 | 🎁 Gain: '+gain+' | Sauts: '+obstaclesSautes+'/'+OBSTACLES_POUR_GAGNER;}
 function startCount(){let c=document.getElementById('count');if(!c)return;c.style.display='block';let n=3;c.textContent=n;let iv=setInterval(()=>{n--;if(n>0){c.textContent=n;}else{clearInterval(iv);c.style.display='none';demarrerJeu();}},700);}
 function demarrerJeu(){started=true;over=false;pauseJeu=false;creerObstacles();updateScore();if(frameId)cancelAnimationFrame(frameId);boucleJeu();}
 function boucleJeu(){
@@ -267,7 +268,7 @@ function boucleJeu(){
   obstaclesActifs.forEach(o=>{
     o.x-=vit; o.el.style.left=o.x+'px';
     if(!enAir && o.x>10 && o.x<60 && playerY<25){ perdreVie(); return; }
-    if(!o.dejaSaute && o.x<15){ o.dejaSaute=true; if(playerY>10 || enAir){ obstaclesSautes++; coins++; sonPiece(); if(obstaclesSautes>=8){ niveauTermine(); return; } updateScore(); } }
+    if(!o.dejaSaute && o.x<15){ o.dejaSaute=true; if(playerY>10 || enAir){ obstaclesSautes++; coins++; sonPiece(); if(obstaclesSautes>=OBSTACLES_POUR_GAGNER){ niveauTermine(); return; } updateScore(); } }
     if(o.x<-100){ o.x=900+Math.random()*600; changerTypeObstacle(o); o.dejaSaute=false; o.el.style.left=o.x+'px'; }
   });
   pieces.forEach(p=>{ p.x-=vit; if(p.x<-50)p.x=900+Math.random()*400; p.el.style.left=p.x+'px'; if(Math.abs(p.x-40)<30 && playerY>20){ coins++; sonPiece(); p.x=900+Math.random()*400; updateScore(); } });
@@ -281,9 +282,8 @@ function perdreVie(){
 }
 function niveauTermine(){
   pauseJeu=true; over=false; gain+=GAIN_PAR_NIVEAU; sonNiveau(); updateScore(); majSoldeAffiche(false);
-  // Débloque le niveau suivant
   if(level>=niveauDebloque){ debloquerNiveauSuivant(); }
-  let pn=document.getElementById('pauseNiveau'); document.getElementById('texteNiveau').innerHTML='Tu as sauté 8 obstacles !<br>Tu as gagné <b>+'+GAIN_PAR_NIVEAU+' FCFA</b> !<br>Niveau '+level+' terminé. Solde : '+(soldeMyRun+gain)+' FCFA<br>🔓 Niveau '+(level+1)+' débloqué !';
+  let pn=document.getElementById('pauseNiveau'); document.getElementById('texteNiveau').innerHTML='Tu as sauté 10 obstacles !<br>Tu as gagné <b>+'+GAIN_PAR_NIVEAU+' FCFA</b> !<br>Niveau '+level+' terminé. Solde : '+(soldeMyRun+gain)+' FCFA<br>🔓 Niveau '+(level+1)+' débloqué !';
   let btnR=document.getElementById('btnRetraitNiveau'); if(btnR) btnR.style.display=level>=2?'block':'none';
   pn.style.display='block';
 }
